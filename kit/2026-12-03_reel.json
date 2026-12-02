@@ -1,0 +1,101 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Atún al natural o en aceite",
+    "texto": "¿Cuál tiene más [proteína]?",
+    "emoji": "🐟"
+   },
+   "voz": "¿Atún al natural o en aceite?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Escurrido, ¿cuál tiene más?",
+    "opciones": [
+     [
+      "💧",
+      "Al natural"
+     ],
+     [
+      "🌻",
+      "En aceite"
+     ],
+     [
+      "⚖️",
+      "Igual"
+     ],
+     [
+      "🤷",
+      "Ni idea"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.4
+   },
+   "voz": "En aceite: un poquito más."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "En aceite, cada 100 g",
+    "valor": 29,
+    "unidad": "g de proteína",
+    "emoji": "🐟"
+   },
+   "voz": "Veintinueve gramos cada cien."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.387,
+   "datos": {
+    "eb": "El error",
+    "texto": "La diferencia está en las *calorías*",
+    "fuente": "USDA (atún claro escurrido, cada 100 g)",
+    "emoji": "🔥",
+    "extra": "+82 kcal",
+    "extra_emoji": "🔥"
+   },
+   "voz": "Pero el aceite suma ochenta y dos calorías más."
+  },
+  {
+   "plantilla": "comparacion",
+   "dur": 2.419,
+   "datos": {
+    "texto": "Transferencia o *efectivo*",
+    "izq": {
+     "foto": "ena_prot_vain",
+     "texto": "ENA Whey 907 g",
+     "precio": "$66.900"
+    },
+    "der": {
+     "foto": "whey_star_2lb_vainilla",
+     "texto": "Star Whey 2 lb",
+     "precio": "$81.900"
+    }
+   },
+   "voz": "¿Más proteína? Sumá whey."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "whey_star_2lb_vainilla",
+     "mp_whey_brownie",
+     "ena_truemade_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que vive a atún. Pedí tu whey: link en la bio."
+  }
+ ]
+}
