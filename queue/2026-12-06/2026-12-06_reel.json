@@ -1,0 +1,86 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿Y los días de *descanso*?",
+    "emoji": "🛋️"
+   },
+   "voz": "¿Creatina los días de descanso?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Creatina los días que no entrenás?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2,
+    "respuesta": "Verdad"
+   },
+   "voz": "Sí, todos los días."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Entrenes o no",
+    "valor": 1,
+    "unidad": "vez por día",
+    "emoji": "🛋️"
+   },
+   "voz": "Una vez por día, entrenes o no."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Lo que importa es la *constancia*",
+    "fuente": "ISSN, posición sobre creatina (2017)",
+    "emoji": "🔁",
+    "extra": "Todos los días",
+    "extra_emoji": "✅"
+   },
+   "voz": "Lo que suma es la constancia, no el momento."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "creatina_gold_300g",
+    "nombre": "Creatina Gold",
+    "chip": "$22.900"
+   },
+   "voz": "Por ejemplo, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.806,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_gold_300g",
+     "on_creatine",
+     "ena_truemade_vainilla",
+     "pote300"
+    ]
+   },
+   "voz": "Mandáselo al que la toma solo cuando entrena. Pedí la tuya, link en la bio."
+  }
+ ]
+}
