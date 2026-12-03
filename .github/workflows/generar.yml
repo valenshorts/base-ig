@@ -1,0 +1,52 @@
+name: generar
+# GENERADOR AUTOMÁTICO: mantiene siempre armados los próximos 3 días de contenido, sin Claude (auto/generar.py).
+# Lo deja en queue/AAAA-MM-DD en main; «publicar» lo sube a su hora y «voz» le pone la voz de Valentín al reel.
+# Nunca pisa un día que ya tiene plan.json (si Valentín o Claude arman uno a mano, se respeta).
+on:
+  push:
+    branches: [main]
+    paths: ['auto/**', '.github/workflows/generar.yml']
+  schedule:
+    - cron: '23 9 * * *'    # 06:23 hora Argentina
+    - cron: '23 17 * * *'   # 14:23 hora Argentina (respaldo)
+    - cron: '43 1 * * *'    # 22:43 hora Argentina (respaldo para mañana)
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha puntual AAAA-MM-DD (vacío = hoy y mañana)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: generar
+  cancel-in-progress: false
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-color-emoji ffmpeg
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Generar contenido
+        run: |
+          if [ -n "${{ inputs.fecha }}" ]; then python auto/generar.py --fecha "${{ inputs.fecha }}"; else python auto/generar.py; fi
+      - name: Guardar en la cola
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add queue auto/usados.json kit/historial.md 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nada nuevo."; exit 0; }
+          git commit -m "Contenido automático $(TZ=America/Argentina/Buenos_Aires date +%F)"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase origin main; done
+          exit 1

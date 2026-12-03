@@ -1,0 +1,101 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Hacé la cuenta",
+    "texto": "¿Cuánto te sale cada [scoop]?",
+    "foto": "ena_prot_vain"
+   },
+   "voz": "¿Cuánto te sale cada scoop de proteína?"
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.387,
+   "datos": {
+    "texto": "Un pote de 907 g trae",
+    "valor": 30,
+    "unidad": "scoops de 30 g",
+    "emoji": "🥄"
+   },
+   "voz": "Un pote de novecientos siete gramos trae unos treinta."
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuál sale menos por scoop?",
+    "opciones": [
+     [
+      "🥤",
+      "ENA 907 g"
+     ],
+     [
+      "🥤",
+      "MyProtein 1 kg"
+     ],
+     [
+      "🥤",
+      "Star 2 lb"
+     ],
+     [
+      "🤷",
+      "Ni idea"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "Gana ENA."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.387,
+   "datos": {
+    "eb": "Cada scoop, aprox.",
+    "texto": "ENA 907 g: *$2.210*",
+    "fuente": "$66.900 (transferencia o efectivo) entre 30 porciones",
+    "emoji": "💸",
+    "extra": "MyProtein: $2.370",
+    "extra_emoji": "🥤"
+   },
+   "voz": "Unos dos mil doscientos pesos por scoop."
+  },
+  {
+   "plantilla": "comparacion",
+   "dur": 2.42,
+   "datos": {
+    "texto": "Transferencia o *efectivo*",
+    "izq": {
+     "foto": "ena_prot_vain",
+     "texto": "ENA Whey 907 g",
+     "precio": "$66.900"
+    },
+    "der": {
+     "foto": "mp_whey_brownie",
+     "texto": "MyProtein 1 kg",
+     "precio": "$78.900"
+    }
+   },
+   "voz": "Por transferencia o efectivo."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "mp_whey_brownie",
+     "whey_star_2lb_vainilla",
+     "platinum1kg_vainilla"
+    ]
+   },
+   "voz": "Mandáselo a quien toma proteína. Pedí la tuya, link en la bio."
+  }
+ ]
+}

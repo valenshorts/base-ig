@@ -1,0 +1,86 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿Hace falta la *carga*?",
+    "emoji": "🥄"
+   },
+   "voz": "¿Hace falta hacer carga de creatina?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Hay que hacer carga de creatina?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2,
+    "respuesta": "Mito"
+   },
+   "voz": "No, es opcional."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.387,
+   "datos": {
+    "texto": "Sin carga",
+    "valor": 3,
+    "unidad": "a 5 g por día",
+    "emoji": "🥄"
+   },
+   "voz": "Con tres a cinco gramos por día alcanza."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Llegás al *mismo* *lugar*",
+    "fuente": "ISSN, posición sobre creatina (2017)",
+    "emoji": "🎯",
+    "extra": "Sin carga: 4 semanas",
+    "extra_emoji": "🐢"
+   },
+   "voz": "Sin carga, las reservas se llenan en unas cuatro semanas."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "creatina_star_300g",
+    "nombre": "Creatina Star",
+    "chip": "$23.800"
+   },
+   "voz": "Por ejemplo, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_star_300g",
+     "platinum1kg_vainilla",
+     "on_creatine",
+     "ena_truemade_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que arranca con creatina. Pedí la tuya, link en la bio."
+  }
+ ]
+}

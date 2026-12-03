@@ -1,0 +1,30 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {"plantilla": "gancho", "dur": 2.42,
+   "datos": {"eb": "Esto o aquello", "texto": "¿Lentejas o [garbanzos]?", "emoji": "🍲"},
+   "voz": "¿Lentejas o garbanzos?"},
+  {"plantilla": "quiz", "dur": 5.806,
+   "datos": {"pregunta": "Cocidas, ¿cuál tiene más proteína?",
+             "opciones": [["🥣", "Lentejas"], ["🥣", "Garbanzos"], ["🤝", "Casi igual"], ["🤷", "Ni idea"]],
+             "correcta": 2, "revelar": 3.2},
+   "voz": "Casi empate."},
+  {"plantilla": "numero", "dur": 3.387,
+   "datos": {"texto": "Cocidas, cada 100 g", "valor": 9, "unidad": "g de proteína", "emoji": "🥄"},
+   "voz": "Unos nueve gramos cada cien, cocidas."},
+  {"plantilla": "dato", "dur": 4.355,
+   "datos": {"eb": "La diferencia", "texto": "El garbanzo trae más *calorías*", "fuente": "USDA, cocidos: 164 vs 116 kcal cada 100 g",
+             "emoji": "🔥", "extra": "+41 % de calorías", "extra_emoji": "⚖️"},
+   "voz": "La diferencia está en las calorías: el garbanzo trae bastante más."},
+  {"plantilla": "comparacion", "dur": 2.42,
+   "datos": {"texto": "¿Le sumás un *scoop*?",
+             "izq": {"foto": "whey_star_2lb_vainilla", "texto": "Star Whey 2 lb", "precio": "$81.900"},
+             "der": {"foto": "platinum1kg_vainilla", "texto": "Star Platinum 2 lb", "precio": "$93.900"}},
+   "voz": "¿Le sumás un scoop?"},
+  {"plantilla": "cierre", "dur": 4.355,
+   "datos": {"texto": "Mandáselo a *alguien*", "fotos": ["whey_star_2lb_vainilla", "platinum1kg_vainilla", "ena_prot_vain", "mp_whey_brownie"]},
+   "voz": "Mandáselo al fan del guiso. Pedí la tuya, link en la bio."}
+ ]
+}

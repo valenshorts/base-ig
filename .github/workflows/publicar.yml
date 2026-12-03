@@ -1,0 +1,58 @@
+name: publicar
+# Publica lo aprobado (mergeado a main): cada post, historia o reel a su hora (plan.json, hora Argentina).
+on:
+  push:
+    branches: [main]
+    paths: ['queue/**']
+  schedule:
+    # Respaldo cada 30 min (GitHub a veces las demora o las saltea).
+    # Lo principal: cron-job.org dispara este workflow a la hora exacta de cada pieza
+    # (11:00, 13:00, 15:00, 18:00, 19:30, 20:30 y 21:30, hora Argentina).
+    - cron: '7,37 13-23 * * *'
+    - cron: '7,37 0-2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simulación (no publica nada)'
+        type: boolean
+        default: true
+      verificar:
+        description: 'Solo verificar la conexión con Instagram (no publica)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Traer el último estado
+        # Si dos corridas quedan en fila, la segunda tiene que ver lo que ya publicó la primera.
+        run: git pull --ff-only origin main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Publicar en Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
+          VERIFICAR: ${{ github.event_name == 'workflow_dispatch' && inputs.verificar && '1' || '0' }}
+        run: python scripts/publicar.py
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add queue/*/estado.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Estado de publicación" && (git push || (git pull --rebase origin main && git push)))

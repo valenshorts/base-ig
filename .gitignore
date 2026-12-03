@@ -1,0 +1,4 @@
+*.pyc
+__pycache__/
+kit/_tmp_*
+out/

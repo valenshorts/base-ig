@@ -1,0 +1,27 @@
+name: limpiar
+# LIMPIEZA MENSUAL (aprobada por Valentín 02/12/2026): el contenido ya publicado no hace falta.
+# Borra de queue/ los días de hace más de 10 días y deja main con UN solo commit (sin historial),
+# para que el repo no crezca sin límite con un reel nuevo por día. Lo que salió queda anotado en kit/historial.md.
+# Corre el día 1 de cada mes a las 04:41 hora Argentina (no hay publicaciones a esa hora).
+on:
+  schedule:
+    - cron: '41 7 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: limpiar
+  cancel-in-progress: false
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Borrar días viejos y aplastar el historial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/limpiar.sh
