@@ -22,6 +22,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: publicar
   cancel-in-progress: false
@@ -56,3 +57,21 @@ jobs:
           git config user.email "base-bot@users.noreply.github.com"
           git add queue/*/estado.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Estado de publicación" && (git push || (git pull --rebase origin main && git push)))
+      - name: Asegurar el contenido de los próximos días
+        # Los horarios propios de «generar» en GitHub a veces no corren; publicar sí corre siempre (cron-job.org).
+        # Si a alguno de los próximos 3 días le falta plan.json, se lanza el generador.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          falta=0
+          for i in 0 1 2 3; do
+            f=$(TZ=America/Argentina/Buenos_Aires date -d "+$i days" +%F)
+            [ "$i" = 0 ] && [ "$(TZ=America/Argentina/Buenos_Aires date +%H)" -ge 10 ] && continue
+            [ -f "queue/$f/plan.json" ] || { echo "falta $f"; falta=1; }
+          done
+          if [ $falta = 1 ]; then
+            n=$(gh run list --workflow generar.yml --status in_progress --json databaseId -q length)
+            q=$(gh run list --workflow generar.yml --status queued --json databaseId -q length)
+            [ "$n$q" = "00" ] && gh workflow run generar.yml --ref main && echo "generador lanzado" || echo "el generador ya está corriendo"
+          fi

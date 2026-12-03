@@ -98,10 +98,36 @@ def publicar_post(carpeta, posts, texto):
     return publicar_contenedor(cid)
 
 
-def publicar_reel(carpeta, video, texto):
-    # Los videos tardan más en procesarse: hasta ~6 minutos
-    cid = crear(intentos=60, pausa=6, media_type='REELS', video_url=url(carpeta, video), caption=texto, share_to_feed='true')
-    return publicar_contenedor(cid)
+def calentar(u, intentos=6, pausa=20):
+    """jsDelivr baja el video de GitHub la primera vez que alguien lo pide; si Instagram llega primero y tarda,
+    el contenedor queda en ERROR (pasó el 03/12). Se pide el archivo completo antes, hasta que responda bien."""
+    if os.environ.get('DRY_RUN') == '1':
+        return
+    import requests
+    for i in range(intentos):
+        try:
+            r = requests.get(u, timeout=90)
+            if r.status_code == 200 and r.headers.get('content-type', '').startswith('video/') and len(r.content) > 100_000:
+                return
+            print(f'  el CDN todavía no sirve el video ({r.status_code}), reintento en {pausa} s.')
+        except Exception as e:
+            print(f'  el CDN no respondió ({e}), reintento en {pausa} s.')
+        time.sleep(pausa)
+
+
+def publicar_reel(carpeta, video, texto, intentos=3):
+    # Los videos tardan más en procesarse: hasta ~6 minutos. Si Instagram no pudo procesarlo, se reintenta.
+    u = url(carpeta, video)
+    for i in range(intentos):
+        calentar(u)
+        try:
+            cid = crear(intentos=60, pausa=6, media_type='REELS', video_url=u, caption=texto, share_to_feed='true')
+            return publicar_contenedor(cid)
+        except RuntimeError as e:
+            if i == intentos - 1 or 'no pudo procesar' not in str(e):
+                raise
+            print(f'  {e} Reintento en 60 s.')
+            time.sleep(60)
 
 
 def verificar():

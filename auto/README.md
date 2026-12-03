@@ -17,3 +17,6 @@ Probar en local: `python auto/generar.py --fecha 2026-12-10 --sin-reel` (despué
 
 Revisión permanente: en cada corrida, los días automáticos ya armados que todavía no empezaron a publicarse se vuelven a pasar por
 `scripts/revisar.py`; si no pasan (por ejemplo, cambiaron precios en `kit/README.md`), se rehacen solos.
+
+Respaldo de horarios: los cron de GitHub a veces no corren (el 03/12 «generar» no corrió ninguna de sus 3 veces). Por eso
+`publicar` (que dispara cron-job.org 7 veces por día) revisa al final que existan los próximos 3 días y, si falta alguno, lanza `generar`.

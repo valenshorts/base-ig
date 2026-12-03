@@ -205,7 +205,7 @@ def main():
         filtros.append(f"[0:v]ass={ass}:fontsdir={fuentes}[vid]")
         vmap, vcod = '[vid]', ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
     else:
-        vmap, vcod = '0:v', ['-c:v', 'copy']
+        vmap, vcod = '0:v', ['-c:v', 'copy', '-movflags', '+faststart']
     cmd += ['-filter_complex', ';'.join(filtros), '-map', vmap, '-map', '[a]', *vcod,
             '-c:a', 'aac', '-b:a', '192k', '-shortest', a.salida]
     subprocess.run(cmd, check=True)
