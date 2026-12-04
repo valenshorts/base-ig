@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuántas calorías tiene *1* *g* *de* *grasa*?",
+    "emoji": "🫒"
+   },
+   "voz": "¿Cuántas calorías tiene un gramo de grasa?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuántas calorías tiene 1 g de grasa?",
+    "opciones": [
+     [
+      "🔥",
+      "4 kcal"
+     ],
+     [
+      "🔥",
+      "7 kcal"
+     ],
+     [
+      "🔥",
+      "9 kcal"
+     ],
+     [
+      "🔥",
+      "12 kcal"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Nueve calorías."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.387,
+   "datos": {
+    "texto": "Grasa",
+    "valor": 9,
+    "unidad": "kcal por gramo",
+    "emoji": "🫒"
+   },
+   "voz": "Nueve por gramo, contra cuatro de la proteína."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Más del *doble*",
+    "fuente": "FAO, factores de Atwater",
+    "emoji": "⚖️",
+    "extra": "Proteína: 4 kcal",
+    "extra_emoji": "🍗"
+   },
+   "voz": "Más del doble: por eso el aceite suma tanto."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_prot_vain",
+    "nombre": "ENA Whey",
+    "chip": "$66.900"
+   },
+   "voz": "Proteína, cuatro por gramo."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "ena_truemade_vainilla",
+     "pote300",
+     "whey_star_2lb_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que cuenta calorías. Pedí la tuya, link en la bio."
+  }
+ ]
+}
