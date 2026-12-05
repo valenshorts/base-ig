@@ -1,0 +1,86 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿La proteína *engorda*?",
+    "emoji": "🥤"
+   },
+   "voz": "¿La proteína en polvo engorda?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿La proteína en polvo engorda?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2,
+    "respuesta": "Mito"
+   },
+   "voz": "Mito."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.387,
+   "datos": {
+    "texto": "Proteína",
+    "valor": 4,
+    "unidad": "kcal por gramo",
+    "emoji": "🥤"
+   },
+   "voz": "Aporta cuatro calorías por gramo, como cualquier proteína."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Cuenta el *total* *del* *día*",
+    "fuente": "FAO, factores de Atwater",
+    "emoji": "⚖️",
+    "extra": "No un solo alimento",
+    "extra_emoji": "✅"
+   },
+   "voz": "Lo que cuenta es el total de calorías del día."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "whey_star_2lb_vainilla",
+    "nombre": "Star Whey",
+    "chip": "$81.900"
+   },
+   "voz": "Por ejemplo, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.806,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_truemade_vainilla",
+     "pote300",
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g"
+    ]
+   },
+   "voz": "Mandáselo al que le tiene miedo al shake. Pedí la tuya, link en la bio."
+  }
+ ]
+}
