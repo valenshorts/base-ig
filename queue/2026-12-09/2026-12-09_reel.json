@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta proteína tiene el *atún*?",
+    "emoji": "🐟"
+   },
+   "voz": "¿Cuánta proteína tiene el atún al natural?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Atún al natural: ¿cuánta proteína?",
+    "opciones": [
+     [
+      "🐟",
+      "5 g"
+     ],
+     [
+      "🐟",
+      "10 g"
+     ],
+     [
+      "🐟",
+      "20 a 25 g"
+     ],
+     [
+      "🐟",
+      "50 g"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Entre veinte y veinticinco gramos."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Cada 100 g",
+    "valor": 20,
+    "unidad": "g de proteína o más",
+    "emoji": "🐟"
+   },
+   "voz": "Veinte gramos o más cada cien, escurrido."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Y poca *grasa*",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🥫",
+    "extra": "Menos de 1 g cada 100 g",
+    "extra_emoji": "🐟"
+   },
+   "voz": "Y casi nada de grasa."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "mp_whey_brownie",
+    "nombre": "MyProtein Impact",
+    "chip": "$78.900"
+   },
+   "voz": "Otra opción práctica."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "mp_whey_brownie",
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g",
+     "ena_prot_vain"
+    ]
+   },
+   "voz": "Mandáselo al fan de las latas. Pedí la tuya, link en la bio."
+  }
+ ]
+}
