@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta *deshidratación* te frena?",
+    "emoji": "💧"
+   },
+   "voz": "¿Cuánta deshidratación ya te frena?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuánta deshidratación ya te frena?",
+    "opciones": [
+     [
+      "💧",
+      "2 %"
+     ],
+     [
+      "💧",
+      "10 %"
+     ],
+     [
+      "💧",
+      "20 %"
+     ],
+     [
+      "💧",
+      "30 %"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "Solo un dos por ciento."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "En 70 kg: 1,4 kg",
+    "valor": 2,
+    "unidad": "% del peso corporal",
+    "emoji": "💧"
+   },
+   "voz": "Dos por ciento de tu peso corporal."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "En 70 kg son *1,4* *kg*",
+    "fuente": "ACSM, ejercicio y reposición de líquidos (2007)",
+    "emoji": "⚖️",
+    "extra": "Pesate antes y después",
+    "extra_emoji": "💧"
+   },
+   "voz": "En alguien de setenta kilos, casi un kilo y medio."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_creaelec_bluelemon",
+    "nombre": "ENA Crea + electrolitos",
+    "chip": "$28.900"
+   },
+   "voz": "Esta trae electrolitos."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_creaelec_bluelemon",
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g"
+    ]
+   },
+   "voz": "Mandáselo al que entrena sin botella. Pedí la tuya, link en la bio."
+  }
+ ]
+}
