@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánto tenés que *dormir*?",
+    "emoji": "😴"
+   },
+   "voz": "¿Cuántas horas tenés que dormir?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Adultos: ¿cuántas horas de sueño?",
+    "opciones": [
+     [
+      "😴",
+      "5 horas"
+     ],
+     [
+      "😴",
+      "6 horas"
+     ],
+     [
+      "😴",
+      "7 o más"
+     ],
+     [
+      "😴",
+      "12 horas"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Siete o más."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Por noche, adultos",
+    "valor": 7,
+    "unidad": "horas o más",
+    "emoji": "😴"
+   },
+   "voz": "Siete horas o más por noche."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Todas las *noches*",
+    "fuente": "AASM y SRS, recomendación para adultos (2015)",
+    "emoji": "🛏️",
+    "extra": "Mismo horario",
+    "extra_emoji": "⏰"
+   },
+   "voz": "Y de forma regular, todas las noches."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g",
+     "mp_whey_brownie"
+    ]
+   },
+   "voz": "Mandáselo al que duerme cinco horas. Link en la bio."
+  }
+ ]
+}
