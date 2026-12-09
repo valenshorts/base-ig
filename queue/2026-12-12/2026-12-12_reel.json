@@ -1,0 +1,82 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Qué creatina *elegir*?",
+    "emoji": "🧪"
+   },
+   "voz": "¿Qué creatina conviene elegir?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuál es la creatina más estudiada?",
+    "opciones": [
+     [
+      "🧪",
+      "Monohidrato"
+     ],
+     [
+      "🧪",
+      "HCL"
+     ],
+     [
+      "🧪",
+      "Etil éster"
+     ],
+     [
+      "🧪",
+      "Alcalina"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "Monohidrato."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "La que tiene *más* *estudios*",
+    "fuente": "ISSN, posición sobre creatina (2017)",
+    "emoji": "🔍",
+    "extra": "Que diga monohidrato",
+    "extra_emoji": "✅"
+   },
+   "voz": "Es la forma con más estudios."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "on_creatine",
+    "nombre": "ON Creatine",
+    "chip": "$28.900"
+   },
+   "voz": "Como esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "on_creatine",
+     "creatina_gold_300g",
+     "mp_whey_brownie",
+     "ena_crea_neutra"
+    ]
+   },
+   "voz": "Mandáselo al que duda qué creatina comprar. Pedí la tuya, link en la bio."
+  }
+ ]
+}
