@@ -39,6 +39,7 @@ for d in sorted(glob.glob(os.path.join(RAIZ, 'queue', '20*'))):
         print(f'{fecha}: falló la voz, el reel queda como estaba')
         continue
     os.replace(salida, reel)
-    open(os.path.join(d, 'voz.ok'), 'w').write(f'voz de Valentín agregada {datetime.datetime.utcnow().isoformat()}Z\n')
+    modelo = os.environ.get('ELEVENLABS_MODEL') or json.load(open(os.path.join(RAIZ, 'videos', 'marca.json'), encoding='utf-8'))['voz_valentin']['modelos'][0]
+    open(os.path.join(d, 'voz.ok'), 'w').write(f'voz de Valentín agregada {datetime.datetime.utcnow().isoformat()}Z · modelo {modelo}\n')
     hechos += 1
 print(f'Reels con voz nuevos: {hechos}')

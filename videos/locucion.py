@@ -19,9 +19,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 MARCA = json.load(open(os.path.join(AQUI, 'marca.json'), encoding='utf-8'))
 VOZ = MARCA.get('voz_valentin', {})
 VOICE_ID = os.environ.get('ELEVENLABS_VOICE_ID') or VOZ.get('voice_id', 'qmpwT5HT1XfyskglZrAE')
-MODELOS = [m for m in [os.environ.get('ELEVENLABS_MODEL')] + VOZ.get('modelos', ['eleven_v3', 'eleven_multilingual_v2']) if m]
+MODELOS = [m for m in [os.environ.get('ELEVENLABS_MODEL')] + VOZ.get('modelos', ['eleven_v4']) if m]
 BEAT = 60 / MARCA.get('bpm', 124)
 HOSTS = ['api.elevenlabs.io', 'api.us.elevenlabs.io']   # la cuenta de Valentín usa api.us
+# 09/12/2026 Valentín: SIEMPRE Eleven v4 (como El Porqué de Todo). Sin plan B a v3: si v4 falla, no se deja
+# voz.ok y el workflow «voz» lo reintenta en la próxima hora.
 
 
 def run(*a):
@@ -40,7 +42,7 @@ def tts(texto, previo, siguiente, dst):
     for host, modelo in [(h, m) for h in HOSTS for m in MODELOS]:
         cuerpo = {'text': texto, 'model_id': modelo,
                   'voice_settings': {'stability': VOZ.get('stability', 0.5), 'similarity_boost': VOZ.get('similarity', 0.75)}}
-        if modelo != 'eleven_v3':   # v3 no acepta texto previo/siguiente
+        if not modelo.startswith(('eleven_v3', 'eleven_v4')):   # v3/v4 no aceptan texto previo/siguiente
             cuerpo.update(previous_text=previo or None, next_text=siguiente or None)
         req = urllib.request.Request(
             f'https://{host}/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128',

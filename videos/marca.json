@@ -11,8 +11,7 @@
     "nombre": "Valentin (voz clonada de Valentín en ElevenLabs)",
     "voice_id": "qmpwT5HT1XfyskglZrAE",
     "modelos": [
-      "eleven_v3",
-      "eleven_multilingual_v2"
+      "eleven_v4"
     ],
     "stability": 0.5,
     "similarity": 0.75

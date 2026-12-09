@@ -13,6 +13,10 @@ on:
         description: 'Solo probar la clave: genera una frase de prueba en videos/voces/valentin/prueba_api.mp3'
         type: boolean
         default: false
+      rehacer:
+        description: 'Fechas a rehacer con la voz actual, separadas por coma (ej. 2026-12-09,2026-12-10): vuelve a renderizar el reel sin voz y le pone la voz de nuevo'
+        type: string
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -31,6 +35,20 @@ jobs:
           python-version: '3.12'
       - name: ffmpeg
         run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Rehacer reels (render sin voz)
+        if: github.event_name == 'workflow_dispatch' && inputs.rehacer != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-color-emoji
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+          for f in $(echo "${{ inputs.rehacer }}" | tr ',' ' '); do
+            d="queue/$f"
+            [ -f "$d/estado.json" ] && grep -q '"reel"' "$d/estado.json" && { echo "$f: el reel ya se publicó, no se toca"; continue; }
+            g=$(ls $d/*_reel.json | head -1)
+            echo "== $f ($g)"
+            python videos/hacer_reel.py "$g" --out "$d/reel.mp4"
+            rm -f "$d/voz.ok"
+          done
       - name: Prueba de la clave
         if: github.event_name == 'workflow_dispatch' && inputs.prueba
         env:
