@@ -1,0 +1,75 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿Creatina *solo* *con* *agua*?",
+    "emoji": "💧"
+   },
+   "voz": "¿La creatina se toma solo con agua?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿La creatina se toma solo con agua?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2,
+    "respuesta": "Mito"
+   },
+   "voz": "Mito."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Con lo que *quieras*",
+    "fuente": "ISSN, posición sobre creatina (2017)",
+    "emoji": "🥤",
+    "extra": "Agua, jugo o shake",
+    "extra_emoji": "✅"
+   },
+   "voz": "Agua, jugo, leche o en tu shake."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "pote300",
+    "nombre": "Star pote 300 g",
+    "chip": "$28.900"
+   },
+   "voz": "Por ejemplo, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "pote300",
+     "mp_whey_brownie",
+     "ena_crea_neutra",
+     "platinum1kg_vainilla"
+    ]
+   },
+   "voz": "Mandáselo a tu compañero de gym. Pedí la tuya, link en la bio."
+  }
+ ]
+}
