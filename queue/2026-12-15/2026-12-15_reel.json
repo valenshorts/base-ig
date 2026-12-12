@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Dónde hay *creatina*?",
+    "emoji": "🥩"
+   },
+   "voz": "¿Dónde hay creatina en la comida?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Dónde hay creatina en la comida?",
+    "opciones": [
+     [
+      "🥩",
+      "Carnes"
+     ],
+     [
+      "🍎",
+      "Frutas"
+     ],
+     [
+      "🥬",
+      "Verduras"
+     ],
+     [
+      "🍚",
+      "Arroz"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "En carnes y pescados."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.871,
+   "datos": {
+    "texto": "",
+    "valor": 2,
+    "unidad": "g, como máximo",
+    "emoji": "🥩"
+   },
+   "voz": "Uno a dos gramos cada medio kilo de carne cruda."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 4.355,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Habría que comer *mucha* *carne*",
+    "fuente": "ISSN, posición sobre creatina (2017)",
+    "emoji": "🥩",
+    "extra": "Parte se va al cocinar",
+    "extra_emoji": "🔥"
+   },
+   "voz": "Para llegar a tres o cinco gramos, habría que comer mucha."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_crea_neutra",
+    "nombre": "Creatina ENA",
+    "chip": "$26.900"
+   },
+   "voz": "Por eso, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_crea_neutra",
+     "platinum1kg_vainilla",
+     "on_creatine",
+     "ena_truemade_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al carnívoro del grupo. Pedí la tuya, link en la bio."
+  }
+ ]
+}
