@@ -1,0 +1,75 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿La whey es *solo* *para* *hombres*?",
+    "emoji": "🥤"
+   },
+   "voz": "¿La whey es solo para hombres?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿La whey es solo para hombres?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2,
+    "respuesta": "Mito"
+   },
+   "voz": "Mito."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Es un *nutriente*",
+    "fuente": "EFSA, declaraciones de propiedades saludables",
+    "emoji": "🥛",
+    "extra": "Para cualquier persona",
+    "extra_emoji": "✅"
+   },
+   "voz": "Es un nutriente: le sirve a cualquiera."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_prot_vain",
+    "nombre": "ENA Whey",
+    "chip": "$66.900"
+   },
+   "voz": "Por ejemplo, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "on_creatine",
+     "ena_truemade_vainilla",
+     "pote300"
+    ]
+   },
+   "voz": "Mandáselo a tu amiga que entrena. Pedí la tuya, link en la bio."
+  }
+ ]
+}
