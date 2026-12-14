@@ -1,0 +1,82 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuál es el *pescado* *graso*?",
+    "emoji": "🐟"
+   },
+   "voz": "¿Cuál de estos es un pescado graso?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuál es un pescado graso?",
+    "opciones": [
+     [
+      "🐟",
+      "Caballa"
+     ],
+     [
+      "🐟",
+      "Merluza"
+     ],
+     [
+      "🐟",
+      "Lenguado"
+     ],
+     [
+      "🐟",
+      "Bacalao"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "La caballa."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Ahí están el *EPA* *y* *DHA*",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🐟",
+    "extra": "Caballa, salmón, sardina",
+    "extra_emoji": "✅"
+   },
+   "voz": "Los grasos son los que traen EPA y DHA."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_omega3",
+    "nombre": "Omega 3 ENA",
+    "chip": "$27.900"
+   },
+   "voz": "Y si no comés pescado, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_omega3",
+     "ena_truemade_vainilla",
+     "pote300",
+     "whey_star_2lb_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que nunca come pescado. Link en la bio."
+  }
+ ]
+}
