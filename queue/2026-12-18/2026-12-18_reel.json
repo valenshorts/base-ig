@@ -1,0 +1,82 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Para qué sirve el *magnesio*?",
+    "emoji": "💊"
+   },
+   "voz": "¿Para qué sirve el magnesio?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Para qué sirve el magnesio?",
+    "opciones": [
+     [
+      "💪",
+      "Músculos"
+     ],
+     [
+      "👁️",
+      "Vista"
+     ],
+     [
+      "💇",
+      "Pelo"
+     ],
+     [
+      "💅",
+      "Uñas"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "Los músculos."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Contribuye a disminuir el *cansancio*",
+    "fuente": "EFSA, declaraciones de propiedades saludables",
+    "emoji": "🔋",
+    "extra": "Según la EFSA",
+    "extra_emoji": "✅"
+   },
+   "voz": "Y contribuye a disminuir el cansancio y la fatiga."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "star_citratomg",
+    "nombre": "Magnesio Star",
+    "chip": "$10.900"
+   },
+   "voz": "Por ejemplo, este."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "star_citratomg",
+     "pote300",
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g"
+    ]
+   },
+   "voz": "Mandáselo a quien toma magnesio. Pedí el tuyo, link en la bio."
+  }
+ ]
+}
