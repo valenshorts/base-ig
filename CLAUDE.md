@@ -12,3 +12,9 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
   en la nube de Claude suele estar bloqueado. Nada de canciones con derechos.
 - **gsap / hyperframes**: disponibles para animaciones nuevas en reels (texto que entra letra por letra, rebotes).
   No cambiar el motor de reels ni el estilo aprobado («dopamínico») sin el OK de Valentín.
+- **rea-video** (skill): desarma un reel de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
+  y arma el plan para replicarlo. Usarla cuando Valentín pase un reel de otra marca para copiar la técnica.
+
+## PRIMERO EN EL PRÓXIMO CHAT (pedido de Valentín, 15/12)
+Antes de hacer nada, decirle qué se puede mejorar en el PRÓXIMO reel con earshot, gsap, hyperframes y rea-video:
+propuestas concretas para el reel que sigue, no genéricas. Cuando las haya visto, borrar esta sección.
