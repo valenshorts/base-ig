@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuántos carbos tiene una *banana*?",
+    "emoji": "🍌"
+   },
+   "voz": "¿Cuántos carbohidratos tiene una banana?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Banana mediana: ¿cuántos carbos?",
+    "opciones": [
+     [
+      "🍌",
+      "5 g"
+     ],
+     [
+      "🍌",
+      "15 g"
+     ],
+     [
+      "🍌",
+      "27 g"
+     ],
+     [
+      "🍌",
+      "60 g"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Unos veintisiete gramos."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Banana mediana",
+    "valor": 27,
+    "unidad": "g de carbohidratos",
+    "emoji": "🍌"
+   },
+   "voz": "Veintisiete gramos, en una banana mediana."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Y unas *105* *kcal*",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🍌",
+    "extra": "Banana mediana",
+    "extra_emoji": "⚖️"
+   },
+   "voz": "Y cerca de ciento cinco calorías."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "mp_whey_brownie",
+    "nombre": "MyProtein Impact",
+    "chip": "$78.900"
+   },
+   "voz": "Sumala al shake con esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "mp_whey_brownie",
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g",
+     "ena_prot_vain"
+    ]
+   },
+   "voz": "Mandáselo al que come banana antes de entrenar. Link en la bio."
+  }
+ ]
+}
