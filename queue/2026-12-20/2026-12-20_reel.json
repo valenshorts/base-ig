@@ -1,0 +1,72 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Papa o *batata*?",
+    "emoji": "🍠"
+   },
+   "voz": "¿Papa o batata, cuál tiene menos calorías?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Papa o batata: cuál tiene menos?",
+    "opciones": [
+     [
+      "🥔",
+      "Papa"
+     ],
+     [
+      "🍠",
+      "Batata"
+     ],
+     [
+      "🤝",
+      "Casi igual"
+     ],
+     [
+      "🤷",
+      "Ni idea"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Casi igual."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Cambia *cómo* *la* *cocinás*",
+    "fuente": "USDA FoodData Central (hervidas, sin cáscara)",
+    "emoji": "🍳",
+    "extra": "Frita suma mucho",
+    "extra_emoji": "⚠️"
+   },
+   "voz": "Lo que cambia es cómo la cocinás."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g"
+    ]
+   },
+   "voz": "Mandáselo al que cambió la papa por batata. Link en la bio."
+  }
+ ]
+}
