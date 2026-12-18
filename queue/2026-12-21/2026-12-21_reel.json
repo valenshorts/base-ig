@@ -1,0 +1,82 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Qué bebida vegetal tiene *más* *proteína*?",
+    "emoji": "🥛"
+   },
+   "voz": "¿Qué bebida vegetal tiene más proteína?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Qué bebida vegetal tiene más proteína?",
+    "opciones": [
+     [
+      "🫘",
+      "Soja"
+     ],
+     [
+      "🥥",
+      "Coco"
+     ],
+     [
+      "🌾",
+      "Avena"
+     ],
+     [
+      "🍚",
+      "Arroz"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "La de soja."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Cerca de *3* *g* cada 100 ml",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🫘",
+    "extra": "Las otras, 1 g o menos",
+    "extra_emoji": "⚖️"
+   },
+   "voz": "Cerca de tres gramos cada cien mililitros."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_prot_vain",
+    "nombre": "ENA Whey",
+    "chip": "$66.900"
+   },
+   "voz": "Para sumar más, esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g",
+     "mp_whey_brownie"
+    ]
+   },
+   "voz": "Mandáselo al que toma leche vegetal. Link en la bio."
+  }
+ ]
+}
