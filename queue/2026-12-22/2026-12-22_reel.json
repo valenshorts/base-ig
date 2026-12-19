@@ -1,0 +1,65 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 3.871,
+   "datos": {
+    "eb": "Mito o verdad",
+    "texto": "¿El músculo *pesa* *más*?",
+    "emoji": "⚖️"
+   },
+   "voz": "¿Un kilo de músculo pesa más que uno de grasa?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿El músculo pesa más que la grasa?",
+    "opciones": [
+     [
+      "✅",
+      "Verdad"
+     ],
+     [
+      "❌",
+      "Mito"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2,
+    "respuesta": "Mito"
+   },
+   "voz": "Mito."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Ocupa *menos* *lugar*",
+    "fuente": "Densidad: músculo ≈ 1,06 g/ml · grasa ≈ 0,9 g/ml",
+    "emoji": "📏",
+    "extra": "Un kilo es un kilo",
+    "extra_emoji": "⚖️"
+   },
+   "voz": "Pesan lo mismo, pero el músculo ocupa menos lugar."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "creatina_gold_300g",
+     "mp_whey_brownie",
+     "ena_crea_neutra"
+    ]
+   },
+   "voz": "Mandáselo al que vive arriba de la balanza. Link en la bio."
+  }
+ ]
+}
