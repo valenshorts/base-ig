@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿El pan integral tiene *menos* *calorías*?",
+    "emoji": "🍞"
+   },
+   "voz": "¿El pan integral tiene menos calorías?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿El integral tiene menos calorías?",
+    "opciones": [
+     [
+      "🍞",
+      "Mucho menos"
+     ],
+     [
+      "🍞",
+      "Casi igual"
+     ],
+     [
+      "🍞",
+      "Más"
+     ],
+     [
+      "🤷",
+      "Ni idea"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2
+   },
+   "voz": "Casi igual."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.871,
+   "datos": {
+    "texto": "Integral, cada 100 g",
+    "valor": 6,
+    "unidad": "g de fibra",
+    "emoji": "🍞"
+   },
+   "voz": "Pero trae unos seis gramos de fibra cada cien."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "La diferencia es la *fibra*",
+    "fuente": "USDA FoodData Central, cada 100 g",
+    "emoji": "🌾",
+    "extra": "Más del doble",
+    "extra_emoji": "✅"
+   },
+   "voz": "La diferencia está en la fibra, no en las calorías."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_gold_300g",
+     "mp_whey_brownie",
+     "ena_crea_neutra",
+     "platinum1kg_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que cambió al integral. Link en la bio."
+  }
+ ]
+}
