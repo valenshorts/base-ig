@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánto suma la *piel* *del* *pollo*?",
+    "emoji": "🍗"
+   },
+   "voz": "¿Cuántas calorías suma la piel del pollo?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuánto suma la piel del pollo?",
+    "opciones": [
+     [
+      "🍗",
+      "+5 kcal"
+     ],
+     [
+      "🍗",
+      "+30 kcal"
+     ],
+     [
+      "🍗",
+      "+150 kcal"
+     ],
+     [
+      "🍗",
+      "+300 kcal"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2
+   },
+   "voz": "Unas treinta."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 3.387,
+   "datos": {
+    "texto": "Cada 100 g, con piel",
+    "valor": 32,
+    "unidad": "kcal más",
+    "emoji": "🍗"
+   },
+   "voz": "Treinta y dos calorías más cada cien gramos."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Casi el *doble* *de* *grasa*",
+    "fuente": "USDA FoodData Central (pechuga asada)",
+    "emoji": "🍗",
+    "extra": "3,6 g → 7,8 g",
+    "extra_emoji": "⚖️"
+   },
+   "voz": "Y casi el doble de grasa."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "mp_whey_brownie",
+     "ena_crea_neutra",
+     "platinum1kg_vainilla",
+     "on_creatine"
+    ]
+   },
+   "voz": "Mandáselo al que se come la piel. Link en la bio."
+  }
+ ]
+}
