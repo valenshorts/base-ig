@@ -11,7 +11,8 @@
 - **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
   (`python videos/hacer_reel.py guion.json --preview carpeta`): `revisar.py` mide los posts pero no ve textos pisados en el reel.
   La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
-- Pendiente de Valentín: las dos rutinas diarias de Claude (16:31 y 21:13) ya no hacen falta y gastan uso.
+- **PENDIENTE (Valentín, 22/12): hacerse un TikTok de BASE Suplementos** y subir ahí la serie 3D. Recordárselo hasta que esté.
+- Las dos rutinas viejas de Claude (16:31 y 21:13) las apagó Valentín el 22/12. Las reemplaza `generar`.
 - Ventas, clientes y CRM: planilla «📊 BASE Suplementos - Gestión» (Google Sheets). Precios: `kit/README.md`.
 
 Reglas, marca y estilo: skill `base-suplementos` y `README.md`. Reels: `videos/` (motor `hacer_reel.py`).

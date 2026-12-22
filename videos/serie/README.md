@@ -15,4 +15,11 @@ Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho) con 
 2. Subirlo a una rama: el workflow genera voz y video. Mirar `listos/<id>_hoja.jpg` y chequear la voz. Recién ahí, a main.
 - Los personajes no cambian de color entre capítulos: copiar `personaje` del último capítulo donde salió (creatina: `unpoquito`; whey: `nochebuena`).
 - El shaker es alto: con frases de 3 renglones usar `cam: medio`, si no el texto pisa la tapa.
-- `extras/`: fotos de los personajes y las muestras de historias y flyers (propuestas del 22/12, a la espera del OK).
+- `extras/`: primeras muestras (22/12).
+
+## Historias e historietas (aprobadas por Valentín el 22/12)
+Todo en `historias/piezas.json`: textos de cada **duelo** («respondé 1 o 2»), **captura** (video que pasa rápido) e **historieta** (4 cuadros), y qué sale cada día (`dias`).
+- Reemplazan la historia de las 11:00, la de las 21:30 (hablaban del reel automático) y, dos veces por semana, el post de las 13:00. El de las 19:30 no: lo anuncia la historia de las 18:00.
+- Desde el 01/01 las historias rotan solas (`rotar`). Las historietas NO se repiten: hay hasta el 05/01, sumar más con su fecha.
+- Sumar una: texto en `piezas.json`, foto en `fotos.py` si hace falta, `python videos/serie/historias/hacer.py` y MIRARLA en `listas/`.
+- La API no permite sticker de encuesta: siempre respuesta escrita.
