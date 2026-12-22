@@ -36,7 +36,7 @@ jobs:
         run: python videos/serie/diario.py producir
       - name: Poner en la cola
         if: always() && github.ref_name == 'main'
-        run: git pull -q --ff-only origin main; python videos/serie/diario.py poner
+        run: git pull -q --ff-only origin main; python videos/serie/diario.py poner; python videos/serie/diario.py historias
       - name: Guardar
         if: always()
         run: |

@@ -53,7 +53,8 @@
    "id": "historia4",
    "tipo": "historia",
    "hora": "21:30",
-   "imagen": "historia4.jpg"
+   "imagen": "historia4.jpg",
+   "serie": "duelo:arana"
   }
  ]
 }

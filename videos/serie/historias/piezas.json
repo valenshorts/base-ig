@@ -1,0 +1,56 @@
+{
+ "duelos": {
+  "arana":     {"foto": "d_arana", "t": "¿Cómo está<br><b>la tuya</b>?", "a": "Tomándose", "b": "Con la araña"},
+  "moho":      {"foto": "d_moho", "t": "Tu shaker<br><b>ahora</b>", "a": "Limpito", "b": "Tiene vida"},
+  "mesa":      {"foto": "d_mesa", "t": "Esta noche<br>gana <b>uno</b>", "a": "La proteína", "b": "El pan dulce"},
+  "frutas":    {"foto": "d_pan", "t": "El pan dulce<br><b>va</b>", "a": "Con frutas", "b": "Sin frutas"},
+  "desayuno":  {"foto": "d_cocina", "t": "Hoy<br><b>desayunaste</b>", "a": "Lo de siempre", "b": "Pan dulce"},
+  "magnesio":  {"foto": "d_magnesio", "t": "¿Compraste algo<br><b>sin saber</b> qué era?", "a": "Jamás", "b": "Tengo tres"},
+  "hora":      {"foto": "d_pre", "t": "¿A qué hora<br><b>entrenás</b>?", "a": "De día", "b": "A las once"},
+  "domingo":   {"foto": "d_whey", "t": "El domingo<br><b>es para</b>", "a": "Descansar", "b": "Entrenar"},
+  "scoop":     {"foto": "d_scoop", "t": "El scoop<br><b>aparece</b>", "a": "De una", "b": "Cavando"},
+  "quedapan":  {"foto": "d_cocina", "t": "¿Cuánto pan<br>dulce <b>queda</b>?", "a": "Nada", "b": "Tres enteros"},
+  "volves":    {"foto": "d_gym", "t": "Es lunes.<br>¿<b>Volvés</b>?", "a": "Hoy mismo", "b": "En enero"},
+  "poquito":   {"foto": "d_gym", "t": "En el gimnasio<br><b>vos sos</b>", "a": "El que presta", "b": "El que pide"},
+  "conque":    {"foto": "d_crea", "t": "La creatina<br><b>la tomás con</b>", "a": "Agua", "b": "Lo que haya"},
+  "pote":      {"foto": "d_triste", "t": "El pote vacío<br><b>termina</b>", "a": "En la basura", "b": "Con tornillos"},
+  "duraste":   {"foto": "d_ano", "t": "Este año<br><b>duraste</b>", "a": "Todo el año", "b": "Once días"}
+ },
+ "capturas": {
+  "quien":  {"t": "¿Quién sos en<br><b>el gimnasio</b>?", "p": "y mandanos quién te tocó", "c": [
+   ["creatina", "La creatina", "Te compran con ganas y se olvidan"], ["shaker", "El shaker", "Hace tres días que no te bañás"], ["pre", "El pre-entreno", "Aparecés a las once de la noche"], ["whey", "La proteína", "Todos te buscan y vos lo sabés"], ["magnesio", "El magnesio", "Nadie sabe bien para qué viniste"]]},
+  "excusa": {"t": "Tu excusa<br><b>de hoy</b>", "p": "y mandanos cuál te tocó", "c": [
+   ["creatina", "El lunes arranco", "Lo dijiste también el lunes"], ["shaker", "No lavé el shaker", "Y ya no se puede abrir"], ["pre", "Se me hizo tarde", "Son las seis de la tarde"], ["whey", "Recién comí", "Hace tres horas"], ["magnesio", "Llueve un poco", "El gimnasio tiene techo"]]},
+  "amigo":  {"t": "Tu amigo del<br>gimnasio <b>es</b>", "p": "y mandásela", "c": [
+   ["creatina", "El fantasma", "Promete ir y nunca va"], ["shaker", "El sin toalla", "Todos saben quién es"], ["pre", "El acelerado", "Habla entre cada repetición"], ["whey", "El del espejo", "Una serie, diez fotos"], ["magnesio", "El perdido", "Fue una vez y preguntó todo"]]}
+ },
+ "historietas": {
+  "creatina": {"t": "Creatina <b>abandonada</b>", "v": [["v1", "Me compraste<br>en marzo."], ["v2", "Ella es Marta.<br>Vivimos juntas."], ["v3", "¿¡Es hoy!?"], ["v4", "Los fideos."]], "pie": "Etiquetá al que la tiene así",
+   "texto": "Me compraste en marzo. Marta, la araña, me conoce más que vos. 🕷️\n\n🏷️ Etiquetá al que tiene la creatina juntando tierra.\n\n💸 Si se te terminó de verdad, por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900"},
+  "shaker": {"t": "El shaker <b>del lunes</b>", "v": [["s1", "Me usaste<br>el lunes."], ["s2", "Hay algo<br>adentro mío."], ["s3", "¡Hola!"], ["s4", "Paga alquiler."]], "pie": "Etiquetá al que no lo lava",
+   "texto": "Lo usaste el lunes. Hoy ya tiene inquilino. 🦠\n\n🧼 Agua, detergente y 30 segundos apenas terminás de tomar. Listo, no hay más ciencia.\n\n🏷️ Etiquetá al que no lava el shaker."},
+  "poquito": {"t": "¿Me das <b>un poquito</b>?", "v": [["p1", "Ahí viene<br>otra vez."], ["p2", "«Un poquito»,<br>dice."], ["p3", "¡Trajo un<br>táper!"], ["p4", "Comprate<br>la tuya."]], "pie": "Etiquetá al que siempre pide",
+   "texto": "«¿Me das un poquito?» Y sacó un táper. 🥡\n\n🏷️ Etiquetá al que hace tres meses toma creatina gratis.\n\n💸 Para que se compre la suya, por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900"},
+  "once": {"t": "Las once <b>de la noche</b>", "v": [["n1", "Yo ya estaba<br>durmiendo."], ["n2", "¿Por qué<br>me abrís?"], ["n3", "Tengo cafeína,<br>hermano."], ["n4", "Andá<br>a dormir."]], "pie": "Etiquetá al que entrena a cualquier hora",
+   "texto": "Son las once de la noche y vos con el pre-entreno en la mano. 🌙\n\n☕ Muchos pre-entrenos traen cafeína: mirá la etiqueta antes de tomarlo tarde.\n\n🏷️ Etiquetá al que entrena a cualquier hora."}
+ },
+ "rotar": {
+  "desde": "2027-01-01",
+  "historia1": ["captura:excusa", "duelo:conque", "captura:amigo", "duelo:hora", "captura:quien", "duelo:scoop"],
+  "historia4": ["duelo:moho", "duelo:arana", "duelo:poquito", "duelo:magnesio", "duelo:pote"]
+ },
+ "dias": {
+  "2026-12-22": {"historia4": "duelo:arana"},
+  "2026-12-23": {"historia1": "captura:quien", "historia4": "duelo:moho"},
+  "2026-12-24": {"historia1": "duelo:mesa", "historia4": "duelo:frutas"},
+  "2026-12-25": {"historia1": "duelo:desayuno", "historia4": "duelo:magnesio"},
+  "2026-12-26": {"historia1": "captura:excusa", "historia4": "duelo:hora", "post1": "historieta:creatina"},
+  "2026-12-27": {"historia1": "duelo:domingo", "historia4": "duelo:scoop"},
+  "2026-12-28": {"historia1": "duelo:volves", "historia4": "duelo:quedapan"},
+  "2026-12-29": {"historia1": "captura:amigo", "historia4": "duelo:poquito", "post1": "historieta:shaker"},
+  "2026-12-30": {"historia1": "duelo:conque", "historia4": "duelo:pote"},
+  "2026-12-31": {"historia1": "captura:quien", "historia4": "duelo:duraste"},
+  "2027-01-02": {"post1": "historieta:poquito"},
+  "2027-01-05": {"post1": "historieta:once"}
+ }
+}

@@ -5,7 +5,8 @@
    "id": "historia1",
    "tipo": "historia",
    "hora": "11:00",
-   "imagen": "historia1.jpg"
+   "imagen": "historia1.jpg",
+   "serie": "duelo:desayuno"
   },
   {
    "id": "post1",
@@ -53,7 +54,8 @@
    "id": "historia4",
    "tipo": "historia",
    "hora": "21:30",
-   "imagen": "historia4.jpg"
+   "imagen": "historia4.jpg",
+   "serie": "duelo:magnesio"
   }
  ]
 }

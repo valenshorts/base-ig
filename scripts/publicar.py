@@ -86,6 +86,10 @@ def url(carpeta, archivo):
 
 
 def publicar_historia(carpeta, archivo='historia.jpg'):
+    if archivo.endswith('.mp4'):
+        u = url(carpeta, archivo)
+        calentar(u)
+        return publicar_contenedor(crear(intentos=60, pausa=6, media_type='STORIES', video_url=u))
     return publicar_contenedor(crear(media_type='STORIES', image_url=url(carpeta, archivo)))
 
 
@@ -163,7 +167,7 @@ def dia_con_plan(carpeta, d, fecha, hoy, ahora, estado):
                     estado[iid] = {'omitida': 'se aprobó después de su día'}
                     print(f'  historia «{iid}»: omitida (era de otro día).')
                     continue
-                pid = publicar_historia(carpeta, it['imagen'])
+                pid = publicar_historia(carpeta, it.get('video') or it['imagen'])
             elif tipo == 'post':
                 pid = publicar_post(carpeta, it['imagenes'], leer(d, it['texto']))
             elif tipo == 'reel':

@@ -189,7 +189,10 @@ def revisar(carpeta):
                 rv.texto(it.get('texto', f'{iid}.txt'))
                 resumen.append(f'{hora} · post «{iid}» ({len(imgs)} imagen/es)')
             elif tipo == 'historia':
-                rv.imagen(it.get('imagen', ''), 'historia')
+                if it.get('video'):
+                    rv.video(it['video'])
+                else:
+                    rv.imagen(it.get('imagen', ''), 'historia')
                 resumen.append(f'{hora} · historia «{iid}»')
             elif tipo == 'reel':
                 rv.video(it.get('video', ''))
