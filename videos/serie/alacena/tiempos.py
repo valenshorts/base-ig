@@ -4,14 +4,28 @@ n=[4,3,9,6,9,3,4,3,12,7];S=[.15,2.35,4.9,7.65,10.25,14.05,16.7,20.0,22.35,26.45]
 G=[];i=0
 for k in n:G.append(P[i:i+k]);i+=k
 assert i==len(P),(i,len(P))
-W=[[s+(a-g[0][1]) for _,a,b in g] for g,s in zip(G,S)];E=[s+g[-1][2]-g[0][1] for g,s in zip(G,S)]
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voz.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
-voz=np.zeros(int(FIN*SR))
-for j,(g,s) in enumerate(zip(G,S)):
-    a=g[0][1]-.03;b=g[-1][2]+(.09 if j<9 and G[j+1][0][1]-g[-1][2]>.12 else .05)
-    c=x[int(max(a,0)*SR):int(b*SR)].copy();f=int(.02*SR);c[:f]*=np.linspace(0,1,f);c[-2*f:]*=np.linspace(1,0,2*f)
-    q=c[abs(c)>.15*abs(c).max()];r=np.sqrt((q**2).mean());c*=10**(([-15,-15.5,-16,-16,-16,-14.5,-14.5,-18,-16.5,-15.5][j])/20)/r;c=np.tanh(c*1.1)/1.1
-    i=int((s-.03)*SR);voz[i:i+len(c)]+=c
+# Los tiempos de ElevenLabs vienen corridos (hasta 0,17 s): se corta SIEMPRE en el silencio real entre frases, nunca por el tiempo de la palabra.
+H=SR//100;en=20*np.log10(np.sqrt(np.convolve(x**2,np.ones(2*H)/(2*H),'same')[::H])+1e-6)
+sil=[];i=0
+while i<len(en):
+    j=i
+    while j<len(en) and en[j]<-45:j+=1
+    if j-i>=6:sil.append((i/100,j/100))
+    i=max(j,i+1)
+bor=[]
+for g,h in zip(G,G[1:]):
+    c=[q for q in sil if q[1]>g[-1][1]+.05 and q[0]<h[0][1]+.05];assert c,(g[-1],h[0]);bor.append(max(c,key=lambda q:q[1]-q[0]))
+ini=[sil[0][1] if sil[0][0]==0 else 0]+[q[1] for q in bor];fin=[q[0] for q in bor]+[sil[-1][0]]
+W=[];E=[];voz=np.zeros(int(FIN*SR))
+for j,(g,s0) in enumerate(zip(G,S)):
+    d=g[0][1]-ini[j];W.append([s0+a-d-ini[j] for _,a,b in g]);W[-1][0]=s0;E.append(s0+fin[j]-ini[j])
+    a=max(ini[j]-.05,0);b=fin[j]+.10
+    if j<9:b=min(b,ini[j+1]-.055)
+    c=x[int(a*SR):int(b*SR)].copy();f=int(.012*SR);c[:f]*=np.linspace(0,1,f);c[-4*f:]*=np.linspace(1,0,4*f)
+    q=c[abs(c)>.12*abs(c).max()];c*=10**([-17,-17.5,-18,-18,-18,-17,-17,-20,-18.5,-17.5][j]/20)/np.sqrt((q**2).mean())   # solo volumen: sin saturar
+    i=int((s0-(ini[j]-a))*SR);voz[i:i+len(c)]+=c
+print('cortes',[(round(a,2),round(b,2)) for a,b in zip(ini,fin)],'pico',abs(voz).max())
 np.save('voz.npy',voz)
 e=np.array([np.sqrt((voz[int(k*SR/30):int((k+1)*SR/30)+400]**2).mean()) for k in range(int(FIN*30))]);e=np.clip(e/np.percentile(e[e>.01],88),0,1)
 MAPA=[[0,0],[2.2,2.7],[4.7,5.3],[7.5,7.8],[10.1,10.9],[14.0,12.95],[15.95,14.9],[16.65,15.6],[18.25,17.05],[20.0,18.8],[21.7,19.7],[22.2,20.3],[26.3,23.0],[30.0,26.7]]

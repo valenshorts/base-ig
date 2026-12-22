@@ -53,11 +53,11 @@ def coro(ns,d,g):
         for dt in(-.006,0,.007):
             f=hz(m)*(1+dt);o=o+np.sin(2*np.pi*f*t+rng.uniform(0,6))+.35*np.sin(4*np.pi*f*t)
     return o*np.minimum(1,t/.35)*np.minimum(1,(d-t)/.25)*g/len(ns)
-put(mus,coro([62,66,69,74,78],3.1,.10),rl(15.1))
+put(mus,coro([62,66,69,74,78],2.4,.07),rl(15.1))
 for k,(m,d) in enumerate([(62,.24),(61,.24),(60,.24),(59,.6)]):   # trombon triste
     m_=int(d*SR);t=np.arange(m_)/SR;f=hz(m-12)*(1+(.018*np.sin(2*np.pi*5.5*t) if k==3 else 0));s=2*((np.cumsum(f*np.ones(m_))/SR)%1)-1
-    y=bp(s,520,2)+.5*bp(s,1200,3);put(mus,y*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.06),18.98+k*.25,.26)
-put(fx,wav('grillos'),rl(20.1),.12)
+    y=bp(s,520,2)+.5*bp(s,1200,3);put(mus,y*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.06),18.55+k*.25,.26)
+gr=wav('grillos')[:int(4.4*SR)]*np.minimum(1,np.linspace(8,0,int(4.4*SR)));put(fx,gr,rl(20.1),.035)
 # cierre: groove
 def bombo():
     t=np.arange(int(.3*SR))/SR;return np.sin(2*np.pi*(45*t+ 9*(1-np.exp(-t*28))))*np.exp(-t*11)
@@ -69,24 +69,24 @@ while t<29.8:
     t+=be;i+=1
 def swanee(f0,f1,d):
     t=np.arange(int(d*SR))/SR;f=f0*(f1/f0)**(t/d);return np.sin(2*np.pi*np.cumsum(f)/SR)*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.05)
-put(fx,swanee(1500,520,.75),rl(3.7),.13)
+put(fx,swanee(1500,520,.75),3.66,.10)
 for q in range(4):put(fx,swanee(1700,2300,.07),rl(6.05)+q*.19,.09)
 def tierra(d=.5):
     x=rng.normal(size=int(d*SR));bb,aa=butter(2,[300,2600],'band',fs=SR);return lfilter(bb,aa,x)*np.exp(-np.arange(len(x))/SR*9)
 W=wav
-put(fx,W('hit'),rl(0),.32);put(fx,W('whoosh'),rl(2.58),.22);put(fx,W('whoosh'),rl(5.18),.2);put(fx,W('whoosh'),rl(7.68),.2);put(fx,W('whoosh'),rl(10.78),.2)
-put(fx,W('ding'),rl(12.1),.2);put(fx,W('pop'),rl(12.95),.75);put(fx,tierra(.9),rl(13.0),.28);put(fx,bombo(),rl(14.45),.5)
-put(fx,W('creak'),rl(14.75),.42);put(fx,swanee(500,1300,.25),rl(15.25),.10)
-for q in(15.5,15.85,16.2,16.55,16.9):put(fx,swanee(320,620,.12),rl(q),.07)
+put(fx,W('hit'),rl(0),.32);put(fx,W('whoosh'),1.95,.16);put(fx,W('whoosh'),rl(5.18),.2);put(fx,W('whoosh'),rl(7.68),.2);put(fx,W('whoosh'),rl(10.78),.2)
+put(fx,W('ding'),rl(12.1),.2);put(fx,W('pop'),13.93,.42);put(fx,tierra(.9),13.98,.10);put(fx,bombo(),rl(14.45),.5)
+put(fx,W('creak'),rl(14.75),.42);
+
 put(fx,W('whoosh'),rl(17.05),.2);put(fx,W('box'),rl(17.65),.3);put(fx,W('whoosh'),rl(18.0),.25);put(fx,W('thud'),rl(19.85),.65)
-put(fx,W('hit'),rl(23.0),.4)
-for q in(23.28,23.55,23.67,23.79):put(fx,W('pop'),rl(q),.22)
-put(fx,W('ding'),rl(24.05),.28)
+put(fx,W('hit'),rl(23.0)-.06,.2)
+for q in(23.28,23.55,23.67,23.79):put(fx,W('pop'),rl(q),.09)
+put(fx,W('ding'),28.4,.2)
 voz=voz[:n];mus=mus[:n];fx=fx[:n]
-v=np.load('voz.npy');v=np.r_[v,np.zeros(n)][:n];v=v+.10*np.r_[np.zeros(1100),v][:n]*(np.arange(n)<26.3*SR);voz=np.tanh(v*1.25)
-env=lfilter([.0006],[1,-.9994],abs(voz));mus=mus/abs(mus).max()*.34*(1-.62*np.clip(env/.05,0,1))
-x=voz+mus+fx;fi=int(.25*SR);x[-fi:]*=np.linspace(1,0,fi);x=np.tanh(x*1.15)*.84
-w=wave.open('son.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
+v=np.load('voz.npy');voz=np.r_[v,np.zeros(n)][:n]
+env=lfilter([.0006],[1,-.9994],abs(voz));mus=mus/abs(mus).max()*.26*(1-.8*np.clip(env/.03,0,1))
+x=voz+mus+fx*.75;fi=int(.25*SR);x[-fi:]*=np.linspace(1,0,fi);np.save('mezcla.npy',x)
+w=wave.open('son.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());w.close()
 import json
 W2=T['W'];m=(mus+fx)
 for a,b in zip(T['W'],T['E']):
