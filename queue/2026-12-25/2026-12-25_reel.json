@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 3.387,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuántos scoops trae un *pote*?",
+    "emoji": "🥄"
+   },
+   "voz": "¿Cuántos scoops trae un pote de dos libras?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Pote de 2 lb: ¿cuántos scoops de 30 g?",
+    "opciones": [
+     [
+      "🥄",
+      "10"
+     ],
+     [
+      "🥄",
+      "20"
+     ],
+     [
+      "🥄",
+      "30"
+     ],
+     [
+      "🥄",
+      "60"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Unos treinta."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "907 g ÷ 30 g",
+    "valor": 30,
+    "unidad": "porciones",
+    "emoji": "🥄"
+   },
+   "voz": "Treinta porciones de treinta gramos."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "907 g ÷ *30* *g*",
+    "fuente": "Cuenta propia, porción de referencia de 30 g",
+    "emoji": "🧮",
+    "extra": "Unas 30 porciones",
+    "extra_emoji": "✅"
+   },
+   "voz": "Novecientos siete gramos dividido treinta."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "whey_star_2lb_vainilla",
+    "nombre": "Star Whey",
+    "chip": "$81.900"
+   },
+   "voz": "Como esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 6.774,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "whey_star_2lb_vainilla",
+     "platinum1kg_vainilla",
+     "on_creatine",
+     "ena_truemade_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que no sabe cuánto le dura el pote. Pedí la tuya, link en la bio."
+  }
+ ]
+}
