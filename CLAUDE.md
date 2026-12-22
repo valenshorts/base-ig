@@ -3,6 +3,8 @@
 ## Estado y traspaso (22/12/2026, revisión con Opus 5.6). Leer esto primero
 - **El contenido sale solo, sin Claude:** `generar` arma los próximos 3 días, `voz` le pone la voz de Valentín al reel y
   `publicar` sube cada pieza a su hora (la dispara cron-job.org). El 21/12 salieron las 7 piezas en horario.
+- **Reel de las 20:30 = SERIE 3D con personajes (desde el 22/12, Valentín: «todos los días de esta manera»).** Todo en `videos/serie/README.md`.
+  Lo primero de cada chat de BASE: mirar cuántos capítulos quedan en `videos/serie/calendario.json` y escribir la tanda que sigue si quedan menos de 3.
 - `docs/tarea_diaria.md` es SOLO respaldo manual. El sorteo de creatinas (14 al 28/11) ya terminó: ignorar esa sección.
 - **Banco de temas:** `auto/banco.py` tiene 32 (el 22/12 se sumaron 8: quedaban 3 sin usar y desde el 29/12 se repetían antes de
   los 30 días). Con 32 no se repite ninguno antes de un mes. Si se sacan temas, no bajar de 31.

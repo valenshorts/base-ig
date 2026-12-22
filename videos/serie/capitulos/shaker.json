@@ -22,19 +22,19 @@
   {
    "voz": "[disgusted] Me dejaste en el bolso el *lunes*.",
    "cara": "asco",
-   "cam": "cerca"
+   "cam": "medio"
   },
   {
    "voz": "[deadpan] Hoy es *miércoles*.",
    "cara": "enojo",
-   "cam": "medio",
+   "cam": "cerca",
    "gesto": "encoge",
    "pausa": 0.45
   },
   {
    "voz": "[whispers] Adentro mío hay *vida*.",
    "cara": "susto",
-   "cam": "cerca",
+   "cam": "bajo",
    "mira": "abajo",
    "pausa": 0.4,
    "nivel": -18

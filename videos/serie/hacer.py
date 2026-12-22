@@ -102,11 +102,20 @@ def tiempos(i, fake=False):
             tk = tokens(f['voz']); k = 0; T = []
             for d, n, v in tk: T.append((d, t + w[k], v)); k += n
             assert k == len(w), (f['voz'], k, len(w))
-            lin = [[]]
-            for q in T:
-                if lin[-1] and len(' '.join(z[0] for z in lin[-1])) + len(q[0]) + 1 > 15: lin.append([])
-                lin[-1].append(q)
-            lin = [l for l in lin if l]; gr = [lin] if len(lin) == 3 else [lin[a:a + 2] for a in range(0, len(lin), 2)]
+            def lineas(T):
+                lin = [[]]
+                for q in T:
+                    if lin[-1] and len(' '.join(z[0] for z in lin[-1])) + len(q[0]) + 1 > 15: lin.append([])
+                    lin[-1].append(q)
+                return lin
+            def grupos(lin): return [lin] if len(lin) == 3 else [lin[a:a + 2] for a in range(0, len(lin), 2)]
+            if len(lineas(T)) <= 2: gr = [lineas(T)]
+            else:   # frases largas: cada oración en su propio cartel, así no se parte al medio
+                ora = [[]]
+                for q in T:
+                    ora[-1].append(q)
+                    if q[0][-1] in '.?!' and q is not T[-1]: ora.append([])
+                gr = [g for o in ora for g in grupos(lineas(o))]
             for a, g in enumerate(gr):
                 ws = [q[1] for l in g for q in l]; fin = gr[a + 1][0][0][1] - .06 if a < len(gr) - 1 else None
                 x = dict(t=ws[0] - .03, f=fin, l=[[('*' + q[0] + '*') if q[2] else q[0] for q in l] for l in g], w=ws)

@@ -143,4 +143,5 @@ function cierre(t){const u=t-TD.cierre;g.fillStyle='#0b0b0c';g.fillRect(0,0,W,H)
  {const k=back(u,1.05,.35)*(1+.02*Math.sin(t*9));g.save();g.translate(540,1450);g.scale(k,k);g.fillStyle=LIMA;g.fillRect(-400,-66,800,132);g.fillStyle='#0b0b0c';g.font='58px M9';g.fillText('LINK EN LA BIO',0,4);g.restore()}
  if(u>1.3){g.fillStyle='#fff';g.font='32px M8';g.fillText('WhatsApp 11 2178-9431 · solo mensajes',540,1572)}}
 window.cuadro=t=>{real=t;if(t<TD.cierre){escena(t);g.drawImage(R.domElement,0,0);let q=g.createLinearGradient(0,0,0,760);q.addColorStop(0,'rgba(0,0,0,.78)');q.addColorStop(.55,'rgba(0,0,0,.42)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,760);for(const f of TD.textos)if(t>=f.t&&t<f.f)frase(f,t)}else cierre(t);marca(t)};
+window.limpio=(t,p,l)=>{real=t;escena(t);if(p){cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();R.render(S,cam)}return R.domElement.toDataURL("image/jpeg",.95)};
 window.listo=true;
