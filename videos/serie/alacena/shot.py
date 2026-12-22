@@ -17,6 +17,6 @@ with sync_playwright() as p:
     else:
         a,n=int(sys.argv[2]),int(sys.argv[3])
         for i in range(a,n):
-            f=f'fr/{i:05d}.jpg'
+            f=f'fr2/{i:05d}.jpg'
             if not os.path.exists(f): open(f,'wb').write(base64.b64decode(pg.evaluate(J,i/30).split(',')[1]))
     b.close()

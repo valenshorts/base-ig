@@ -86,17 +86,9 @@ const rim=new T.PointLight(LIMA,9,9,1.8);rim.position.set(2.2,3.6,-1.1);S.add(ri
 const puerta=new T.SpotLight('#fff2d8',0,40,.75,.6,1.3);puerta.position.set(1.5,5.4,9);puerta.target.position.set(0,1.8,0);S.add(puerta,puerta.target);
 // ---------- GUION
 const C=window.CORTES={s1:0,s2:2.7,s3:5.3,s4:7.8,s5:10.9,s6:14.9,s7:20.3,s8:23.0,fin:27.2};
-window.FRASES=[
- {t:-1,f:2.65,l:[['ME','COMPRASTE'],['EN','*MARZO*.']],b:[.15,1.35]},
- {t:2.8,f:5.2,l:[['ESTAMOS'],['EN','*DICIEMBRE*.']],b:[2.85,4.15]},
- {t:5.4,f:7.7,l:[['ELLA','ES'],['*MARTA*.']],b:[5.55,6.4]},
- {t:7.9,f:10.8,l:[['«LA','TOMO','*TODOS*'],['*LOS','DÍAS*»,','DIJISTE.']],b:[8.0,9.8]},
- {t:11.0,f:12.9,l:[['300 G','A','5','POR','DÍA'],['SON','*60 DÍAS*.']],b:[11.05,12.6]},
- {t:12.95,f:14.8,l:[['ESTOY'],['*LLENO*.']],b:[13.0,13.8]},
- {t:15.6,f:17.1,l:[['¿¡ES','*HOY*!?']],b:[15.6,16.2]},
- {t:18.75,f:20.2,l:[['AH.','LOS','*FIDEOS*.']],b:[18.8,19.7]},
- {t:20.55,f:22.95,l:[['3','A','5','GRAMOS.'],['*TODOS','LOS','DÍAS*.']],b:[20.6,22.2],fu:'Fuente: ISSN, posición sobre creatina (2017)'}];
-const habla=t=>{for(const f of FRASES)if(t>=f.b[0]&&t<f.b[1])return .35+.65*Math.abs(Math.sin((t-f.b[0])*21)*Math.cos((t-f.b[0])*8.3));return 0};
+const TD=await (await fetch('t.json')).json();const FRASES=TD.F;let real=0;
+const warp=t=>{const m=TD.MAPA;for(let i=1;i<m.length;i++)if(t<m[i][0])return m[i-1][1]+(t-m[i-1][0])/(m[i][0]-m[i-1][0])*(m[i][1]-m[i-1][1]);return m[m.length-1][1]+t-m[m.length-1][0]};
+const habla=()=>TD.ENV[Math.min(TD.ENV.length-1,Math.round(real*30))]||0;
 function pose(t){
  const p={ab:.55,mx:0,my:0,ce:0,asi:0,br:[.25,.25],co:[.35,.35],tilt:0,y:0,sq:1,gy:0};
  if(t<C.s2){p.ab=mix(.42,.5,sm(t,0,2));p.ce=-.25;p.gy=.06}
@@ -122,7 +114,7 @@ function camara(t){let p,l,f=32;
  cam.position.set(p[0]+Math.sin(t*61)*sh,p[1]+Math.cos(t*53)*sh,p[2]);cam.lookAt(...l);cam.updateProjectionMatrix()}
 const M=new T.Matrix4(),Q=new T.Quaternion(),V=new T.Vector3(),E=new T.Vector3();
 function escena(t){
- const p=pose(t),h=habla(t),resp=Math.sin(t*2.4)*.008;
+ const p=pose(t),h=habla(),resp=Math.sin(t*2.4)*.008;
  bot.position.set(0,p.y,.15);bot.rotation.y=p.gy+Math.sin(t*1.1)*.02;bot.rotation.z=p.tilt+Math.sin(t*1.7)*.008;cuerpo.scale.set(2-p.sq-resp,p.sq+resp+h*.012,2-p.sq-resp);
  ojos.forEach((o,i)=>{const a0=cl(p.ab-(i==1?p.asi*.2:0),0,1.2);const ab=a0>1?a0:a0<.06?0:Math.pow(a0,.42);o.pu.position.set(p.mx+(i?-.02:.02),p.my,0);const gr=1+.12*cl(ab-1,0,1)*5;o.b.scale.set(gr,gr,.6);o.b.material.emissive.set('#fff6da');o.b.material.emissiveIntensity=sm(t,19.75,20.1)*.75;
   o.up.rotation.x=mix(1.45,-.55,cl(ab));o.dn.rotation.x=mix(-.25,.45,cl(ab));o.up.visible=ab<1.05;o.dn.visible=ab<1.05;
@@ -154,18 +146,18 @@ function marca(t){g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=LIM
  g.textAlign='center';g.fillStyle='rgba(255,255,255,.72)';g.font='19px M8';g.fillText('SUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.',540,214)}
 function frase(f,t){g.textBaseline='middle';let tam=112;g.font=`${tam}px M9`;const lim=f.l.map(l=>l.join(' ').replace(/\*/g,''));while(Math.max(...lim.map(x=>g.measureText(x).width))>900){tam-=3;g.font=`${tam}px M9`}
  const al=tam*1.2,y0=f.l.length==1?400:345;let n=0;f.l.forEach((l,r)=>{const esp=g.measureText(' ').width;const an=lim[r];let x=540-g.measureText(an).width/2;let on=false;const y=y0+r*al;
-  l.forEach((w,j)=>{let lm=on;if(w.startsWith('*')){lm=true;on=true}const fin=/\*[.,»!?]*$/.test(w)&&(w.length>1);const s=w.replace(/\*/g,'');const a=g.measureText(s).width,k=back(t,f.t+n*.11,.24);if(fin&&(w.match(/\*/g).length==2||!w.startsWith('*')))on=false;
+  l.forEach((w,j)=>{let lm=on;if(w.startsWith('*')){lm=true;on=true}const fin=/\*[.,»!?]*$/.test(w)&&(w.length>1);const s=w.replace(/\*/g,'');const a=g.measureText(s).width,k=Math.min(1.03,back(t,f.w[n]-.05,.2));if(fin&&(w.match(/\*/g).length==2||!w.startsWith('*')))on=false;
    if(k>0){g.save();g.translate(x+a/2,y);g.scale(k,k);g.textAlign='center';g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=26;g.shadowOffsetY=6;g.fillStyle=lm?LIMA:'#fff';g.fillText(s,0,0);g.shadowBlur=0;g.shadowOffsetY=0;g.restore()}x+=a+esp;n++})});
  if(f.fu&&t>f.t+.8){g.textAlign='center';g.font='26px M8';g.fillStyle='rgba(255,255,255,.8)';g.fillText(f.fu,540,y0+2*al-10)}}
 function cierre(t){const u=t-C.s8;g.fillStyle='#0b0b0c';g.fillRect(0,0,W,H);let q=g.createRadialGradient(540,1150,50,540,1150,900);q.addColorStop(0,'rgba(198,244,50,.20)');q.addColorStop(1,'rgba(198,244,50,0)');g.fillStyle=q;g.fillRect(0,0,W,H);
  const L=[['MANDÁSELO AL QUE','#fff',84,.0],['LA TIENE JUNTANDO','#fff',84,.12]];g.textAlign='center';g.textBaseline='middle';L.forEach((l,i)=>{const k=back(u,l[3],.3);g.save();g.translate(540,360+i*104);g.scale(k,k);g.fillStyle=l[1];g.font=`${l[2]}px M9`;g.fillText(l[0],0,0);g.restore()});
  {const k=back(u,.28,.35);g.save();g.translate(540,590);g.rotate(-.035);g.scale(k,k);g.font='136px M9';const a=g.measureText('TIERRA').width;g.fillStyle=LIMA;g.fillRect(-a/2-34,-84,a+68,168);g.fillStyle='#0b0b0c';g.fillText('TIERRA',0,6);g.restore()}
- [[i1,'GOLD 300 G','$22.900'],[i2,'STAR 300 G','$23.800'],[i3,'ENA 300 G','$26.900']].forEach((d,i)=>{const k=back(u,.55+i*.12,.4),w=300,h=500,x=60+i*330,y=800+(1-k)*700+Math.sin(t*2+i)*5;const z=g.createLinearGradient(0,y,0,y+h);z.addColorStop(0,'#3b3b41');z.addColorStop(1,'#1c1c20');g.fillStyle=z;g.fillRect(x,y,w,h);
+ [[i1,'GOLD 300 G','$22.900'],[i2,'STAR 300 G','$23.800'],[i3,'ENA 300 G','$26.900']].forEach((d,i)=>{const k=back(u,.55+i*.12,.4),w=300,h=500,x=60+i*330,y=800+(1-Math.max(0,k))*1250+Math.sin(t*2+i)*5;const z=g.createLinearGradient(0,y,0,y+h);z.addColorStop(0,'#3b3b41');z.addColorStop(1,'#1c1c20');g.fillStyle=z;g.fillRect(x,y,w,h);
   const e=Math.min(238/d[0].width,330/d[0].height);g.drawImage(d[0],x+w/2-d[0].width*e/2,y+26+(330-d[0].height*e)/2,d[0].width*e,d[0].height*e);g.fillStyle='#fff';g.font='30px M9';g.fillText(d[1],x+w/2,y+396);g.fillStyle=LIMA;g.font='50px AB';g.fillText(d[2],x+w/2,y+450)});
  if(u>.9){g.fillStyle='rgba(255,255,255,.75)';g.font='25px M8';g.fillText('Precio por transferencia o efectivo',540,1342)}
  {const k=back(u,1.05,.35)*(1+.02*Math.sin(t*9));g.save();g.translate(540,1450);g.scale(k,k);g.fillStyle=LIMA;g.fillRect(-400,-66,800,132);g.fillStyle='#0b0b0c';g.font='58px M9';g.fillText('LINK EN LA BIO',0,4);g.restore()}
  if(u>1.3){g.fillStyle='#fff';g.font='32px M8';g.fillText('WhatsApp 11 2178-9431 · solo mensajes',540,1572)}}
-window.cuadro=t=>{if(t<C.s8){escena(t);g.drawImage(R.domElement,0,0);let q=g.createLinearGradient(0,0,0,760);q.addColorStop(0,'rgba(0,0,0,.78)');q.addColorStop(.55,'rgba(0,0,0,.42)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,760);
-  if(t>C.s7-.02&&0){}for(const f of FRASES)if(t>=f.t&&t<f.f)frase(f,t);if(t<.0){}}
+window.cuadro=t0=>{real=t0;const t=warp(t0);if(t<C.s8){escena(t);g.drawImage(R.domElement,0,0);let q=g.createLinearGradient(0,0,0,760);q.addColorStop(0,'rgba(0,0,0,.78)');q.addColorStop(.55,'rgba(0,0,0,.42)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,760);
+  if(t>C.s7-.02&&0){}for(const f of FRASES)if(t0>=f.t&&t0<f.f)frase(f,t0);if(t<.0){}}
  else cierre(t);marca(t)};
 window.listo=true;
