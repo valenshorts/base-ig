@@ -1,0 +1,30 @@
+name: voz_serie
+# Voz de Valentín para los cortos 3D (videos/serie/*/guion.json). Corre al subir un guion, en cualquier rama,
+# y guarda la voz en esa misma rama. No publica nada y nunca paga dos veces el mismo guion.
+on:
+  push:
+    paths: ['videos/serie/*/guion.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voz_serie
+  cancel-in-progress: false
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python videos/serie/voz.py
+      - if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add videos/serie
+          git diff --cached --quiet || (git commit -qm "Voz de la serie" && git push)
