@@ -13,5 +13,6 @@ Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho) con 
 - `ev`/`ev2`: tapa entra arana mano manoadentro manoafuera luz oscuro golpe tiembla salta trombon · `pausa` antes de la frase · `quien: 2` = compañero
 1. `cd videos/serie/motor && npm install` · `python3 videos/serie/hacer.py hoja <id> --fake` y MIRAR la hoja (no gasta voz).
 2. Subirlo a una rama: el workflow genera voz y video. Mirar `listos/<id>_hoja.jpg` y chequear la voz. Recién ahí, a main.
+- Los personajes no cambian de color entre capítulos: copiar `personaje` del último capítulo donde salió (creatina: `unpoquito`; whey: `nochebuena`).
 - El shaker es alto: con frases de 3 renglones usar `cam: medio`, si no el texto pisa la tapa.
 - `extras/`: fotos de los personajes y las muestras de historias y flyers (propuestas del 22/12, a la espera del OK).
