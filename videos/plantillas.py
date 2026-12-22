@@ -40,7 +40,8 @@ def gancho(d, ctx, texto, eb='', emoji='', foto='', pie=''):
 def numero(d, ctx, valor, unidad, texto='', decimales=0, emoji='', foto=''):
     """Número que cuenta desde 0 con un anillo que gira y golpe al final (5 g, 25 %, 300 g)."""
     dur = max(min(d * 0.35, 1.0), 0.6)
-    css = """
+    tam = max(50, min(92, int(940 / (0.74 * max(len(unidad), 1)))))   # la unidad entra SIEMPRE en una línea (si no, el emoji la tapa)
+    css = f'.unit{{font-size:{tam}px !important;white-space:nowrap}}' + """
     .num{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:'Archivo Black';font-size:480px;line-height:1;
       color:var(--l);text-shadow:0 14px 0 rgba(0,0,0,.45)}
     .unit{position:absolute;left:70px;right:70px;top:1230px;text-align:center;font-size:92px;text-transform:uppercase;letter-spacing:-1px;animation:up .4s ease-out var(--t) both}

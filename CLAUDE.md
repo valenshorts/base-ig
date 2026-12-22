@@ -1,5 +1,17 @@
 # BASE · Instagram automático (notas para Claude)
 
+## Estado y traspaso (22/12/2026, revisión con Opus 5.6). Leer esto primero
+- **El contenido sale solo, sin Claude:** `generar` arma los próximos 3 días, `voz` le pone la voz de Valentín al reel y
+  `publicar` sube cada pieza a su hora (la dispara cron-job.org). El 21/12 salieron las 7 piezas en horario.
+- `docs/tarea_diaria.md` es SOLO respaldo manual. El sorteo de creatinas (14 al 28/11) ya terminó: ignorar esa sección.
+- **Banco de temas:** `auto/banco.py` tiene 32 (el 22/12 se sumaron 8: quedaban 3 sin usar y desde el 29/12 se repetían antes de
+  los 30 días). Con 32 no se repite ninguno antes de un mes. Si se sacan temas, no bajar de 31.
+- **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
+  (`python videos/hacer_reel.py guion.json --preview carpeta`): `revisar.py` mide los posts pero no ve textos pisados en el reel.
+  La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
+- Pendiente de Valentín: las dos rutinas diarias de Claude (16:31 y 21:13) ya no hacen falta y gastan uso.
+- Ventas, clientes y CRM: planilla «📊 BASE Suplementos - Gestión» (Google Sheets). Precios: `kit/README.md`.
+
 Reglas, marca y estilo: skill `base-suplementos` y `README.md`. Reels: `videos/` (motor `hacer_reel.py`).
 
 ## Herramientas nuevas (15/12, Valentín las sumó a su Claude)
