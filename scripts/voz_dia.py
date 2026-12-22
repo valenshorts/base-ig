@@ -11,9 +11,13 @@ import datetime, glob, json, os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 hoy = (datetime.datetime.utcnow() - datetime.timedelta(hours=3)).date().isoformat()
 hechos = 0
+# Días que ya tienen un capítulo de la serie 3D listo: no gastar voz en el reel automático
+_c = os.path.join(RAIZ, 'videos', 'serie', 'calendario.json')
+SERIE = {f for f, i in (json.load(open(_c, encoding='utf-8')) if os.path.exists(_c) else {}).items()
+         if os.path.exists(os.path.join(RAIZ, 'videos', 'serie', 'listos', i + '.mp4'))}
 for d in sorted(glob.glob(os.path.join(RAIZ, 'queue', '20*'))):
     fecha = os.path.basename(d)
-    if fecha < hoy or os.path.exists(os.path.join(d, 'voz.ok')):
+    if fecha < hoy or fecha in SERIE or os.path.exists(os.path.join(d, 'voz.ok')):
         continue
     reel = os.path.join(d, 'reel.mp4')
     guiones = glob.glob(os.path.join(d, '*_reel.json'))

@@ -1,0 +1,49 @@
+name: serie
+# SERIE 3D (videos/serie): voz de Valentín + animación + cola, sin Claude. Un capítulo por día según calendario.json.
+# En una rama solo produce (para mirarlos); en main además los pone en la cola.
+on:
+  push:
+    paths: ['videos/serie/**', '.github/workflows/serie.yml']
+  schedule:
+    - cron: '53 10 * * *'   # 07:53 hora Argentina
+    - cron: '53 18 * * *'   # 15:53
+    - cron: '23 2 * * *'    # 23:23
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: serie-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  serie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q numpy scipy pillow playwright
+          python -m playwright install --with-deps chromium
+          (cd videos/serie/motor && npm install --no-audit --no-fund --silent)
+      - name: Voz y video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python videos/serie/diario.py producir
+      - name: Poner en la cola
+        if: always() && github.ref_name == 'main'
+        run: git pull -q --ff-only origin main; python videos/serie/diario.py poner
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add -A videos/serie/voces videos/serie/listos queue
+          git diff --cached --quiet && exit 0
+          git commit -qm "Serie 3D: capítulos listos"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
+          exit 1
