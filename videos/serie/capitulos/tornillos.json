@@ -1,0 +1,98 @@
+{
+ "id": "tornillos",
+ "titulo": "Los tornillos",
+ "escenario": "alacena",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#C6F432",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#8FB31E",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[melancholic] Yo antes tenía *creatina*.",
+   "cara": "triste",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[deadpan] Ahora tengo *tornillos*.",
+   "cara": "harto",
+   "cam": "medio",
+   "gesto": "encoge",
+   "ev": "golpe",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[confused] Y un *botón*.",
+   "cara": "desprecio",
+   "cam": "lado",
+   "mira": "abajo",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[suspicious] ¿De *quién* es el botón?",
+   "cara": "serio",
+   "cam": "cerca",
+   "mira": "der",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispering] En esta casa nadie *sabe*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "mira": "izq",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Pero no me *tiraron*, ¿eh?",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[defeated] Soy el pote de los *tornillos*.",
+   "cara": "triste",
+   "cam": "lejos",
+   "ev": "trombon",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que no tira ni un pote.",
+   "pausa": 1.2
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "NO TIRA"
+  ],
+  "palabra": "NI UN POTE",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Fue creatina. Hoy guarda tornillos. Y un botón que no es de nadie. 🔩\n\n♻️ Igual, bien ahí: lavado y seco, el pote sirve para todo.\n\n📲 Mandáselo al que no tira ni un pote.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué guardás vos en el pote vacío? 👇\n\n#creatina #reciclar #humorgym #gymargentina #basesuplementos"
+}

@@ -1,0 +1,95 @@
+{
+ "id": "unpoquito",
+ "titulo": "Un poquito",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#C6F432",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#8FB31E",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[suspicious] Otra vez te pidió un *poquito*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "mira": "der"
+  },
+  {
+   "voz": "[deadpan] Ayer también quería un *poquito*.",
+   "cara": "harto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[shocked] Hoy se trajo un *táper*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "ev": "golpe",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[panicked] ¡Me está *vaciando*, hermano!",
+   "cara": "susto",
+   "cam": "arriba",
+   "mira": "arriba",
+   "ev": "tapa",
+   "ev2": "manoadentro",
+   "abierta": true,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[angry] ¡Comprate el *tuyo*!",
+   "cara": "enojo",
+   "cam": "medio",
+   "gesto": "senala",
+   "ev": "manoafuera",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[whispering] No me mires *así*. Me mira así *siempre*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "mira": "der",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[playful] Mandáselo al que siempre te pide un poquito.",
+   "pausa": 0.6
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SIEMPRE TE PIDE"
+  ],
+  "palabra": "UN POQUITO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "«¿Me das un poquito?» Se trajo un táper. 🥡\n\nTodos tenemos ese amigo en el gimnasio. Etiquetalo sin culpa.\n\n📲 Mandáselo al que siempre te pide un poquito.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Sos el que presta o el que pide? 👇\n\n#creatina #humorgym #gymbro #gymargentina #basesuplementos"
+}
