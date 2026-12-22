@@ -1,0 +1,91 @@
+{
+ "id": "findeano",
+ "titulo": "Fin de año",
+ "escenario": "navidad",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] Hoy prometés lo *mismo* de siempre.",
+   "cara": "harto",
+   "cam": "medio"
+  },
+  {
+   "voz": "[sarcastic] Este año *arranco*.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Duraste {11|once} *días*.",
+   "cara": "desprecio",
+   "cam": "bajo",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[sad] En *marzo* me mandaste atrás de los fideos.",
+   "cara": "triste",
+   "cam": "cerca",
+   "ev": "trombon",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[sighs] Y yo te voy a *creer* igual.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 1.2
+  },
+  {
+   "voz": "[excited] ¡*Feliz año*, fantasma!",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "saluda",
+   "ev": "salta",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que arranca en enero.",
+   "pausa": 0.6
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "ARRANCA"
+  ],
+  "palabra": "EN ENERO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "«Este año arranco.» Dijo lo mismo el año pasado. 🥂\n\nEste año probá algo más chico: dos días fijos por semana. Y después vemos.\n\n📲 Mandáselo al que arranca en enero.\n\n¡Feliz año de parte de BASE! 💚\n\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuántos días duraste el año pasado? Sin mentir 👇\n\n#añonuevo #findeaño #humorgym #creatina #basesuplementos"
+}

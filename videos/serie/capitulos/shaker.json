@@ -1,0 +1,112 @@
+{
+ "id": "shaker",
+ "titulo": "El shaker",
+ "escenario": "cocina",
+ "moscas": true,
+ "nube": "#9fbf5a",
+ "personaje": {
+  "tipo": "shaker",
+  "nombre": "SHAKER",
+  "cara": "asco"
+ },
+ "companero": {
+  "tipo": "moho",
+  "cara": "feliz",
+  "sale": "adentro",
+  "tono": 1.32,
+  "escala": 0.62,
+  "ceja": "#3f7020",
+  "brazo": "#5b8a2a"
+ },
+ "frases": [
+  {
+   "voz": "[disgusted] Me dejaste en el bolso el *lunes*.",
+   "cara": "asco",
+   "cam": "medio"
+  },
+  {
+   "voz": "[deadpan] Hoy es *miércoles*.",
+   "cara": "enojo",
+   "cam": "cerca",
+   "gesto": "encoge",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Adentro mío hay *vida*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "mira": "abajo",
+   "pausa": 0.4,
+   "nivel": -18
+  },
+  {
+   "voz": "[cheerful] ¡*Hola!*",
+   "quien": 2,
+   "cara": "feliz",
+   "cam": "dos",
+   "gesto": "saluda",
+   "ev": "tapa",
+   "ev2": "entra",
+   "reaccion": "susto",
+   "pausa": 0.7
+  },
+  {
+   "voz": "[panicked] ¡Y ahora *habla*, hermano!",
+   "cara": "susto",
+   "cam": "dos",
+   "gesto": "brazos",
+   "mira": "der",
+   "ev": "tiembla",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[serious] Agua, detergente y *treinta segundos*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[serious] *Apenas* terminás de tomar.",
+   "cara": "serio",
+   "cam": "cerca",
+   "pausa": 0.3
+  },
+  {
+   "voz": "[sad] Ah, ¿me vas a *lavar*?",
+   "quien": 2,
+   "cara": "triste",
+   "cam": "comp",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que tiene el shaker podrido.",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "TIENE EL SHAKER"
+  ],
+  "palabra": "PODRIDO",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "Lunes: tomaste la whey. Miércoles: el shaker ya tiene inquilino. 🦠\n\n🧼 Agua, detergente y 30 segundos, apenas terminás.\n💨 Dejalo secar destapado, así no junta olor.\n\n📲 Mandáselo al que tiene el shaker podrido.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuál fue el récord de días de tu shaker sin lavar? 👇\n\n#shaker #whey #humorgym #gymargentina #basesuplementos"
+}

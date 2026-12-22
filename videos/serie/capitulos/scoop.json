@@ -1,0 +1,105 @@
+{
+ "id": "scoop",
+ "titulo": "El scoop",
+ "escenario": "cocina",
+ "nube": "#f0dfb8",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8",
+  "cara": "enojo"
+ },
+ "frases": [
+  {
+   "voz": "[annoyed] Sacá la *mano*.",
+   "cara": "enojo",
+   "cam": "arriba",
+   "mira": "arriba",
+   "ev": "tapa",
+   "ev2": "manoadentro",
+   "abierta": true
+  },
+  {
+   "voz": "[annoyed] El scoop está en el *fondo*.",
+   "cara": "desprecio",
+   "cam": "arriba",
+   "mira": "arriba",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] *Siempre* está en el fondo.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[strained] Ya me metiste hasta el *codo*.",
+   "cara": "susto",
+   "cam": "arriba",
+   "gesto": "brazos",
+   "mira": "arriba",
+   "ev": "tiembla",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[laughing] Me hacés *cosquillas*, pará.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "encoge",
+   "ev": "salta",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Cuando lo encuentres, dejalo *arriba*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "ev": "manoafuera",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[resigned] No lo vas a *hacer*.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[playful] Mandáselo al que metió la mano hasta el codo.",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "METIÓ LA MANO HASTA"
+  ],
+  "palabra": "EL CODO",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "El scoop siempre está en el fondo. Siempre. 🥄\n\n📌 Cuando lo encuentres, dejalo arriba de todo o en un frasco aparte.\n🖐️ Y con la mano seca: la humedad hace grumos.\n\n📲 Mandáselo al que metió la mano hasta el codo.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Lo encontrás a la primera o cavás como un perro? 👇\n\n#whey #scoop #humorgym #gymargentina #basesuplementos"
+}

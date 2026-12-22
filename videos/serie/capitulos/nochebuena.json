@@ -1,0 +1,109 @@
+{
+ "id": "nochebuena",
+ "titulo": "Nochebuena",
+ "escenario": "navidad",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8"
+ },
+ "companero": {
+  "tipo": "pandulce",
+  "cara": "feliz",
+  "tono": 0.86,
+  "escala": 0.8,
+  "ceja": "#ffffff",
+  "brazo": "#a85f25"
+ },
+ "frases": [
+  {
+   "voz": "[annoyed] ¿Qué hace *este* acá?",
+   "cara": "desprecio",
+   "cam": "dos",
+   "mira": "der",
+   "gesto": "senala"
+  },
+  {
+   "voz": "[cheerful] ¡*Feliz Navidad*, flaco!",
+   "quien": 2,
+   "cara": "feliz",
+   "cam": "comp",
+   "gesto": "saluda",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Yo estoy acá los {365|trescientos sesenta y cinco} *días*.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[smug] Y a mí me *esperan* todo el año.",
+   "quien": 2,
+   "cara": "picaro",
+   "cam": "dos",
+   "gesto": "cintura",
+   "reaccion": "susto",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[defeated] Tiene *razón*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "ev": "trombon",
+   "pausa": 0.7
+  },
+  {
+   "voz": "[warm] Hoy comé *tranquilo*. Una noche no te arruina *nada*.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "saluda",
+   "pausa": 1.35
+  },
+  {
+   "voz": "[playful] El lunes te *espero*.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[playful] Mandáselo al que cuenta calorías en Navidad.",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "CUENTA CALORÍAS EN"
+  ],
+  "palabra": "NAVIDAD",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "La whey y el pan dulce en la misma mesa. Uno te banca todo el año, al otro lo esperás todo el año. 🎄\n\nHoy comé tranquilo: lo que cuenta es lo que hacés el resto de los días.\n\n📲 Mandáselo al que cuenta calorías en Navidad.\n\n¡Feliz Nochebuena de parte de BASE! 💚\n\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Sos team pan dulce con frutas o sin frutas? 👇\n\n#nochebuena #navidad #pandulce #humorgym #basesuplementos"
+}

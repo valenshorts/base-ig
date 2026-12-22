@@ -1,0 +1,95 @@
+{
+ "id": "magnesio",
+ "titulo": "El magnesio",
+ "escenario": "alacena",
+ "personaje": {
+  "tipo": "frasco",
+  "nombre": "MAGNESIO",
+  "sub": "60 CÁPSULAS",
+  "color": "#6d45a8",
+  "cara": "harto"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] No tenés *idea* para qué me compraste.",
+   "cara": "desprecio",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[mocking] Te lo dijo *uno* del gimnasio.",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Contribuyo al funcionamiento normal de los *músculos*.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "pausa": 0.5,
+   "fuente": "EFSA, declaraciones autorizadas"
+  },
+  {
+   "voz": "[proud] Y a *disminuir* el cansancio y la fatiga.",
+   "cara": "orgullo",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.3,
+   "fuente": "EFSA, declaraciones autorizadas"
+  },
+  {
+   "voz": "[hopeful] ¿Ahora *sí* me vas a tomar?",
+   "cara": "susto",
+   "cam": "lejos",
+   "gesto": "brazos",
+   "ev": "luz",
+   "ev2": "mano",
+   "pausa": 0.7
+  },
+  {
+   "voz": "[disappointed] Los *fideos*. Otra vez.",
+   "cara": "triste",
+   "cam": "medio",
+   "ev": "trombon",
+   "pausa": 1.7
+  },
+  {
+   "voz": "[whispers] La creatina me *avisó*.",
+   "cara": "enojo",
+   "cam": "cerca",
+   "ev": "oscuro",
+   "pausa": 1.3,
+   "nivel": -18
+  },
+  {
+   "voz": "[playful] Mandáselo al que compra todo lo que le dicen.",
+   "pausa": 0.6
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "COMPRA TODO LO QUE"
+  ],
+  "palabra": "LE DICEN",
+  "productos": [
+   [
+    "star_citratomg",
+    "STAR CITRATO",
+    "$10.900"
+   ],
+   [
+    "ena_citratomg",
+    "ENA CITRATO",
+    "$12.900"
+   ],
+   [
+    "magnesio_glicinato_gold",
+    "GOLD GLICINATO",
+    "$15.900"
+   ]
+  ]
+ },
+ "texto": "Lo compraste porque te lo dijo uno del gimnasio. Y ahí está, al lado de los fideos. 🍝\n\n💊 El magnesio contribuye al funcionamiento normal de los músculos y a disminuir el cansancio y la fatiga.\n\nFuente: EFSA, declaraciones autorizadas.\n\n📲 Mandáselo al que compra todo lo que le dicen.\n\n💸 Por transferencia o efectivo: citrato Star $10.900 · citrato ENA $12.900 · glicinato Gold $15.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué suplemento compraste sin saber para qué era? 👇\n\n#magnesio #gym #humorgym #gymargentina #basesuplementos"
+}

@@ -1,0 +1,91 @@
+{
+ "id": "preentreno",
+ "titulo": "El pre-entreno",
+ "escenario": "noche",
+ "reloj": "23:00",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "nube": "#ff9a52",
+ "frases": [
+  {
+   "voz": "[nervous] Son las *once* de la noche.",
+   "cara": "desprecio",
+   "cam": "lado",
+   "mira": "izq",
+   "gesto": "senala"
+  },
+  {
+   "voz": "[horrified] ¿Por qué me estás *abriendo*?",
+   "cara": "susto",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "ev": "tapa",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[firmly] Pará. Mirá la etiqueta: muchos traemos *cafeína*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "stop",
+   "pausa": 0.9
+  },
+  {
+   "voz": "[serious] Te puede cortar el sueño hasta tomándola *seis horas* antes.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "pausa": 0.35,
+   "fuente": "Drake et al., J Clin Sleep Med (2013)"
+  },
+  {
+   "voz": "[fast] Vas a estar a las cuatro *contando ovejas*.",
+   "cara": "susto",
+   "cam": "cerca",
+   "ev": "tiembla",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[tired] Cerrame. *Andá a dormir*.",
+   "cara": "harto",
+   "cam": "medio",
+   "ev": "oscuro",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[playful] Mandáselo al que entrena a cualquier hora.",
+   "pausa": 0.8
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "ENTRENA A CUALQUIER"
+  ],
+  "palabra": "HORA",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "23:00. Vos: \"me tomo medio scoop y voy un ratito\". El pre-entreno: 😰\n\n☕ Fijate en la etiqueta si tiene cafeína, y sumá la del café y el mate.\n🌙 En un estudio, tomar cafeína incluso 6 horas antes de acostarse redujo el sueño.\n\nFuente: Drake et al., Journal of Clinical Sleep Medicine (2013).\n\n📲 Mandáselo al que entrena a cualquier hora.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿A qué hora entrenás vos? 👇\n\n#preentreno #cafeina #humorgym #gymargentina #basesuplementos"
+}
