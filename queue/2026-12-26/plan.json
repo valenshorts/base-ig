@@ -5,18 +5,18 @@
    "id": "historia1",
    "tipo": "historia",
    "hora": "11:00",
-   "imagen": "historia1.jpg"
+   "video": "historia1.mp4",
+   "serie": "captura:excusa"
   },
   {
    "id": "post1",
    "tipo": "post",
    "hora": "13:00",
    "imagenes": [
-    "post1_1.jpg",
-    "post1_2.jpg",
-    "post1_3.jpg"
+    "post1_1.jpg"
    ],
-   "texto": "post1.txt"
+   "texto": "post1.txt",
+   "serie": "historieta:creatina"
   },
   {
    "id": "historia2",
@@ -52,7 +52,8 @@
    "id": "historia4",
    "tipo": "historia",
    "hora": "21:30",
-   "imagen": "historia4.jpg"
+   "imagen": "historia4.jpg",
+   "serie": "duelo:hora"
   }
  ]
 }
