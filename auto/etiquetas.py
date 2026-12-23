@@ -42,7 +42,7 @@ def precios_calculados():
         if p and g: s |= {round(por_gramo(k) * 25), round(por_gramo(k) * 5)}
     s |= {lista(k) - transfer(k) for k in WEB_ID} | {lista_combo(c['nombre']) - num(c['precio']) for c in COMBOS}
     for k, n in (('star_citratomg', 60), ('ena_citratomg', 60), ('magnesio_glicinato_gold', 60), ('ena_omega3', 60), ('gold_omega3', 30)): s.add(round(transfer(k) / n))
-    s |= {round(transfer('mp_whey_brownie') / 10), round(transfer('platinum1kg_vainilla') / 9.08), round(num(next(c['precio'] for c in COMBOS if c['nombre'] == '2× Creatina Star')) / 120)}
+    s |= {round(transfer('mp_whey_brownie') / 10), round(transfer('platinum1kg_vainilla') / 9.07), round(num(next(c['precio'] for c in COMBOS if c['nombre'] == '2× Creatina Star')) / 120)}
     s |= {abs(transfer(a) - transfer(b)) for a, b in COMPARACIONES}
     return {pesos(x) for x in s}
 

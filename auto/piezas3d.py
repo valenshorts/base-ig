@@ -1,6 +1,6 @@
 """PLACAS DEL FEED 3D: cada función devuelve la lista de páginas (HTML) de un carrusel. Escenas: kit/estudio · composición: kit/feed.py.
 Los precios y las cuentas salen siempre de catalogo.py y etiquetas.py (nunca van dibujados en la escena)."""
-import os, sys
+import os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'kit')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from feed import placa, t, p, ops, chip, globo, WA, FLECHA  # noqa: E402
@@ -20,15 +20,17 @@ def precio(valor, x, y, fs=104, nota='Por transferencia o efectivo', cls='l', de
     return f'<div class="ch {cls}" style="{xx};top:{y}px;padding:20px 26px 20px"><div class="pz" style="font-size:{fs}px">{valor}</div><div style="font:800 23px M;text-transform:none;letter-spacing:0;margin-top:12px">{nota}</div></div>'
 
 
-def pedilo(k_foto, transf, lista, nombre, alto=640, foto2=None):
-    """Cierre de todo lo que se vende: los dos precios reales y cómo se pide."""
-    im = f'<img src="{FOTO(k_foto)}" class="a" style="height:{alto}px;right:{46 if not foto2 else 268}px;bottom:{215 if not foto2 else 250}px;filter:drop-shadow(0 34px 34px rgba(0,0,0,.65))">'
-    if foto2: im += f'<img src="{FOTO(foto2)}" class="a" style="height:{alto * .86:.0f}px;right:22px;bottom:230px;filter:drop-shadow(0 34px 34px rgba(0,0,0,.65))">'
-    c = t('Dos formas<br>de pedirlo', 72, 178, 118) + im
-    c += (f'<div class="ch l" style="left:72px;top:500px;padding:28px 32px 28px"><div style="font:900 30px M;letter-spacing:-.01em">Por WhatsApp</div><div class="pz" style="font-size:104px;margin:14px 0 12px">{transf}</div><div style="font:800 25px M;text-transform:none;letter-spacing:0;line-height:1.3">Transferencia o efectivo<br>{WA} · solo mensajes</div></div>')
-    c += (f'<div class="ch b" style="left:72px;top:836px;padding:26px 32px 26px"><div style="font:900 30px M;letter-spacing:-.01em">En la web</div><div class="pz" style="font-size:78px;margin:12px 0 10px">{lista}</div><div style="font:800 25px M;text-transform:none;letter-spacing:0;line-height:1.3">Mercado Pago, precio de lista<br>Link en la bio</div></div>')
-    c += p(f'{nombre}<br>Envíos a todo el país, a cargo de quien compra.', 72, 1128, 27, cls='sm', lh=1.4)
-    return placa('negro', c, 'set_oscuro')
+def pedilo(k_foto, transf, lista, nombre, foto2=None):
+    """Cierre de todo lo que se vende: los dos precios reales y cómo se pide; el producto queda parado en el piso del set."""
+    c = t('Dos formas<br>de pedirlo', 72, 172, 118)
+    pr = lambda k, w, h, extra='': f'<img src="{FOTO(k)}" style="max-height:{h}px;max-width:{w}px;display:block;-webkit-box-reflect:below -3px linear-gradient(#0000 88%,rgba(0,0,0,.26));{extra}">'
+    fotos = pr(k_foto, 600, 500) if not foto2 else pr(k_foto, 440, 470) + pr(foto2, 380, 420, 'margin-left:34px')
+    c += f'<div class="a" style="left:0;right:0;top:706px;height:500px;display:flex;justify-content:center;align-items:flex-end"><div class="a" style="left:22%;right:22%;bottom:-14px;height:30px;border-radius:50%;background:rgba(0,0,0,.85);filter:blur(14px)"></div>{fotos}</div>'
+    caja = lambda lado, cl, tit, pz, n1, n2: (f'<div class="ch {cl}" style="{lado}:72px;width:460px;height:260px;top:424px;padding:26px 28px 0"><div style="font:900 27px M;letter-spacing:-.01em">{tit}</div><div class="pz" data-w="404" style="font-size:92px;margin:15px 0 14px;width:404px">{pz}</div>'
+                                             f'<div style="font:800 24px/1.3 M;text-transform:none;letter-spacing:0">{n1}<br>{n2}</div></div>')
+    c += caja('left', 'l', 'Por WhatsApp', transf, 'Transferencia o efectivo', f'{WA} · solo mensajes') + caja('right', 'b', 'En la web', lista, 'Mercado Pago, precio de lista', 'Link en la bio')
+    c += p((f'{nombre}. ' if nombre and len(nombre) < 31 else '') + 'Envíos a todo el país, a cargo de quien compra.', 72, 1256, 22, 936, 'center', 'sm')
+    return placa('negro', c, 'set_oscuro', velo='linear-gradient(#0000 84%,#0b0b0c 95%)')
 
 
 def chat(titulo, mensajes, pie, tema='hueso', aviso='Conversación de ejemplo', y0=460, sello=False):
@@ -52,7 +54,7 @@ def piel_pollo():
 
 def scoops():
     a = placa('hueso', t('¿Cuántos scoops', 72, 172, 104, w=936) + t('trae una whey', 72, 272, 122, w=936) + ops(['10', '20', '30', '60'], 1112), 'scoops_portada', detras=t('de 2 lb?', 70, 392, 176))
-    b = placa('lima', t('30.', 62, 152, 250) + t('Contalos.', 452, 266, 112, w=556) + p('907 g ÷ 30 g por porción', 72, 1190, 40, 936, 'center', peso=900), 'scoops_respuesta', desliza=True)
+    b = placa('lima', t('30.', 62, 152, 250) + t('Contalos.', 452, 266, 112, w=556) + p('907 g ÷ 30 g por porción', 140, 1190, 40, 800, 'center', peso=900), 'scoops_respuesta', desliza=True)
     c = placa('negro', t('Ojo: no todas', 72, 172, 118, w=936) + t('traen 30', 72, 282, 118) + t('30', 214, 1052, 118) + p('porciones de 30 g', 140, 1160, 31, peso=800) + t('25', 740, 1052, 118) + p('porciones de 36 g', 668, 1160, 31, peso=800) + p('Mismo peso, distinta porción. Mirá la etiqueta.', 72, 1226, 31, 936, 'center'), 'scoops_ojo')
     d = placa('hueso', t('¿Te duró 20?', 72, 172, 112) + t('[Alguien te roba]', 72, 278, 112, w=936) + chip('Etiquetá a tu compañero de casa', 72, 1164, 42, pad='24px 28px 26px'), 'scoops_cierre')
     return [a, b, c, d]
@@ -91,15 +93,15 @@ def combo_ena():
     w, r = Q.ETIQUETA['ena_prot_vain'][0], Q.ETIQUETA['ena_crea_neutra'][0]
     n = lambda v, tx, x: f'<div class="p" style="left:{x}px;top:1010px;width:440px;text-align:center;color:#C6F432"><div class="pz" style="font-size:128px">{v}</div><div style="font:900 34px/1.1 M;color:#fff;margin-top:12px">{tx}</div></div>'
     b = placa('lima', t('Para esto', 72, 172, 150) + t('te alcanza', 72, 310, 150, w=936) + n(w, 'batidos', 47) + n(r, 'tomas de creatina', 597) + p('Porciones según las etiquetas: whey de 36 g, creatina de 5 g.', 72, 1262, 22, 936, 'center', 'sm'), 'combo_dura')
-    return [a, b, pedilo('ena_prot_vain', c['precio'], pesos(Q.lista_combo('Combo ENA')), 'Combo ENA: 100% Whey 907 g + Creatina 300 g', 500, 'ena_crea_neutra')]
+    return [a, b, pedilo('ena_prot_vain', c['precio'], pesos(Q.lista_combo('Combo ENA')), '', 'ena_crea_neutra')]
 
 
-def tabla(filas, y, destacada=True):
+def tabla(filas, y, destacada=True, mejor=1, al0=100):
     h = ''
     for i, (n, a, b) in enumerate(filas):
-        ult = destacada and i == len(filas) - 1; al = 168 if ult else 100
+        ult = destacada and i == len(filas) - 1; al = 168 if ult else al0
         h += f'<div class="tab a" style="left:72px;right:72px;top:{y}px;height:{al}px;display:grid;grid-template-columns:1fr 250px 250px;align-items:center;{"background:#0B0B0C;color:#fff" if ult else "border-bottom:3px solid rgba(11,11,12,.14)"}"><div style="font:{900 if ult else 800} {34 if ult else 31}px/1.12 M;letter-spacing:-.01em;padding-left:{28 if ult else 0}px">{n}</div>'
-        for j, v in enumerate((a, b)): h += f'<div class="pz" style="font-size:{62 if ult else 42}px;text-align:center;{"color:#C6F432" if ult and j == 1 else ""}">{v}</div>'
+        for j, v in enumerate((a, b)): h += f'<div class="pz" style="font-size:{(54 if len(str(v)) > 6 else 62) if ult else 42}px;text-align:center;{"color:#C6F432" if ult and j == mejor else ""}">{v}</div>'
         h += '</div>'; y += al
     return h
 
@@ -158,6 +160,7 @@ CLAIM = {'creatina': 'Con al menos 3 g por día, la creatina aumenta el rendimie
          'proteina': 'La proteína contribuye a aumentar y mantener la masa muscular.', 'magnesio': 'El magnesio contribuye a disminuir el cansancio y la fatiga.',
          'omega3': 'Mirá en la etiqueta cuánto EPA y DHA trae cada porción.', 'colageno': 'Se mezcla en agua, jugo o en tu shake.', 'preentreno': 'Se toma antes de entrenar, según la etiqueta.'}
 CAPS = {'star_citratomg': 60, 'ena_citratomg': 60, 'magnesio_glicinato_gold': 60, 'ena_omega3': 60, 'gold_omega3': 30}
+PISO = 'linear-gradient(#0000 85%,#C6F432 91%)'   # la barra apoya sobre un piso limpio: nada asoma por debajo
 barra = lambda pz, tx, y=1112: f'<div class="ch" style="left:72px;right:72px;top:{y}px;padding:22px 30px 24px;display:flex;align-items:center;gap:26px"><div class="pz" style="font-size:82px;color:#C6F432">{pz}</div><div style="font:800 29px/1.28 M;text-transform:none;letter-spacing:0;white-space:normal">{tx}</div></div>'
 
 
@@ -165,11 +168,12 @@ def cuenta(k):
     """Slide 2 de cualquier producto: cuánto trae y cuánto te sale cada vez."""
     cat = PRODUCTOS[k][3]; po, g = Q.ETIQUETA.get(k, (None, None)); pz = Q.transfer(k); cl = p(CLAIM[cat], 72, 1254, 22, 936, 'center', 'sm') if len(CLAIM[cat]) < 72 else ''
     if cat == 'creatina':
-        n = int(po * g / 5); T, S = (f'{n} tomas', 'de 5 g'); return placa('lima', t(T, 66, 166, 190, w=940) + t(S, 72, 344, 128) + barra(pesos(Q.por_gramo(k) * 5), f'cada toma. Con una por día, te dura {n} días.') + p('La dosis más usada en los estudios es de 3 a 5 g por día (ISSN).', 72, 1254, 23, 936, 'center', 'sm'), 'cuenta_creatina')
-    if cat == 'proteina' and po: return placa('lima', t(f'{po} batidos', 66, 166, 180, w=940) + t(f'de {g} g de proteína', 72, 338, 92, w=936) + barra(pesos(pz / po), f'cada uno. Con uno por día, te dura {po} días.') + cl, 'cuenta_whey')
-    if cat == 'proteina': return placa('lima', t('1 kilo', 60, 160, 260) + t('sin vueltas', 72, 398, 110) + barra(pesos(pz / 10), 'cada 100 g de polvo. La proteína por porción está en la etiqueta.') + cl, 'cuenta_whey')
-    if k in CAPS: n = CAPS[k]; return placa('lima', t(str(n), 58, 146, 300) + t('cápsulas', 72, 420, 130) + barra(pesos(pz / n), 'cada cápsula. La porción diaria está en la etiqueta.') + cl, 'cuenta_magnesio' if cat == 'magnesio' else 'cuenta_omega')
-    return placa('lima', t(f'{po}', 58, 146, 300) + t('porciones', 72, 420, 130, w=936) + barra(pesos(pz / po), 'cada una, según las porciones de la etiqueta.') + cl, 'cuenta_colageno')
+        n = int(po * g / 5); T, S = (f'{n} tomas', 'de 5 g'); return placa('lima', t(T, 66, 166, 190, w=940) + t(S, 72, 344, 128) + barra(pesos(Q.por_gramo(k) * 5), f'cada toma. Con una por día, te dura {n} días.') + p('La dosis más usada en los estudios es de 3 a 5 g por día (ISSN).', 72, 1254, 23, 936, 'center', 'sm'), 'cuenta_creatina', velo=PISO)
+    if cat == 'proteina' and po: return placa('lima', t(f'{po} batidos', 66, 166, 180, w=940) + t(f'de {g} g de proteína', 72, 338, 92, w=936) + barra(pesos(pz / po), f'cada uno. Con uno por día, te dura {po} días.') + cl, 'cuenta_whey', velo=PISO)
+    if cat == 'proteina': return placa('lima', t('1 kilo', 60, 160, 260) + t('sin vueltas', 72, 398, 110) + barra(pesos(pz / 10), 'cada 100 g de polvo. La proteína por porción está en la etiqueta.') + cl, 'cuenta_whey', velo=PISO)
+    if k == 'ena_citratomg': return placa('lima', t('30 días', 62, 160, 220, w=940) + t('con 2 cápsulas', 72, 366, 104, w=936) + barra(pesos(pz / po), 'por día. Cada porción trae 140 mg de magnesio elemental.') + cl, 'cuenta_magnesio', velo=PISO)
+    if k in CAPS: n = CAPS[k]; return placa('lima', t(str(n), 58, 146, 300) + t('cápsulas', 72, 420, 130) + barra(pesos(pz / n), 'cada cápsula. La porción diaria está en la etiqueta.') + cl, 'cuenta_magnesio' if cat == 'magnesio' else 'cuenta_omega', velo=PISO)
+    return placa('lima', t(f'{po}', 58, 146, 300) + t('porciones', 72, 420, 130, w=936) + barra(pesos(pz / po), 'cada una, según las porciones de la etiqueta.') + cl, 'cuenta_colageno', velo=PISO)
 
 
 def producto(k):
@@ -188,15 +192,28 @@ def combo(c):
     esc, a_, b_ = COMBO3D[c['nombre']]; it = '<br>+ '.join(c['items'])
     a = placa('negro', precio(c['precio'], 72, 1084) + chip(f'Ahorrás {c["ahorro"]}', 0, 1084, 36, 'b', der=72) + p(it, 0, 1174, 28, ali='right', der=72, lh=1.35), esc, velo=VELO, pos='50% 66%')
     n = lambda v, tx, x: f'<div class="p" style="left:{x}px;top:1010px;width:440px;text-align:center;color:#C6F432"><div class="pz" style="font-size:{128 if len(v) < 4 else 96}px">{v}</div><div style="font:900 34px/1.1 M;color:#fff;margin-top:12px">{tx}</div></div>'
-    if c['nombre'] == '2× Creatina Star': b = placa('lima', t('120 tomas', 66, 166, 190, w=940) + t('de 5 g', 72, 344, 128) + barra(pesos(Q.num(c['precio']) / 120), 'cada toma. Dos bolsas de 300 g: una para vos, otra para el que siempre te pide.'), 'cuenta_creatina')
+    if c['nombre'] == '2× Creatina Star': b = placa('lima', t('120 tomas', 66, 166, 190, w=940) + t('de 5 g', 72, 344, 128) + barra(pesos(Q.num(c['precio']) / 120), 'cada toma. Dos bolsas de 300 g: una para vos, otra para el que siempre te pide.'), 'cuenta_creatina', velo=PISO)
     else:
         par = [(str(Q.ETIQUETA[a_][0]), 'batidos'), (str(Q.ETIQUETA[b_][0]), 'tomas de creatina')] if b_ else [('2 LB', 'de whey'), ('300 G', 'de creatina')]
         b = placa('lima', t('Para esto' if b_ else 'Todo esto', 72, 172, 150) + t('te alcanza' if b_ else 'por un precio', 72, 310, 150, w=936) + n(*par[0], 47) + n(*par[1], 597) + p('Porciones según las etiquetas.' if b_ else 'Gold 100% Whey 2 lb y Creatina Gold 300 g.', 72, 1262, 22, 936, 'center', 'sm'), 'combo_dura')
-    return [a, b, pedilo(a_, c['precio'], pesos(Q.lista_combo(c['nombre'])), f'{c["nombre"]}: ' + ' + '.join(c['items']), 500 if b_ else 640, b_)]
+    return [a, b, pedilo(a_, c['precio'], pesos(Q.lista_combo(c['nombre'])), '', b_)]
 
 
-PORQUE = {'gold_creapure200': 'si buscás el sello Creapure.', 'ena_creaelec_bluelemon': 'si la querés con electrolitos y sabor.', 'on_creatine': 'si preferís Optimum Nutrition.', 'on_gs_choc': 'si querés probar la marca sin comprar un pote entero.', 'ena_truemade_vainilla': 'si te gusta la Truemade.',
-          'magnesio_glicinato_gold': 'si preferís glicinato en vez de citrato.', 'mp_whey_brownie': 'si querés el kilo de MyProtein.', 'platinum1kg_vainilla': 'si querés la mezcla con isolate e hidrolizada.', 'star_crea1kg': 'si preferís pote antes que bolsa.'}
+def _dif(a_, b_): return pesos(abs(Q.transfer(a_) - Q.transfer(b_)))
+
+
+# par → (título de la portada, título de la cuenta, nombres de las columnas, {producto: (título, para quién es)}, ojo con…)
+CARA = {
+    ('creatina_star_300g', 'creatina_gold_300g'): (('¿Qué cambia', 'por *{dif}?*'), 'Toma por toma', ('Star', 'Gold'), {'creatina_gold_300g': ('Elegí Gold', 'si querés gastar menos: las dos traen 60 tomas de 5 g.'), 'creatina_star_300g': ('Elegí Star', 'si la querés ultramicronizada, como dice su etiqueta.')}, ''),
+    ('star_citratomg', 'ena_citratomg'): (('Dos citratos.', '*¿Cuál va?*'), 'Cápsula por cápsula', ('Star', 'ENA'), {'star_citratomg': ('Elegí Star', 'si hoy querés gastar menos: son {dif} de diferencia.'), 'ena_citratomg': ('Elegí ENA', 'si querés el dato en el frente: 140 mg de magnesio elemental por porción, para 30 días.')}, 'Ojo: compará los mg de magnesio por porción, no solo las cápsulas.'),
+    ('ena_omega3', 'gold_omega3'): (('¿60 cápsulas', '*o 30?*'), 'Cápsula por cápsula', ('ENA', 'Gold'), {'ena_omega3': ('Elegí ENA', 'si querés que cada cápsula salga menos: trae el doble.'), 'gold_omega3': ('Elegí Gold', 'si preferís una sola cápsula ultra concentrada, como dice su etiqueta.')}, 'Ojo: no todas traen lo mismo. Compará EPA + DHA por porción.'),
+    ('gold_creapure200', 'on_creatine'): (('¿Qué pagás', 'con *Creapure?*'), 'Toma por toma', ('Creapure', 'ON'), {'on_creatine': ('Elegí ON', 'si querés gastar menos: trae 279 g de creatina contra 200.'), 'gold_creapure200': ('Elegí Creapure', 'si querés esa materia prima: se hace en Alemania y el sello va en el envase.')}, ''),
+    ('mp_whey_brownie', 'platinum1kg_vainilla'): (('¿1 kilo', '*o 2 libras?*'), 'Cada 100 gramos', ('MyProtein', 'Platinum'), {'mp_whey_brownie': ('Elegí MyProtein', 'si querés más polvo por menos plata: son 93 g más.'), 'platinum1kg_vainilla': ('Elegí Platinum', 'si querés la mezcla con isolate e hidrolizada: 25 g de proteína por porción.')}, 'Ojo: 2 libras son 907 g, no un kilo.'),
+    ('gold_crea1kg', 'star_crea1kg'): (('El mismo kilo,', '*{dif} menos*'), 'Kilo contra kilo', ('Gold', 'Star'), {'gold_crea1kg': ('Elegí Gold', 'si querés gastar menos: las dos traen 200 tomas de 5 g.'), 'star_crea1kg': ('Elegí Star', 'si preferís un pote con tapa antes que una bolsa.')}, ''),
+    ('ena_truemade_vainilla', 'on_gs_choc'): (('¿Pote grande', '*o de prueba?*'), 'Gramo por gramo', ('Truemade', 'ON'), {'on_gs_choc': ('Elegí ON', 'si querés probar la marca sin comprar un pote grande: son 10 batidos.'), 'ena_truemade_vainilla': ('Elegí Truemade', 'si la vas a terminar: cada batido te sale {bat_a} contra {bat_b}.')}, ''),
+    ('ena_crea_neutra', 'ena_creaelec_bluelemon'): (('¿Con o sin', '*electrolitos?*'), 'Toma por toma', ('Neutra', 'Electrolitos'), {'ena_crea_neutra': ('Elegí la neutra', 'si querés creatina y nada más: trae 60 tomas contra 45.'), 'ena_creaelec_bluelemon': ('Elegí electrolitos', 'si la querés con sabor: suma 335 mg de electrolitos por porción.')}, ''),
+    ('star_citratomg', 'magnesio_glicinato_gold'): (('¿Citrato', '*o glicinato?*'), 'Cápsula por cápsula', ('Citrato', 'Glicinato'), {'star_citratomg': ('Elegí citrato', 'si querés gastar menos: son {dif} de diferencia.'), 'magnesio_glicinato_gold': ('Elegí glicinato', 'si preferís el magnesio unido a glicina: mismo mineral, otra forma.')}, 'Ojo: compará los mg de magnesio por porción, no solo las cápsulas.'),
+}
 
 
 def metrica(k):
@@ -213,24 +230,27 @@ def comparacion(a_, b_):
     tx, va = metrica(a_); _, vb = metrica(b_)
     if A[3] == 'proteina':
         if po(a_)[1] and po(b_)[1]: tx, va, vb = '25 g de proteína<br>te salen', Q.por_gramo(a_) * 25, Q.por_gramo(b_) * 25
-        else: gr = {'mp_whey_brownie': 1000, 'platinum1kg_vainilla': 908}; tx, va, vb = 'Cada 100 g de polvo<br>te salen', Q.transfer(a_) / gr[a_] * 100, Q.transfer(b_) / gr[b_] * 100
-    a = placa('negro', t('¿Cuál te', 72, 172, 150) + t('conviene?', 72, 312, 150, w=936) + chip(T(a_), 118, 1130, 66, 'b', pad='16px 22px 18px') + chip(T(b_), 632, 1130, 66, 'b', pad='16px 22px 18px') + fuente('Precios por transferencia o efectivo', 1256), f'vs_{a_}__{b_}')
-    filas = [('Precio', T(a_), T(b_)), ('Contenido', A[4].replace(' (doypack)', '').replace(' (pote)', ''), B[4].replace(' (doypack)', '').replace(' (pote)', ''))]
+        else: gr = {'mp_whey_brownie': 1000, 'platinum1kg_vainilla': 907}; tx, va, vb = 'Cada 100 g de polvo<br>te salen', Q.transfer(a_) / gr[a_] * 100, Q.transfer(b_) / gr[b_] * 100
+    d = {'dif': _dif(a_, b_)}
+    if po(a_)[0] and po(b_)[0]: d.update(bat_a=pesos(Q.por_porcion(a_)), bat_b=pesos(Q.por_porcion(b_)))
+    (t1, t2), tcta, cab, fin, ojo = CARA[(a_, b_)]; f = lambda x: x.format(**d); L = max(len(re.sub(r'[*]', '', f(x))) for x in (t1, t2)); fs = 150 if L < 12 else 126
+    a = placa('negro', t(f(t1), 72, 172, fs, w=936) + t(f(t2), 72, 172 + round(fs * .93), fs, w=936) + chip(T(a_), 118, 1130, 66, 'b', pad='16px 22px 18px') + chip(T(b_), 632, 1130, 66, 'b', pad='16px 22px 18px') + fuente('Precios por transferencia o efectivo', 1256), f'vs_{a_}__{b_}')
+    cont = lambda x: x[4].replace(' (doypack)', '').replace(' (pote)', '').replace('cápsulas', 'cáps.').replace('2 lb (907 g)', '907 g')
+    filas = [('Precio', T(a_), T(b_)), ('Contenido', cont(A), cont(B))]
     if po(a_)[0] and po(b_)[0]: filas.append(('Porciones', po(a_)[0], po(b_)[0]))
     if po(a_)[1] and po(b_)[1]: filas.append(('Proteína por porción' if A[3] == 'proteina' else 'Creatina por porción', f'{po(a_)[1]} g', f'{po(b_)[1]} g'))
-    filas.append((tx, pesos(va), pesos(vb))); alto = 474 + 100 * (len(filas) - 1) + 168
-    cab = ''.join(f'<div style="padding:0 8px">{x[1]}</div>' for x in (A, B))
-    b = placa('hueso', t('La cuenta', 72, 172, 150) + f'<div class="a tab" style="left:72px;right:72px;top:372px;height:90px;display:grid;grid-template-columns:1fr 250px 250px;align-items:end;font:900 29px/1.1 M;text-align:center"><div></div>{cab}</div>' + tabla(filas, 474) + p(f'{A[0]} y {B[0]}. Datos de las etiquetas, precios por transferencia o efectivo.', 72, alto + 34, 26, 760, cls='sm', lh=1.35), 'set_hueso', desliza=True)
-    hoy, uni = (a_ if Q.transfer(a_) <= Q.transfer(b_) else b_), (a_ if va <= vb else b_); un = {'creatina': 'por toma', 'magnesio': 'por cápsula', 'omega3': 'por cápsula'}.get(A[3], 'por gramo de proteína' if po(a_)[1] and po(b_)[1] else 'cada 100 g')
-    if hoy == uni: q = b_ if uni == a_ else a_; caj = [(uni, f'sale menos hoy y también sale menos {un}.', '#C6F432'), (q, PORQUE.get(q, 'si ya la usás y te gusta.'), '#fff')]
-    else: caj = [(hoy, f'si hoy querés gastar menos: son {pesos(abs(Q.transfer(a_) - Q.transfer(b_)))} de diferencia.', '#fff'), (uni, f'si querés que te rinda más: sale menos {un}.', '#C6F432')]
-    c = placa('lima', t('Entonces', 72, 172, 150) + ''.join(_caja(k, PRODUCTOS[k][1], x, 346 + i * 370, col) for i, (k, x, col) in enumerate(caj)) + p(f'Las dos están en la web, link en la bio. Por transferencia<br>o efectivo: WhatsApp {WA}, solo mensajes.', 72, 1108, 31, lh=1.42, peso=800), 'set_lima')
+    filas.append((tx, pesos(va), pesos(vb))); al0 = 116 if len(filas) > 4 else 150; Y = 392; alto = Y + al0 * (len(filas) - 1) + 168
+    cb = ''.join(f'<div style="font-size:{34 if len(x) < 10 else 29}px">{x.upper() if x != "ENA" else x}</div>' for x in cab)
+    b = placa('hueso', t(tcta, 72, 172, 130, w=936) + f'<div class="a tab" style="left:72px;right:72px;top:{Y - 70}px;height:52px;display:grid;grid-template-columns:1fr 250px 250px;align-items:end;font:900 34px/1.1 M;text-align:center"><div></div>{cb}</div>' + tabla(filas, Y, mejor=0 if va <= vb else 1, al0=al0)
+              + (p(ojo, 72, alto + 34, 36, 830, peso=900, lh=1.2) if ojo else '') + p(f'{A[0]} y {B[0]}. Datos de las etiquetas, precios por transferencia o efectivo.', 72, alto + (142 if ojo else 34), 26, 760, cls='sm', lh=1.35), 'set_hueso', desliza=True)
+    uni = a_ if va <= vb else b_; orden = [uni, b_ if uni == a_ else a_]
+    c = placa('lima', t('Entonces', 72, 172, 150) + ''.join(_caja(k, fin[k][0], f(fin[k][1]), 346 + i * 370, '#C6F432' if i == 0 else '#fff') for i, k in enumerate(orden)) + p(f'Las dos están en la web, link en la bio. Por transferencia<br>o efectivo: WhatsApp {WA}, solo mensajes.', 72, 1108, 31, lh=1.42, peso=800), 'set_lima')
     return [a, b, c]
 
 
 def _caja(k, tit, tx, y, c):
     return (f'<div class="ch" style="left:72px;right:72px;top:{y}px;height:350px;padding:0;white-space:normal;display:flex"><div style="width:276px;background:radial-gradient(ellipse at 50% 40%,#4a4a4f,#1c1c1f);display:flex;align-items:center;justify-content:center"><img src="{FOTO(k)}" style="max-height:298px;max-width:228px"></div>'
-            f'<div style="flex:1;padding:34px 34px 0 36px"><div style="font:900 {54 if len(tit) < 15 else 42}px/1 M;letter-spacing:-.035em;color:{c}">{tit}</div><div style="font:700 37px/1.3 M;text-transform:none;letter-spacing:-.01em;margin-top:18px">{tx}</div></div></div>')
+            f'<div style="flex:1;padding:34px 34px 0 36px"><div style="font:900 {54 if len(tit) < 15 else 48}px/1 M;letter-spacing:-.035em;color:{c}">{tit}</div><div style="font:700 {37 if len(tx) < 74 else 34}px/1.3 M;text-transform:none;letter-spacing:-.01em;margin-top:18px">{tx}</div></div></div>')
 
 
 # público → (renglones de la portada, mensaje de ejemplo)
@@ -238,13 +258,25 @@ B2B = {'gimnasios': (('Tu gimnasio', 'ya vende agua.', '*Sumale creatina.*'), 'U
        'dietéticas': (('Ya vendés', 'frutos secos.', '*Sumá magnesio.*'), 'Una dietética en Florida'), 'tiendas': (('¿Te queda', 'un estante', '*libre?*'), 'Una tienda en San Martín'),
        'entrenadores': (('Tus alumnos', 'te preguntan', '*qué tomar.*'), 'Entreno gente en Núñez'), 'revendedores': (('¿Revendés?', 'Sumá', '*suplementos.*'), 'Vendo por Instagram, de Morón')}
 
+B2B_ESC = {'dietéticas': 'gondola_dietetica', 'revendedores': 'caja_revende', 'entrenadores': 'piso_gym'}
+
 
 def mayorista(m):
-    (r1, r2, r3), ej = B2B[m['publico']]; esc = 'gondola_dietetica' if m['publico'] == 'dietéticas' else 'gondola_gym'
+    (r1, r2, r3), ej = B2B[m['publico']]; esc = B2B_ESC.get(m['publico'], 'gondola_gym')
     a = placa('negro', t(r1, 72, 172, 112, w=936) + t(r2, 72, 276, 112, w=936) + t(r3, 72, 380, 112, w=936), esc, desliza=True, sello=True, velo='linear-gradient(#0000 89%,#0b0b0c 95%)')
     b = placa('negro', t('Cuatro categorías', 72, 172, 104, w=936) + t('para arrancar', 72, 264, 104) + chip('Proteínas', 700, 470, 40, 'l') + chip('Creatinas', 700, 752, 40, 'l') + chip('Pre-entrenos', 84, 1214, 40, 'l') + chip('Magnesio y omega 3', 520, 1214, 40, 'l'), 'gondola_cerca', sello=True)
     c = chat('Así de corto', [('vos', 'MAYORISTA'), ('base', '¡Hola! ¿Qué negocio tenés<br>y en qué zona?'), ('vos', ej), ('base', 'Te paso la lista para tu caso.')], chip(f'Mandá MAYORISTA al {WA}', 72, 1086, 43, pad='26px 28px 28px') + p('Solo mensajes. Trabajamos ENA, Star Nutrition, Gold Nutrition,<br>Optimum Nutrition y MyProtein.', 72, 1202, 27, cls='sm', lh=1.4), y0=360, sello=True)
     return [a, b, c]
+
+
+MARCAS = [('ENA', 'ena_truemade_vainilla', '100% Whey, Truemade, creatina,<br>magnesio y omega 3'), ('Star Nutrition', 'tnt_dynamite_star', 'Whey, Platinum, creatina, magnesio,<br>colágeno y TNT Dynamite'),
+          ('Gold Nutrition', 'gold_creapure200', 'Creatina, Creapure, glicinato<br>y omega 3'), ('Optimum Nutrition', 'on_gs_choc', '100% Whey Gold Standard<br>y creatina'), ('MyProtein', 'mp_whey_brownie', 'Impact Whey de 1 kilo')]
+
+
+def que_hay():
+    f = ''.join(f'<div class="tab a" style="left:72px;right:72px;top:{388 + i * 168}px;height:168px;display:flex;align-items:center;gap:34px;border-bottom:3px solid rgba(11,11,12,.14)"><div style="width:142px;height:142px;background:radial-gradient(ellipse at 50% 40%,#4a4a4f,#1c1c1f);display:flex;align-items:center;justify-content:center"><img src="{FOTO(k)}" style="max-height:122px;max-width:112px"></div>'
+                f'<div style="font:900 44px/1.05 M;letter-spacing:-.035em">{m}<div style="font:700 28px/1.28 M;letter-spacing:-.005em;opacity:.75;margin-top:8px">{d}</div></div></div>' for i, (m, k, d) in enumerate(MARCAS))
+    return placa('hueso', t('Qué hay<br>de cada una', 72, 172, 110) + f + p('Catálogo y precios en la web: link en la bio.', 72, 1248, 26, 936, 'center', peso=800), 'set_hueso')
 
 
 def confianza(i):
@@ -252,9 +284,9 @@ def confianza(i):
     k = 'creatina_star_300g'
     if i == 'envios':
         return [placa('hueso', t('Llegamos a', 72, 172, 130) + t('todo el país', 72, 294, 130, w=936) + p('El envío lo paga quien compra.', 72, 1212, 36, 936, 'center', peso=900), 'envios_caja'),
-                placa('lima', t('Lo que sale', 72, 172, 140) + t('el envío', 72, 302, 140) + ''.join(f'<div class="ch" style="left:72px;right:72px;top:{y}px;padding:36px 40px 38px;display:flex;align-items:center;justify-content:space-between"><div style="font:900 42px/1.1 M">{z}</div><div class="pz" style="font-size:108px;color:#C6F432">{v}</div></div>' for z, v, y in (('CABA<br>y GBA', '$9.900', 520), ('Resto<br>del país', '$14.900', 736))) + p(f'Es fijo si comprás en la web: se suma al pagar. Si pedís por<br>WhatsApp, te pasamos el costo con el pedido: {WA},<br>solo mensajes.', 72, 984, 31, lh=1.42, peso=800), 'set_lima')]
+                placa('lima', t('Lo que sale', 72, 172, 140) + t('el envío', 72, 302, 140) + ''.join(f'<div class="ch" style="left:72px;right:72px;top:{y}px;height:250px;padding:0 44px;display:flex;align-items:center;justify-content:space-between"><div style="font:900 50px/1.08 M;letter-spacing:-.03em">{z}</div><div class="pz" style="font-size:132px;color:#C6F432">{v}</div></div>' for z, v, y in (('CABA<br>y GBA', '$9.900', 476), ('Resto<br>del país', '$14.900', 746))) + p(f'Es fijo si comprás en la web: se suma al pagar.<br>Si pedís por WhatsApp, te pasamos el costo con<br>el pedido: {WA}, solo mensajes.', 72, 1044, 35, lh=1.42, peso=800), 'set_lima')]
     if i == 'marcas':
-        return [placa('negro', t('Cinco marcas,', 72, 172, 118, w=936) + t('*un solo lugar*', 72, 282, 118, w=936) + p('ENA, Star Nutrition, Gold Nutrition,<br>Optimum Nutrition y MyProtein', 72, 1168, 34, 936, 'center', peso=800, lh=1.35), 'marcas_5'), diez_off()[1]]
+        return [placa('negro', t('Cinco marcas,', 72, 172, 118, w=936) + t('*un solo lugar*', 72, 282, 118, w=936) + p('ENA, Star Nutrition, Gold Nutrition,<br>Optimum Nutrition y MyProtein', 72, 1168, 34, 936, 'center', peso=800, lh=1.35), 'marcas_5'), que_hay()]
     if i == 'pedido-mensaje': return diez_off()[::-1][:1] + [diez_off()[1]]
     return [placa('negro', t('Comprás', 72, 172, 150) + t('*como quieras*', 72, 312, 150, w=936) + chip('En la web, con tarjeta', 72, 1100, 40, 'b') + chip('Por WhatsApp, 10% OFF', 72, 1184, 40, 'l'), 'solo_creatina_star', pos='50% 40%'), pedilo(k, pesos(Q.transfer(k)), pesos(Q.lista(k)), 'Ejemplo: Creatina Star 300 g'), diez_off()[2]]
 
@@ -266,13 +298,24 @@ def navidad():
 
 def h_navidad():
     c = lambda x: x.replace('left:72px', 'left:72px;width:936px')
-    return [placa('negro', c(t('Hoy comé', 72, 470, 136, ali='center')) + c(t('tranquilo.', 72, 594, 136, ali='center')) + '<div class="a" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div class="ch l" style="position:static;font-size:50px;padding:24px 32px 26px">El lunes te esperamos</div></div>', 'navidad', story=True)]
+    return [placa('negro', c(t('Hoy comé', 72, 400, 136, ali='center')) + c(t('tranquilo.', 72, 522, 136, ali='center')) + '<div class="a" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div class="ch l" style="position:static;font-size:50px;padding:24px 32px 26px">El lunes te esperamos</div></div>', 'navidad', story=True, pos='50% 50%', esc=(1.09, 0, 62))]
+
+
+def _centro(html, y): return f'<div class="a" style="left:0;right:0;top:{y}px;display:flex;justify-content:center">{html}</div>'
+
+
+def anio_nuevo():
+    return [placa('negro', t('Este año sí.', 72, 176, 146, w=936, ali='center').replace('left:72px', 'left:72px;width:936px') + _centro('<div class="ch l" style="position:static;font-size:46px;padding:20px 28px 22px">(Eso dijiste en 2026)</div>', 1172), 'anio_nuevo', velo='linear-gradient(#0000 80%,#0b0b0cc0 100%)')]
+
+
+def h_anio_nuevo():
+    return [placa('negro', t('Este año sí.', 72, 420, 146, w=936, ali='center').replace('left:72px', 'left:72px;width:936px') + _centro('<div class="ch l" style="position:static;font-size:50px;padding:24px 32px 26px">(Eso dijiste en 2026)</div>', 1500), 'anio_nuevo', story=True)]
 
 
 # ==================== HISTORIAS (1080×1920, contenido entre y=250 e y=1650)
 def h_producto(k):
     nom, corto, pz, cat, cont = PRODUCTOS[k]
-    return [placa('negro', p('Producto del día', 0, 272, 30, der=72, peso=900, col='#C6F432') + precio(pz, 72, 1452, 112) + p(f'{nom}', 72, 1392, 34, peso=900) + '<div class="ch b" style="right:72px;top:1514px;font-size:34px;padding:20px 24px 22px">Link en la bio</div>', ('p_tnt' if k == 'tnt_dynamite_star' else 'p_' + k), story=True, velo='linear-gradient(#0000 66%,#0b0b0cd0 88%)')]
+    return [placa('negro', p('Producto del día', 0, 256, 30, ali='right', der=72, peso=900, col='#C6F432') + p(nom, 0, 296, 28, ali='right', der=72, peso=800) + precio(pz, 72, 1444, 118) + '<div class="ch b" style="right:72px;top:1519px;font-size:34px;padding:20px 24px 22px">Link en la bio</div>', ('p_tnt' if k == 'tnt_dynamite_star' else 'p_' + k), story=True, velo='linear-gradient(#0000 66%,#0b0b0cd0 88%)')]
 
 
 def h_adelanto(post2, hora='19:30'):
@@ -280,12 +323,14 @@ def h_adelanto(post2, hora='19:30'):
     tp = post2['tipo']; from catalogo import COMPARACIONES
     esc = 'p_' + post2['k'] if tp == 'destacado' else COMBO3D[COMBOS[post2['i']]['nombre']][0] if tp == 'combo' else ('vs_whey' if post2['i'] == 0 else 'vs_{}__{}'.format(*COMPARACIONES[post2['i']]))
     pie = '<div class="ch l" style="left:72px;top:1530px;font-size:44px;padding:24px 30px 26px">Miralo en el feed</div>'
-    if tp == 'comparacion': return [placa('negro', t(f'Hoy {hora}', 66, 372, 172, w=940) + t('¿cuál te conviene?', 72, 540, 88, w=936) + pie, esc, story=True, marco=True)]
+    if tp == 'comparacion':
+        par = COMPARACIONES[post2['i']]; tit = 'la más barata<br>no es la *más barata*' if post2['i'] == 0 else '<br>'.join(CARA[par][0]).format(dif=_dif(*par))
+        return [placa('negro', t(f'Hoy {hora}', 66, 352, 172, w=940) + t(tit, 72, 522, 92, w=936) + pie, esc, story=True, marco=True)]
     return [placa('negro', t(f'Hoy {hora}', 66, 372, 172, w=940) + pie, 'p_tnt' if esc == 'p_tnt_dynamite_star' else esc, story=True, velo='linear-gradient(#0000 70%,#0b0b0cc0 88%)')]
 
 
 def h_mayorista(m):
-    (r1, r2, r3), _ = B2B[m['publico']]; esc = 'gondola_dietetica' if m['publico'] == 'dietéticas' else 'gondola_gym'
+    (r1, r2, r3), _ = B2B[m['publico']]; esc = B2B_ESC.get(m['publico'], 'gondola_gym')
     return [placa('negro', t(r1, 72, 372, 118, w=936) + t(r2, 72, 482, 118, w=936) + t(r3, 72, 592, 118, w=936) + f'<div class="ch l" style="left:72px;right:72px;top:1510px;padding:26px 34px 28px;font-size:50px;text-align:center">Mandá MAYORISTA</div>' + p(f'WhatsApp {WA}, solo mensajes', 72, 1628, 32, 936, 'center', peso=800), esc, story=True, marco=True, sello=False)]
 
 

@@ -11,16 +11,16 @@ import feed  # noqa: E402
 
 # temas de banco.py que ya tienen escenas propias
 EDUCA = {'piel-pollo': P3.piel_pollo, 'scoops-2lb': P3.scoops, 'proteina-25': P3.proteina_25, 'ranking-creatinas': P3.ranking_creatinas}
-# fechas especiales: qué va en lugar de lo que tocaba (mes-día → posteo → pieza)
-FECHAS = {'12-25': {'post2': 'navidad', 'historia3': 'h_navidad'}}
-ESPECIAL = {'navidad': P3.navidad, 'h_navidad': P3.h_navidad}
+# Fechas en las que el calendario común no va (mes-día → post de las 19:30). Un 25 o un 1° nadie lee un posteo para dueños de gimnasio.
+FECHAS = {'12-25': {'tipo': 'fecha', 'id': 'navidad'}, '12-31': {'tipo': 'fecha', 'id': 'anio_nuevo'}, '01-01': {'tipo': 'destacado', 'k': 'creatina_star_300g'}}
+ESPECIAL = {'navidad': (P3.navidad, P3.h_navidad, 'Navidad: hoy comé tranquilo'), 'anio_nuevo': (P3.anio_nuevo, P3.h_anio_nuevo, 'Año nuevo: este año sí')}
 
 
 def paginas(el, cual):
     """Páginas del post1 o post2 del día, o None si hay que usar la placa vieja."""
-    x = el[cual]; esp = FECHAS.get(el['fecha'][5:], {}).get(cual)
+    x = el[cual]
     try:
-        if esp: return ESPECIAL[esp]()
+        if x['tipo'] == 'fecha': return ESPECIAL[x['id']][0]()
         if x['tipo'] == 'educa': return EDUCA[x['tema']]() if x['tema'] in EDUCA else None
         if x['tipo'] == 'confianza': return P3.confianza(x['id'])
         if x['tipo'] == 'mayorista': return P3.mayorista(MAYORISTAS[x['i']])
@@ -42,8 +42,8 @@ def render_historia_producto(k, prefijo):
 
 
 def render_historia3(el, prefijo):
-    esp = FECHAS.get(el['fecha'][5:], {}).get('historia3')
-    try: return feed.render(ESPECIAL[esp]() if esp else P3.h_mayorista(MAYORISTAS[el['post2']['i']]) if el['b2b'] else P3.h_adelanto(el['post2']), prefijo, 1080, 1920)
+    x = el['post2']
+    try: return feed.render(ESPECIAL[x['id']][1]() if x['tipo'] == 'fecha' else P3.h_mayorista(MAYORISTAS[el['post2']['i']]) if el['b2b'] else P3.h_adelanto(el['post2']), prefijo, 1080, 1920)
     except FileNotFoundError as e: print(f'::warning::historia3: {e}', flush=True); return None
 
 
@@ -55,14 +55,16 @@ def _cuenta(k):
     po, g = Q.ETIQUETA.get(k, (None, None)); pz = Q.transfer(k); cat = PRODUCTOS[k][3]
     if cat == 'creatina': return f'Trae {int(po * g / 5)} tomas de 5 g: cada una te sale {pesos(Q.por_gramo(k) * 5)}.'
     if cat == 'proteina' and po: return f'Trae {po} porciones de {g} g de proteína: cada batido te sale {pesos(pz / po)}.'
+    if k == 'ena_citratomg': return f'Trae 30 porciones de 2 cápsulas, con 140 mg de magnesio elemental cada una: te sale {pesos(pz / po)} por día.'
     if k in P3.CAPS: return f'Trae {P3.CAPS[k]} cápsulas: cada una te sale {pesos(pz / P3.CAPS[k])}.'
     if po: return f'Trae {po} porciones: cada una te sale {pesos(pz / po)}.'
     return f'Cada 100 g te salen {pesos(pz / 10)}.'
 
 
 def texto(el, cual):
-    x = el[cual]; esp = FECHAS.get(el['fecha'][5:], {}).get(cual); t = x['tipo']
-    if esp == 'navidad': return f'Hoy comé tranquilo: una noche no te arruina nada. 🎄\n\nEl lunes te esperamos, nosotros y la creatina que dejaste atrás de los fideos.\n\n{PIE}\n\n¿Qué no puede faltar en tu mesa? 👇\n\n#felicesfiestas #navidad #gymargentina #basesuplementos'
+    x = el[cual]; t = x['tipo']
+    if t == 'fecha' and x['id'] == 'anio_nuevo': return f'Este año sí. (Eso dijiste en 2026.)\n\nNo hace falta arrancar con todo: con aparecer la primera semana ya le ganaste al del año pasado. 🥂\n\n{PIE}\n\n¿Qué es lo primero que vas a cumplir en 2027? 👇\n\n#felizaño #2027 #gymargentina #basesuplementos'
+    if t == 'fecha': return f'Hoy comé tranquilo: una noche no te arruina nada. 🎄\n\nEl lunes te esperamos, nosotros y la creatina que dejaste atrás de los fideos.\n\n{PIE}\n\n¿Qué no puede faltar en tu mesa? 👇\n\n#felicesfiestas #navidad #gymargentina #basesuplementos'
     if t == 'educa' and x['tema'] == 'scoops-2lb': return f'La C: 30, si cada porción es de 30 g. Pero mirá la etiqueta, porque no todas las marcas usan la misma medida.\n\nCon el mismo peso, Star Whey trae 30 porciones de 30 g y ENA 100% Whey trae 25 de 36 g. Por eso conviene comparar por porción y no por pote.\n\n📲 Mandáselo al que vive preguntando cuándo se termina la whey.\n\n{PIE}\n\n¿Cuánto te dura un pote a vos? 👇\n\n#whey #proteina #gymargentina #suplementos #basesuplementos'
     if t == 'educa' and x['tema'] == 'proteina-25': return f'25 g de proteína son 4 huevos, 80 g de pechuga cocida, 280 g de lentejas cocidas, 3 vasos de leche o 1 scoop de whey.\n\nPara quienes entrenan, la ISSN sugiere entre 20 y 40 g por comida. Con esta guía lo calculás a ojo.\n\nFuentes: USDA FoodData Central, ISSN (2017) y etiqueta del producto. Valores aproximados.\n\n📌 Guardala para la próxima vez que vayas al súper.\n\n{PIE}\n\n¿Con cuál llegás vos? 👇\n\n#proteina #nutricion #gymargentina #comidasana #basesuplementos'
     if t == 'educa' and x['tema'] == 'ranking-creatinas':
@@ -75,7 +77,9 @@ def texto(el, cual):
     if t == 'comparacion':
         a, b = COMPARACIONES[x['i']]; A, B = PRODUCTOS[a], PRODUCTOS[b]
         if (a, b) == ('ena_prot_vain', 'whey_star_2lb_vainilla'): m = f'ENA 100% Whey sale {pesos(Q.transfer(b) - Q.transfer(a))} menos, pero trae menos proteína: 500 g en todo el envase contra 750 g de Star Whey.\n\nSi hacés la cuenta, 25 g de proteína te salen {pesos(Q.por_gramo(a) * 25)} con ENA y {pesos(Q.por_gramo(b) * 25)} con Star. Las dos son buenas: depende de si mirás lo que gastás hoy o lo que te rinde.'
-        else: m = f'{A[0]}, {A[2]}. {_cuenta(a)}\n\n{B[0]}, {B[2]}. {_cuenta(b)}'
+        else:
+            (t1, t2), _, _, _, ojo = P3.CARA[(a, b)]; tit = f'{t1} {t2}'.replace('*', '').format(dif=P3._dif(a, b))
+            m = f'{tit}\n\n{A[0]}, {A[2]}. {_cuenta(a)}\n\n{B[0]}, {B[2]}. {_cuenta(b)}' + (f'\n\n{ojo}' if ojo else '')
         return f'{m}\n\nPrecios por transferencia o efectivo. Porciones según las etiquetas.\n\n{PIE}\n\n¿{A[1]} o {B[1]}? 👇\n\n{TAG[A[3]]} #gymargentina #suplementos #basesuplementos'
     if t == 'confianza' and x['id'] == 'diez-off':
         k = 'creatina_star_300g'; return f'La misma Creatina Star de 300 g: {pesos(Q.lista(k))} en la web con tarjeta, {pesos(Q.transfer(k))} si pagás por transferencia o en efectivo.\n\nPara el precio con descuento, escribinos por WhatsApp con el producto, tu localidad y cómo pagás.\n\n{PIE}\n\n¿Vos cómo pagás? 👇\n\n#suplementos #creatina #gymargentina #ofertas #basesuplementos'

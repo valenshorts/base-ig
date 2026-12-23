@@ -109,7 +109,9 @@ def globo(txt, x, y, fs=44, cls='', pico=60, der=None):
 
 CHECK = r"""() => { const s = document.querySelector('.s'), W = s.clientWidth, H = s.clientHeight, issues = [];
   const nm = e => (e.className.baseVal === undefined ? e.className : e.tagName) + ' «' + (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 45) + '»';
-  const K = [...s.querySelectorAll('.t,.p,.ch,.glo,.leg,.br,.ops,.dz,.pz,.tab')].filter(e => !e.dataset.libre).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.width > 0);
+  const caja = e => { const r = e.getBoundingClientRect(); if (!e.classList.contains('t')) return r;   // títulos: se mide la letra, no el renglón (Montserrat en mayúsculas deja aire arriba y abajo)
+    const m = parseFloat(getComputedStyle(e).fontSize) * .1; return { left: r.left, right: r.right, top: r.top + m, bottom: r.bottom - m, width: r.width } };
+  const K = [...s.querySelectorAll('.t,.p,.ch,.glo,.leg,.br,.ops,.dz,.pz,.tab')].filter(e => !e.dataset.libre).map(e => [e, caja(e)]).filter(([e, r]) => r.width > 0);
   for (const [e, r] of K) if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) issues.push('Se sale de la imagen: ' + nm(e));
   for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const [a, ra] = K[i], [b, rb] = K[j]; if (a.contains(b) || b.contains(a)) continue;
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top); if (w > 4 && h > 6) issues.push('Elementos que se pisan: ' + nm(a) + ' / ' + nm(b)); }

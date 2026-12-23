@@ -71,6 +71,8 @@ def eleccion(fecha, usados, excluir=()):
         el['post2'] = {'tipo': 'comparacion', 'i': sem % len(COMPARACIONES)}
     else:
         el['post2'] = {'tipo': 'destacado', 'k': ORDEN_DESTACADO[(sem * 2 + (wd == 6)) % len(ORDEN_DESTACADO)]}
+    if el['fecha'][5:] in F3.FECHAS:   # Navidad, fin de año y 1° de enero no llevan lo que tocaba
+        el['post2'] = dict(F3.FECHAS[el['fecha'][5:]])
     el['producto_dia'] = ORDEN_PRODUCTO_DIA[n % len(ORDEN_PRODUCTO_DIA)]
     if el['post2'].get('k') == el['producto_dia']:
         el['producto_dia'] = ORDEN_PRODUCTO_DIA[(n + 1) % len(ORDEN_PRODUCTO_DIA)]
@@ -80,6 +82,8 @@ def eleccion(fecha, usados, excluir=()):
 
 def titulo_post2(el):
     p = el['post2']
+    if p['tipo'] == 'fecha':
+        return F3.ESPECIAL[p['id']][2]
     if p['tipo'] == 'mayorista':
         return f"Para {MAYORISTAS[p['i']]['publico']}: [mayoristas]"
     if p['tipo'] == 'combo':
@@ -99,7 +103,7 @@ def visual_post2(el):
     elif p['tipo'] == 'comparacion':
         fotos = list(COMPARACIONES[p['i']])
     else:
-        fotos = [p['k']]
+        fotos = [p.get('k') or el['producto_dia']]
     w = 420 if len(fotos) == 2 else 520
     return P.tiles([(f, '') for f in fotos], 1010, w, 440)
 
@@ -128,7 +132,7 @@ def render_dia(el, out):
     elif p2['tipo'] == 'comparacion':
         r['post2'] = P.post_comparacion(*COMPARACIONES[p2['i']], f'{out}/post2')
     else:
-        r['post2'] = P.post_destacado(p2['k'], f'{out}/post2')
+        r['post2'] = P.post_destacado(p2.get('k') or el['producto_dia'], f'{out}/post2')
     cuando = 'a las 13:00 en el post' if p1['tipo'] == 'educa' else 'en el reel de las 20:30'
     r['historia1'] = P.h_pregunta(t, cuando, f'{out}/historia1')
     r['historia2'] = F3.render_historia_producto(el['producto_dia'], f'{out}/historia2') or P.h_producto(el['producto_dia'], f'{out}/historia2')
@@ -156,7 +160,7 @@ def textos(el):
     elif p2['tipo'] == 'comparacion':
         tx['post2'] = P.caption_comparacion(*COMPARACIONES[p2['i']])
     else:
-        tx['post2'] = P.caption_destacado(p2['k'])
+        tx['post2'] = P.caption_destacado(p2.get('k') or el['producto_dia'])
     for q in ('post1', 'post2'):   # las placas 3D traen su propio texto
         if F3.paginas(el, q):
             tx[q] = F3.texto(el, q) or tx[q]
@@ -182,7 +186,7 @@ def historial(el):
     p1, p2 = el['post1'], el['post2']
     d1 = f"[EDUCA] {P.limpio(t['titulo'])}" if p1['tipo'] == 'educa' else f"[CONFIANZA] {P.limpio(next(c for c in CONFIANZA if c['id'] == p1['id'])['titulo'])}"
     d2 = {'mayorista': '[MAYORISTAS]', 'combo': '[PRODUCTOS] combo', 'comparacion': '[PRODUCTOS] comparación',
-          'destacado': '[PRODUCTOS] destacado'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
+          'destacado': '[PRODUCTOS] destacado', 'fecha': '[FECHA]'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
     return (f"- {el['fecha']} (automático, auto/generar.py) · Post 13:00 {d1} · Post 19:30 {d2} · reel con voz «{P.limpio(t['reel']['gancho'])}» · "
             f"historias: pregunta del día, producto del día {PRODUCTOS[el['producto_dia']][1]}, "
             f"{'B2B MAYORISTA' if el['b2b'] else 'adelanto del post 19:30'}, cierre «{t['pregunta_final']}»\n")
