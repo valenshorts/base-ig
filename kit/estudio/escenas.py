@@ -183,7 +183,7 @@ def vs_whey():
 @escena()
 def pote_o_bolsa():
     """Misma Star, mismos 300 g: bolsa y pote."""
-    ciclorama('#2f2f31', espejo=.7); producto('creatina_star_300g', 3.75, (-1.9, -.3, .01)); producto('pote300', 3.3, (1.95, -.3, .01)); luces('oscuro', 1.1, (0, 0, 2)); camara((0, -17, 2.7), (0, 0, 2.62), 70)
+    ciclorama('#2f2f31', espejo=.7); producto('creatina_star_300g', 3.75, (-1.9, -.3, .01)); producto('pote300', 3.2, (1.86, -.3, .01)); luces('oscuro', 1.1, (0, 0, 2)); camara((0, -17, 2.7), (0, 0, 2.62), 70)
 
 
 # ==================== 10 % OFF
@@ -208,7 +208,7 @@ def _cuatro_huevos(x=0, y=0, esc=1.0):
 
 @escena(mascara=True)
 def prot25_portada():
-    ciclorama(LIMA); a = bowl((-1.75, 1.0, 0), 1.35, .98); l = lentejas((-1.75, 1.0, 0)); v = [vaso((2.75, -1.55, 0), emi=.2)]; pl = plato((1.15, 1.2, 0), 1.6); pe = pechuga((1.1, 1.2, .1), giro=.45, esc=1.3)
+    ciclorama(LIMA); a = bowl((-1.75, 1.0, 0), 1.35, .98); l = lentejas((-1.75, 1.0, 0)); v = [vaso((2.42, -1.7, 0), r=.6, h=2.1, emi=.3)]; pl = plato((1.25, 1.3, 0), 1.6); pe = pechuga((1.2, 1.3, .1), giro=.45, esc=1.3)
     h = [huevo((-2.75, -1.35, .43), '#D79B6B', .5, 1.35), huevo((-1.75, -2.05, .43), '#EAC7A6', 1.9, 1.35), huevo((-1.35, -.95, .56), '#CF8F5E', 0, .06)]; sc = scoop((.35, -2.5, 0), giro=.75, esc=1.05)
     frente(a, l, *v, pl, pe, *h, sc); luces('claro'); camara((0, -17, 6.6), (0, 0, 2.02), 70)
 
@@ -230,7 +230,7 @@ def prot25_lentejas():
 
 @escena(mascara=True)
 def prot25_leche():
-    ciclorama('#2f2f31', espejo=.7); frente(*[vaso(((i - 1) * 2.12, (.0, -.55, 0)[i], 0), r=.95, h=3.2, emi=.34) for i in range(3)]); luces('oscuro', 1.2); camara((0, -17, 4.4), (0, 0, 2.55), 74)
+    ciclorama('#2f2f31', espejo=.7); frente(*[vaso(((i - 1) * 2.12, (.0, -.55, 0)[i], 0), r=.95, h=3.2, emi=.60) for i in range(3)]); luces('oscuro', 1.2); camara((0, -17, 4.4), (0, 0, 2.55), 74)
 
 
 @escena(mascara=True)
@@ -274,7 +274,7 @@ def navidad():
     personaje('proteina', (-2.05, .5, 0), giro=.24, cara='feliz', gesto='brazos', mira='der_abajo', esc=.98); gorro((-2.05, .5, 2.92), .2, .98, incl=.08)
     personaje('creatina', (2.05, .5, 0), giro=-.24, cara='feliz', gesto='brazos', mira='izq_abajo', esc=.98); gorro((2.05, .5, 2.92), math.pi - .2, .98, incl=-.08)
     col = ['#FF5D5D', '#FFD54A', '#7BD8FF', LIMA, '#FF9AE3']
-    for f, (z0, am) in enumerate(((7.35, .55), )):
+    for f, (z0, am) in enumerate(((7.78, .5), )):
         pts = [(x, 5.6, z0 - am * abs(math.sin((x + 8) * .75))) for x in [i * .32 - 8 for i in range(51)]]; tubo([P3(q) for q in pts], .022, mat('#3a0508', .6), G((0, 0, 0)))
         for i, q in enumerate(pts[::2]): esfera(.15, mat(col[i % 5], .4, emi=3.2), P3((q[0], q[1] - .05, q[2] - .2)), G((0, 0, 0)), (1, 1.25, 1), seg=24)
     luces('claro', .95); camara((0, -18, 3.9), (0, 0, 2.75), 72 * 1350 / 1920)
