@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta *fibra* necesitás?",
+    "emoji": "🌾"
+   },
+   "voz": "¿Cuánta fibra por día necesitás?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuánta fibra por día recomiendan?",
+    "opciones": [
+     [
+      "🌾",
+      "5 g"
+     ],
+     [
+      "🌾",
+      "10 g"
+     ],
+     [
+      "🌾",
+      "25 g"
+     ],
+     [
+      "🌾",
+      "80 g"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Veinticinco gramos."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Adultos",
+    "valor": 25,
+    "unidad": "g por día",
+    "emoji": "🌾"
+   },
+   "voz": "Veinticinco gramos por día, para adultos."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Frutas, legumbres e *integrales*",
+    "fuente": "EFSA, valores de referencia (2010)",
+    "emoji": "🍎",
+    "extra": "Fácil de sumar",
+    "extra_emoji": "✅"
+   },
+   "voz": "Frutas, legumbres e integrales."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "platinum1kg_vainilla",
+     "on_creatine",
+     "ena_truemade_vainilla",
+     "pote300"
+    ]
+   },
+   "voz": "Mandáselo al que no come verdura. Link en la bio."
+  }
+ ]
+}
