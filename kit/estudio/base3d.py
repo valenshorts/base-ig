@@ -159,9 +159,9 @@ def plano_img(ruta, alto, pos=(0, 0, 0), padre=None, rot=(0, 0, 0), rug=.42, anc
     me.update(); return _pon(me, mat_img(ruta, rug, alfa=True, emi=emi, spec=spec), pos, padre, rot, suave=False, nombre='foto')
 
 
-def texto3d(t, tam, m, pos=(0, 0, 0), padre=None, rot=(0, 0, 0), prof=.18, bisel=.03, fuente='Montserrat-900.ttf', alin='CENTER', esp=1.0, lat=None):
-    """Letras 3D en Montserrat 900 paradas en el piso (la base de las letras en y=0)."""
-    c = bpy.data.curves.new('texto', 'FONT'); c.body = t; c.font = bpy.data.fonts.load(os.path.join(FUENTES, fuente), check_existing=True); c.size = tam; c.extrude = prof / 2; c.bevel_depth = bisel; c.bevel_resolution = 4
+def texto3d(t, tam, m, pos=(0, 0, 0), padre=None, rot=(0, 0, 0), prof=.18, bisel=.03, fuente='Montserrat-900-3D.ttf', alin='CENTER', esp=1.0, lat=None):
+    """Letras 3D en Montserrat 900 paradas en el piso (la base de las letras en y=0). La copia «-3D» es la misma tipografía sin contornos superpuestos: con la común el bisel deja astillas en la Y y la G."""
+    c = bpy.data.curves.new('texto', 'FONT'); c.body = t; c.font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), fuente), check_existing=True); c.size = tam; c.extrude = prof / 2; c.bevel_depth = bisel; c.bevel_resolution = 4
     c.align_x = alin; c.space_character = esp; c.materials.append(m)
     o = bpy.data.objects.new('texto', c); bpy.context.collection.objects.link(o); o.parent = padre; o.location = pos; o.rotation_euler = rot
     return o

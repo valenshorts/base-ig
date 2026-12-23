@@ -60,7 +60,7 @@ def pollo_cierre():
 
 # ==================== PRODUCTOS (la foto real en el set gris; el nombre en letras 3D atrás)
 def hero(clave, letras, alto=4.3, x=0, extra=None, camz=2.6, mira=3.0, lente=70, ancho=7.35, tam=None, tapa=.24, max_tam=3.9):
-    """Producto real + palabra gigante flotando atrás (el producto le pisa solo la parte de abajo). Sale en 1080×1920: el post usa el centro (4:5) y la historia todo."""
+    """Producto real + palabra gigante flotando atrás (el producto le pisa solo la parte de abajo). Sale en 1080×1920: el post usa el centro (4:5) y la historia todo. Letras sin astillas (v2)."""
     ciclorama('#2f2f31', espejo=.7); g = G((0, 2.0, 0)); o = texto3d(letras, 1, mat(LIMA, .36, coat=.3), (0, 0, 0), g, prof=.62, bisel=.05, esp=.95); bpy.context.view_layer.update(); tam = tam or min(max_tam, ancho / o.dimensions.x)
     n = letras.count('\n') + 1; o.data.size = tam; o.data.space_line = .82; cap = .70 * tam; o.location.y = alto + .30 - cap * tapa + (n - 1) * .82 * tam * 1.0
     p = producto(clave, alto, (x, -.6, .01))
@@ -158,8 +158,10 @@ def gondola_dietetica():
 
 # ==================== COMBOS
 def _combo(a, b, letras='COMBO', altos=(4.05, 3.55)):
+    """b = clave de producto, o None: va un shaker (la foto de la whey Gold no se usa)."""
     ciclorama('#2f2f31', espejo=.7); g = G((0, 2.2, 0)); o = texto3d(letras, 1, mat(LIMA, .36, coat=.3), (0, 0, 0), g, prof=.62, bisel=.05, esp=.95); bpy.context.view_layer.update(); tam = 7.0 / o.dimensions.x; o.data.size = tam; o.location.y = altos[0] + .62 - .70 * tam * .22
-    producto(a, altos[0], (-1.55, -.3, .01)); producto(b, altos[1], (1.62, -.85, .01)); luces('oscuro', 1.1, (0, 0, 2.2)); camara((0, -17, 2.6), (0, 0, 3.0), 70 * 1350 / 1920)
+    producto(a, altos[0], (-1.55, -.3, .01)); producto(b, altos[1], (1.62, -.85, .01)) if b else shaker((1.72, -.85, .01), giro=.2, esc=1.2)
+    luces('oscuro', 1.1, (0, 0, 2.2)); camara((0, -17, 2.6), (0, 0, 3.0), 70 * 1350 / 1920)
 
 
 @escena(h=1920)
@@ -280,6 +282,24 @@ def navidad():
     luces('claro', .95); camara((0, -18, 3.9), (0, 0, 2.75), 72 * 1350 / 1920)
 
 
+def bonete(pos, color, pompon, giro=0, esc=1.0, incl=0):
+    g = G(pos, giro, esc, None, incl, 0, 'bonete'); torno([(0, 1.45), (.03, 1.42), (.62, .03), (.60, 0), (0, 0)], mat(color, .45, coat=.3), (0, 0, 0), g, 72); o = esfera(.19, mat(pompon, .95, bump=.8, bump_esc=30), (0, 1.5, 0), g); rugoso(o, .05, .12)
+    for k in range(3): r_ = .62 * (1 - (.12 + k * .27) / 1.45 * .98); torno([(r_ - .02, -.04), (r_ + .012, -.04), (r_ - .02, .05)], mat(pompon, .5), (0, .16 + k * .39, 0), g, 72)
+    return g
+
+
+@escena(h=1920)
+def anio_nuevo():
+    """31/12: este año sí."""
+    ciclorama('#2f2f31', espejo=.7); texto3d('2027', 2.85, mat(LIMA, .36, coat=.3), (0, 3.02, 0), G((0, 1.6, 0)), prof=.75, bisel=.06, esp=.93)
+    personaje('proteina', (-1.55, -1.0, 0), giro=.2, cara='feliz', gesto='brazos', mira='der_arriba', esc=.76); bonete((-1.55, -1.0, 2.315), '#ffffff', LIMA, 0, .8, .06); personaje('creatina', (1.6, -1.0, 0), giro=-.2, cara='picaro', gesto='cintura', mira='cam', esc=.76); bonete((1.6, -1.0, 2.315), LIMA, '#ffffff', 0, .8, -.08)
+    cs = [mat(c, .4, coat=.3) for c in (LIMA, '#ffffff', '#FFD54A', '#7BD8FF')]
+    for i in range(130):
+        x, z = (random.random() - .5) * 9.5, (random.random() ** 1.0) * 9.5; piso = i % 3 == 0; y = -3.4 + random.random() * 4.2 if piso else -.1 + random.random() * 3.4; o = caja(.17, .015, .10, cs[i % 4], (0, 0, 0), G((x, y, .02 if piso else z), giro=random.random() * 6), bisel=.002)
+        if not piso: o.rotation_euler = (random.random() * 3, random.random() * 3, random.random() * 3)
+    luces('oscuro', 1.15, (0, 0, 2.2)); camara((0, -17, 2.8), (0, 0, 2.95), 70 * 1350 / 1920)
+
+
 # ==================== FONDOS VACÍOS (para tablas, chats y «dos formas de pedirlo»)
 @escena()
 def set_oscuro(): ciclorama('#2f2f31', espejo=.7); caja(.01, .01, .01, mat(LIMA), (0, -5, 0), G((0, 0, 0)), bisel=0); luces('oscuro', 1.1, (0, 0, 2.2)); camara((0, -17, 2.6), (0, 0, 3.0), 70)
@@ -356,7 +376,7 @@ def combo_2x():
 
 
 @escena(h=1920)
-def combo_gold(): hero('creatina_gold_300g', 'COMBO', extra=_medida('#ffffff'))
+def combo_gold(): _combo('creatina_gold_300g', None, altos=(3.95, 0))
 
 
 VS = [('ena_prot_vain', 'whey_star_2lb_vainilla'), ('creatina_star_300g', 'creatina_gold_300g'), ('star_citratomg', 'ena_citratomg'), ('ena_omega3', 'gold_omega3'), ('gold_creapure200', 'on_creatine'), ('mp_whey_brownie', 'platinum1kg_vainilla'),
@@ -373,16 +393,36 @@ for _a, _b in VS[1:]: E[f'vs_{_a}__{_b}'] = ((lambda a=_a, b=_b: _vs(a, b)), dic
 
 
 # ==================== CONFIANZA
-@escena()
-def envios_caja():
-    """La proteína asomando de una caja de BASE."""
+def _caja_base(giro=-.32, W=4.2, H=2.35, P=3.0):
+    """Caja de cartón abierta con el logo de BASE."""
     from PIL import Image, ImageDraw, ImageFont
-    ciclorama(HUESO); g = G((0, 0, 0), giro=-.32); ca = mat('#C89B66', .85, bump=.12, bump_esc=90, var=.06, var_esc=8); W, H, P = 4.2, 2.35, 3.0; e = .07
+    g = G((0, 0, 0), giro=giro); ca = mat('#C89B66', .85, bump=.12, bump_esc=90, var=.06, var_esc=8); e = .07
     for s_ in (-1, 1): caja(e, H, P, ca, (s_ * W / 2, H / 2, 0), g, bisel=.01); caja(W, H, e, ca, (0, H / 2, s_ * P / 2), g, bisel=.01)
     caja(W, e, P, ca, (0, .04, 0), g, bisel=.01)
     for s_ in (-1, 1): t_ = grupo((s_ * W / 2, H, 0), g, (0, 0, s_ * -.62)); caja(1.5, e, P, ca, (s_ * .75, 0, 0), t_, bisel=.01)
-    im = Image.new('RGBA', (1200, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rectangle((40, 60, 340, 360), fill='#0B0B0C'); d.rectangle((123, 268, 257, 302), fill='#C89B66'); d.text((390, 55), 'BASE', font=ImageFont.truetype(f'{FUENTES}/ArchivoBlack.ttf', 230), fill='#0B0B0C'); d.text((400, 312), 'S U P L E M E N T O S', font=ImageFont.truetype(f'{FUENTES}/Montserrat-900.ttf', 52), fill='#0B0B0C'); im.save(f'{TMP}/logo_caja.png'); plano_img(f'{TMP}/logo_caja.png', .95, (0, .62, P / 2 + e / 2 + .012), g, rug=.9, spec=.1)
-    personaje('proteina', (-.15, .1, 1.15), giro=-.05, cara='feliz', gesto='brazos', mira='cam', esc=.98); luces('claro'); camara((0, -18, 5.2), (0, 0, 2.95), 72)
+    im = Image.new('RGBA', (1200, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rectangle((40, 60, 340, 360), fill='#0B0B0C'); d.rectangle((123, 268, 257, 302), fill='#C89B66'); d.text((390, 55), 'BASE', font=ImageFont.truetype(f'{FUENTES}/ArchivoBlack.ttf', 230), fill='#0B0B0C'); d.text((400, 312), 'S U P L E M E N T O S', font=ImageFont.truetype(f'{FUENTES}/Montserrat-900.ttf', 52), fill='#0B0B0C'); im.save(f'{TMP}/logo_caja.png'); plano_img(f'{TMP}/logo_caja.png', .95, (0, .62, P / 2 + e / 2 + .012), g, rug=.9, spec=.1); return g
+
+
+@escena()
+def envios_caja():
+    """La proteína asomando de una caja de BASE."""
+    ciclorama(HUESO); _caja_base(); personaje('proteina', (-.15, .1, 1.15), giro=-.05, cara='feliz', gesto='brazos', mira='cam', esc=.98); luces('claro'); camara((0, -18, 5.2), (0, 0, 2.95), 72)
+
+
+@escena()
+def caja_revende():
+    """Mayoristas, revendedores: la caja llena."""
+    ciclorama('#2f2f31', espejo=.6); _caja_base(-.22, 5.0, 2.0, 3.1)
+    for k, x, y, al, z in (('ena_prot_vain', -1.62, .75, 2.95, 1.62), ('whey_star_2lb_vainilla', .08, .95, 2.85, 1.72), ('platinum1kg_vainilla', 1.68, .95, 2.9, 1.62), ('creatina_gold_300g', -.78, -.35, 2.05, 1.32), ('tnt_dynamite_star', .92, -.45, 1.85, 1.34)): producto(k, al, (x, y, z))
+    luces('oscuro', 1.2, (0, 0, 2.6), glow=.45, contra='#fff6e6'); luz('AREA', (0, -10, 8), (0, 0, 2.5), 500, '#ffffff', 5); camara((0, -19, 5.0), (0, 0, 3.75), 70)
+
+
+@escena()
+def piso_gym():
+    """Mayoristas, entrenadores: lo que preguntan los alumnos, entre los fierros."""
+    ciclorama('#2f2f31', espejo=.6); producto('ena_prot_vain', 3.45, (-1.45, .3, .01)); producto('creatina_star_300g', 3.0, (.55, -.35, .01)); producto('tnt_dynamite_star', 2.45, (2.32, .15, .01))
+    pesa_rusa((-3.05, -1.0, 0), giro=.3, esc=1.05); mancuerna((1.55, -2.7, 0), giro=-.35, esc=1.0); mancuerna((-1.35, -2.5, 0), giro=.45, esc=.8)
+    luces('oscuro', 1.15, (0, 0, 2)); camara((0, -18, 3.6), (0, 0, 3.05), 68)
 
 
 @escena()
