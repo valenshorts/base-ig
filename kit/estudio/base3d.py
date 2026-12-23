@@ -4,6 +4,7 @@ Unidades: 1 = 1 unidad de los personajes de la serie (videos/serie/motor/main.js
 import bpy, math, os, random, sys
 from mathutils import Vector, Matrix, Euler
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
+OSCURO = bool(os.environ.get('BASE_OSCURO'))   # BASE_OSCURO=1: los sets lima y hueso salen en gris/negro (el fondo del manual de marca)
 FUENTES = os.path.join(RAIZ, 'videos', 'fonts'); ASSETS = os.path.join(RAIZ, 'kit', 'assets')
 TMP = os.environ.get('ESTUDIO_TMP', '/tmp/estudio'); os.makedirs(TMP, exist_ok=True)
 LIMA, NEGRO, BLANCO, HUESO, GRIS = '#C6F432', '#0B0B0C', '#FFFFFF', '#F3F2ED', '#2B2B2F'
@@ -170,6 +171,7 @@ def texto3d(t, tam, m, pos=(0, 0, 0), padre=None, rot=(0, 0, 0), prof=.18, bisel
 # ---------- set
 def ciclorama(color, rug=.55, ancho=60, fondo=7, alto=40, radio=5, frente=30, coat=0, spec=.4, limpio=.6, espejo=0):
     """Fondo infinito de estudio: piso que sube en curva, sin línea de horizonte."""
+    if OSCURO and color in (LIMA, HUESO): color, espejo = '#2f2f31', .6
     m = mat(color, rug, coat=coat, spec=spec); p = [(-frente, 0), (fondo - radio, 0)]
     if limpio:   # la cámara ve el color de la marca, pero el rebote sobre los objetos es más neutro: los blancos quedan blancos
         nt = m.node_tree; b = nt.nodes['Principled BSDF']; lp = nt.nodes.new('ShaderNodeLightPath'); mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'
@@ -234,6 +236,7 @@ def mascara(sal, visibles=None, **k):
 
 # ---------- juegos de luz listos (posiciones en Blender: x derecha, y fondo, z arriba)
 def luces(tipo='claro', k=1.0, foco=(0, 0, 1.5), calida=True, glow=1.0, gris=1.0, contra=LIMA):
+    if OSCURO and tipo == 'claro': tipo, k = 'oscuro', k * 1.3
     if tipo == 'claro':     # fondo de color parejo, sombra marcada hacia la derecha
         luz('AREA', (-6.5, -7.5, 10.5), foco, 1750 * k, '#fff4e2' if calida else '#ffffff', 2.6)
         luz('AREA', (8, -7, 5), foco, 330 * k, '#eef3ff', 6); luz('AREA', (0, -4, 14), (0, 3, 0), 1000 * k, '#ffffff', 12); ambiente('#ffffff', .33 * k)
