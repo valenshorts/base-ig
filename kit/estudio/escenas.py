@@ -149,6 +149,13 @@ def gondola_cerca():
     luces('oscuro', 1.1, (0, 1, 4), glow=.7, gris=.5); luz('AREA', (-3, -10, 8), (0, 1, 4), 1100, '#ffffff', 5); camara((-4.9, -17.5, 5.2), (.1, 0, 5.5), 60)
 
 
+@escena()
+def gondola_dietetica():
+    ciclorama('#2f2f31', espejo=.6, fondo=9)
+    _gondola([[('collagen', 1.75), ('collagen', 1.75), ('ena_creaelec_bluelemon', 1.75), ('pote300', 1.72)], [('creatina_star_300g', 1.9), ('ena_crea_neutra', 1.9), ('ena_prot_vain', 2.12), ('whey_star_2lb_vainilla', 2.05)], [('star_citratomg', 1.95), ('ena_citratomg', 1.95), ('magnesio_glicinato_gold', 1.98), ('ena_omega3', 1.98), ('gold_omega3', 1.95)]], 0, 1.2)
+    luces('oscuro', 1.1, (0, 1, 4), glow=.7, gris=.55); luz('AREA', (0, -9, 9), (0, 1, 4), 950, '#ffffff', 5); camara((0, -24, 5.6), (0, 0, 6.85), 60)
+
+
 # ==================== COMBOS
 def _combo(a, b, letras='COMBO', altos=(4.05, 3.55)):
     ciclorama('#2f2f31', espejo=.7); g = G((0, 2.2, 0)); o = texto3d(letras, 1, mat(LIMA, .36, coat=.3), (0, 0, 0), g, prof=.62, bisel=.05, esp=.95); bpy.context.view_layer.update(); tam = 7.0 / o.dimensions.x; o.data.size = tam; o.location.y = altos[0] + .62 - .70 * tam * .22

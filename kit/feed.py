@@ -64,10 +64,12 @@ def img(n):
     raise FileNotFoundError(f'Falta la escena {n} en kit/banco3d')
 
 
-def placa(tema, cuerpo='', escena=None, detras='', desliza=False, legal=True, story=False, velo='', pos='50% 50%', esc=None, sello=False):
+def placa(tema, cuerpo='', escena=None, detras='', desliza=False, legal=True, story=False, velo='', pos='50% 50%', esc=None, sello=False, marco=False):
     """detras = HTML que va entre el fondo y el objeto (necesita <escena>_m.png). velo = gradiente CSS sobre la escena."""
     st = f'object-position:{pos};' + (f'transform:scale({esc[0]}) translate({esc[1]}px,{esc[2]}px);' if esc else ''); h = ''
-    if escena:
+    if escena and marco:   # escena 4:5 dentro de una historia: se funde con el fondo arriba y abajo
+        h += f'<img class="bg" src="{img(escena)}" style="top:300px;height:1350px;-webkit-mask-image:linear-gradient(#0000 0,#000 16%,#000 84%,#0000 100%)">'
+    elif escena:
         h += f'<img class="bg" src="{img(escena)}" style="{st}">'
         if detras:
             m = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(D, img(escena + '_m')), 'rb').read()).decode(); h += detras + f'<img class="fr" src="{img(escena)}" style="{st}-webkit-mask-image:url({m});mask-image:url({m})">'
