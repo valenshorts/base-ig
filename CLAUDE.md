@@ -39,7 +39,18 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 «Si son cosas obvias que van a mejorar las cosas, vos no me tenés que preguntar, las tenés que hacer siempre solo.» Las mejoras claras de diseño, sonido, ritmo o
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
-## Bot de respuestas de Instagram (24/12, investigado)
-Las opciones y los textos para pegar están en el doc «Bot de Instagram de BASE» (claude.ai/artifact/NkcCbLwe1RNmhYbUvosxmL). Lo tiene que activar él desde Meta Business Suite.
-Si el agente con IA de Meta no le aparece, el plan es un bot propio en una función de `web/netlify/functions` con la API oficial de mensajes.
-Este repo es público: nunca guardar acá mensajes ni datos de clientes.
+## Bot de respuestas de Instagram (24/12)
+- **Los textos están en `auto/respuestas.py`** (precios tomados de `auto/catalogo.py`). Si cambia un precio: correr ese script y
+  volver a pegar en Business Suite los textos que cambiaron.
+- **Qué hay cargado en Meta Business Suite** (Bandeja de entrada → Automatizaciones, cuenta de BASE): saludo al primer mensaje,
+  4 preguntas frecuentes en Instagram y 7 respuestas por palabra clave. Se cargó todo APAGADO: se prende con el OK de Valentín.
+- **Cómo entrar:** el navegador de la app de Claude ya tiene la sesión de Instagram de BASE. En business.facebook.com se entra con
+  «Continuar con Instagram». En el Chrome personal de Valentín no hay ninguna sesión de BASE.
+- **Mañas del editor de Meta:** guardar con un canal tildado PRENDE la automatización aunque diga «Off»; para cargar sin prender, dejar
+  los dos canales sin tildar. El texto hay que escribirlo con el teclado (completar el campo de una no lo registra). En las palabras
+  clave, esperar 2 segundos antes de cada Enter. La lista se actualiza recargando la página.
+- **El agente con IA de Meta no está habilitado para BASE:** pide un mínimo de conversaciones por mes y el enlace oficial manda a la
+  lista de espera. Volver a probar cuando haya más mensajes.
+- **Lo que sigue, si hace falta:** un bot propio en `web/netlify/functions` con la API oficial de mensajes, que sepa a qué historia
+  responde la persona y sume precios del catálogo.
+- Este repo es público: nunca guardar acá mensajes ni datos de clientes.

@@ -48,6 +48,7 @@ Cada flyer tiene que ser **visual, con imágenes y emojis**, no solo texto:
 - Español rioplatense con voseo. Los textos del post terminan con una pregunta.
 
 ## Productos (archivo en assets/ → producto · precio transferencia/efectivo, según la web de BASE)
+Si cambia un precio, tocar también `auto/catalogo.py`, la web (`web/public/index.html`) y las respuestas automáticas de Instagram (`python auto/respuestas.py`).
 | archivo | producto | precio |
 |---|---|---|
 | ena_prot_vain | ENA 100% Whey 907 g | $66.900 |
