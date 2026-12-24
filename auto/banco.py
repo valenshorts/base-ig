@@ -162,7 +162,7 @@ TEMAS = [
          correcta=1, respuesta='MITO', emoji='🧬',
          explicacion='No: la creatina es un compuesto que tu cuerpo fabrica y que también está en carnes y pescados.',
          num=None,
-         puntos=[('🧬', 'Tu cuerpo la fabrica', 'La producen el hígado, los riñones y el páncreas.'),
+         puntos=[('🧬', 'Tu cuerpo la fabrica', 'La producen los riñones y el hígado.'),
                  ('🥩', 'Está en la comida', 'Sobre todo en carnes y pescados.'),
                  ('⚡', 'Rendimiento', 'Aumenta el rendimiento físico en series sucesivas de ejercicios cortos de alta intensidad.')],
          fuente='Antonio y col., JISSN (2021)', producto='creatina_star_300g', mandaselo='al que todavía lo cree',

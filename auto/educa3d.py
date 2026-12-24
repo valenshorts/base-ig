@@ -105,7 +105,7 @@ def fuerza_semana():
 
 
 def frutas_dia():
-    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('400 gramos', 170), ('como mínimo', 150)) + pie('Por día, entre frutas y verduras. Congeladas también valen.', 1120, 34, ali='center') + fuente('OMS, alimentación sana.'), 'fru_balanza')
+    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('400 gramos', 170), ('como mínimo', 150)) + pie('Por día, entre frutas y verduras. Congeladas también valen.', 1120, 34, ali='center') + fuente('OMS, alimentación sana. Congeladas: NHS (Reino Unido).'), 'fru_balanza')
     c = placa('lima', tit(172, ('Son 5 porciones', 130), ('de 80 gramos', 130)) + pie('1 manzana, 1 naranja, 1 tomate, 1 banana y 2 ramas de brócoli. Listo el día.', 1130, 34) + fuente('OMS, alimentación sana. Porciones: NHS (Reino Unido).'), 'fru_cinco')
     d = placa('hueso', tit(172, ('La papa', 230), ('no cuenta', 200)) + pie('La batata y la mandioca, tampoco: son almidón, van con el pan y el arroz.', 1140, 34) + fuente('OMS, alimentación sana.'), 'fru_papa')
     return [portada('frutas-dia'), b, c, d, cierre('frutas-dia', 'negro', 'c_guardar_shaker', 'Guardalo para', ('la verdulería', 150), chip_='¿Llegás a las 5 porciones?')]
@@ -215,8 +215,8 @@ def creatina_con_que():
 
 
 def creatina_anabolico():
-    b = placa('lima', chip('Mito', 72, 164, 34) + tit(246, ('Inocente', 210)) + pie('No es una hormona ni un anabólico. Tu cuerpo la fabrica en el hígado, los riñones y el páncreas.', 1150) + fuente('Antonio y col., JISSN (2021).'), 'ana_inocente')
-    c = placa('negro', tit(172, ('Y las pruebas', 140), ('están en tu heladera', 100)) + pie('La creatina también está en las carnes y los pescados que comés siempre.', 1130) + fuente('Antonio y col., JISSN (2021).'), 'ana_pruebas')
+    b = placa('lima', chip('Mito', 72, 164, 34) + tit(246, ('Inocente', 210)) + pie('No es una hormona ni un anabólico. Tu cuerpo la fabrica en los riñones y el hígado.', 1150) + fuente('Antonio y col., JISSN (2021).'), 'ana_inocente')
+    c = placa('negro', tit(172, ('Y las pruebas', 140), ('están en tu heladera', 100)) + pie('La creatina también está en las carnes y los pescados que comés siempre.', 1130) + fuente('ISSN, posición sobre creatina (2017).'), 'ana_pruebas')
     return [portada('creatina-anabolico'), b, c, cierre('creatina-anabolico', 'lima', 'c_mandar_creatina', 'Mandáselo', 'al que todavía', 'lo cree')]
 
 
@@ -262,7 +262,7 @@ def deshidratacion():
 
 
 def sueno():
-    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('Horas o más,', 124), ('todas las noches', 104)) + pie('Descansar es parte del plan, como entrenar y comer.', 1160, 32, ali='center') + fuente('AASM y SRS, recomendación para adultos (2015).'), 'sue_siete')
+    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('7 horas o más,', 124), ('todas las noches', 104)) + pie('Descansar es parte del plan, como entrenar y comer.', 1160, 32, ali='center') + fuente('AASM y SRS, recomendación para adultos (2015).'), 'sue_siete')
     c = placa('lima', tit(172, ('Siempre', 150), ('a la misma hora', 116)) + rot('23:30', 276, 1026, 84, 400) + rot('6:30', 804, 1026, 84, 400) + pie('Son 7 horas. Y el celu, afuera un rato antes.', 1156, 36, ali='center') + fuente('AASM y SRS, recomendación para adultos (2015).'), 'sue_horario')
     return [portada('sueno'), b, c, cierre('sueno', 'hueso', 'c_mandar_prote', 'Mandáselo', 'al que duerme', '5 horas')]
 
