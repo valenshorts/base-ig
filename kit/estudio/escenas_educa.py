@@ -49,11 +49,11 @@ def c_comentar():
 
 
 @escena()
-def c_globo_prote(): personaje('proteina', (-1.0, .2, 0), giro=.16, cara='picaro', gesto='mitin', mira='der_arriba', esc=1.05); globo3d((1.55, -.4, 2.55), giro=-.18, esc=.80, color=NEGRO, tinta=LIMA); _claro(LIMA, 4.2, 2.45)
+def c_globo_prote(): personaje('proteina', (-1.0, .2, 0), giro=.16, cara='picaro', gesto='mitin', mira='der_arriba', esc=1.05); globo3d((1.72, -.4, 2.12), giro=-.18, esc=.72, color=NEGRO, tinta=LIMA); _claro(LIMA, 4.2, 2.45)
 
 
 @escena()
-def c_globo_magnesio(): personaje('magnesio', (1.05, .2, 0), giro=-.16, cara='feliz', gesto='mitin_izq', mira='izq_arriba', esc=1.05); globo3d((-1.50, -.4, 2.60), giro=.18, esc=.80, color=LIMA, tinta=NEGRO, pico=1); _oscuro(3.4, 2.45)
+def c_globo_magnesio(): personaje('magnesio', (1.05, .2, 0), giro=-.16, cara='feliz', gesto='mitin_izq', mira='izq_arriba', esc=1.05); globo3d((-1.68, -.4, 2.12), giro=.18, esc=.72, color=LIMA, tinta=NEGRO, pico=1); _oscuro(3.4, 2.45)
 
 
 @escena()

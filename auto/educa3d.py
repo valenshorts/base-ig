@@ -52,7 +52,10 @@ def cierre(id_, set_, esc, *lineas, y=172, max_=108, extra='', chip_=None):
 
 BIRRA = p('Beber con moderación. Prohibida su venta a menores de 18 años.', 72, 1258, 21, 936, 'center', 'sm', peso=800)
 
-# ==================== PORTADAS
+def _abcd(y1, y2): return ''.join(chip(q, x, y, 34, 'l', pad='10px 16px 12px') for q, x, y in (('A', 72, y1), ('B', 562, y1), ('C', 72, y2), ('D', 562, y2)))
+
+
+# ==================== PORTADAS (hist = lo que cambia en la historia, que es más alta)
 P = {
     'actividad-semana': dict(set='lima', esc='mov_portada', tit=['¿Cuánto hay que', ('moverse', 180), ('por semana?', 126)], ops=['30', '60', '150 a 300', '600'], det='minutos de actividad por semana'),
     'fuerza-semana': dict(set='hueso', esc='fza_portada', tit=['¿Cuántos días', ('de fuerza', 176), ('por semana?', 120)], ops=['0', '1', '2 o más', '7'], det='días por semana, según la OMS'),
@@ -62,7 +65,7 @@ P = {
     'agua-dia': dict(set='lima', esc='agua_portada', tit=[('¿Cuánta agua', 150), 'por día?'], ops=['1 L', '2,5 L', '5 L', '8 L'], det='agua total por día, hombres adultos', atras=False),
     'azucar-dia': dict(set='lima', esc='azu_portada', tit=['¿Cuál es el tope', ('de azúcar', 200), 'por día?'], ops=['10 g', '50 g', '100 g', '150 g']),
     'sal-dia': dict(set='negro', esc='sal_portada', tit=['¿Cuál es el tope', ('de sal por día?', 150)], ops=['5 g', '10 g', '15 g', '20 g']),
-    'kcal-alcohol': dict(set='negro', esc='alc_portada', tit=['¿Cuántas kcal tiene', ('1 g de alcohol?', 150)], ops=['0', '4', '7', '9'], extra=BIRRA),
+    'kcal-alcohol': dict(set='negro', esc='alc_portada', tit=['¿Cuántas kcal tiene', ('1 g de alcohol?', 150)], ops=['0', '4', '7', '9'], extra=BIRRA, hist=p('Beber con moderación. Prohibida su venta a menores de 18 años.', 72, 1542, 24, 936, 'center', 'sm', peso=800)),
     'kcal-grasa': dict(set='lima', esc='gra_portada', tit=['¿Cuántas kcal', 'tiene 1 gramo', ('de grasa?', 220)], ops=['4', '7', '9', '12']),
     'aceite-cucharada': dict(set='hueso', esc='ace_portada', tit=['¿Cuánto suma', ('una cucharada', 150), ('de aceite?', 120)], ops=['20', '60', '120', '300'], det='kcal, una cucharada sopera'),
     'banana-carbos': dict(set='negro', esc='ban_portada', tit=['¿Cuántos carbos', 'tiene una', ('banana?', 240)], ops=['5 g', '15 g', '27 g', '60 g'], det='una banana mediana'),
@@ -78,7 +81,7 @@ P = {
     'creatina-comida': dict(set='lima', esc='com_portada', tit=['¿Dónde hay', ('creatina?', 200)], ops=['Carnes', 'Frutas', 'Verduras', 'Arroz'], atras=False),
     'whey-hombres': dict(set='lima', esc='hom_portada', tit=['¿La proteína es', ('solo para hombres?', 130)], ops=['Verdad', 'Mito']),
     'pescado-graso': dict(set='hueso', esc='pes_portada', tit=['¿Cuál es un', ('pescado graso?', 160)], ops=['Caballa', 'Merluza', 'Lenguado', 'Bacalao'], atras=False,
-                          extra=''.join(chip(q, x, y, 34, 'l', pad='10px 16px 12px') for q, x, y in (('A', 72, 424), ('B', 562, 424), ('C', 72, 730), ('D', 562, 730)))),
+                          extra=_abcd(424, 730), hist=_abcd(724, 1030)),
     'magnesio-para-que': dict(set='lima', esc='mag_portada', tit=['¿Para qué sirve', ('el magnesio?', 160)], ops=['Músculos', 'Vista', 'Pelo', 'Uñas']),
     'bebida-vegetal': dict(set='hueso', esc='veg_portada', tit=['¿Cuál tiene', ('más proteína?', 150)], ops=['Soja', 'Coco', 'Avena', 'Arroz'], atras=False),
     'atun': dict(set='hueso', esc='atu_portada', tit=['¿Cuánta proteína', 'tiene el', ('atún?', 260)], ops=['5 g', '10 g', '20 a 25 g', '50 g'], det='cada 100 g, al natural y escurrido'),
@@ -280,7 +283,7 @@ P0 = {   # los cuatro temas de la primera tanda (sus carruseles están en piezas
     'piel-pollo': dict(set='lima', esc='pollo_portada', tit=['¿Cuánto suma', 'la piel', 'del pollo?'], ops=['+5', '+30', '+150', '+300'], det='kcal cada 100 g de pechuga asada'),
     'scoops-2lb': dict(set='hueso', esc='scoops_portada', tit=['¿Cuántos scoops', 'trae una whey', 'de 2 lb?'], ops=['10', '20', '30', '60'], det='porciones de 30 g'),
     'proteina-25': dict(set='lima', esc='prot25_portada', tit=['¿Cuántos huevos', 'son 25 gramos', 'de proteína?'], ops=['2', '4', '8', '12']),
-    'ranking-creatinas': dict(set='lima', esc='podio', tit=['¿El kilo', 'de creatina', 'siempre conviene?'], ops=['Verdad', 'Mito']),
+    'ranking-creatinas': dict(set='negro', esc='pote_o_bolsa', tit=['¿El kilo', 'de creatina', 'siempre conviene?'], ops=['Verdad', 'Mito']),
 }
 RESPONDER = [('hueso', 'c_comentar'), ('lima', 'c_globo_prote'), ('negro', 'c_globo_magnesio')]
 
@@ -304,7 +307,7 @@ def h_pregunta(id_, cuando):
     f = P.get(id_) or P0.get(id_)
     if not f: return None
     c = chip('Pregunta del día', 0, 262, 28, 'l' if f['set'] == 'negro' else '', der=72, pad='13px 18px 14px') + tit(372, *[x[0] if isinstance(x, tuple) else x for x in f['tit']], max_=132)
-    c += ops(f['ops'], 1392) + (p(f['det'], 72, 1538, 29, 936, 'center', peso=900) if f.get('det') else '')
+    c += ops(f['ops'], 1392) + (p(f['det'], 72, 1538, 29, 936, 'center', peso=900) if f.get('det') else '') + f.get('hist', '')
     con = 'A o B' if len(f['ops']) == 2 else 'A, B, C o D'
     c += p(f'Respondé esta historia con {con}', 72, 1588, 38, 936, 'center', peso=900) + p(f'La respuesta, {cuando}', 72, 1640, 28, 936, 'center', 'sm', peso=800)
     return [placa(f['set'], c, f['esc'], story=True, marco=True)]
@@ -312,7 +315,7 @@ def h_pregunta(id_, cuando):
 
 def h_cierre(id_):
     set_, esc = RESPONDER[sorted(TEMA).index(id_) % 3]; cl = 'l' if set_ == 'negro' else ''
-    c = tit(372, *partir(TEMA[id_]['pregunta_final']), max_=150) + chip('Respondé esta historia', 72, 1452, 58, cl, pad='26px 32px 28px') + p('El reel de hoy ya está en el perfil.', 72, 1590, 34, 936, peso=800)
+    c = tit(372, *partir(TEMA[id_]['pregunta_final']), max_=134) + chip('Respondé esta historia', 72, 1452, 58, cl, pad='26px 32px 28px') + p('El reel de hoy ya está en el perfil.', 72, 1590, 34, 936, peso=800)
     return [placa(set_, c, esc, story=True, marco=True)]
 
 
