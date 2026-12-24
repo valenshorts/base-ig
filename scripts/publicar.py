@@ -144,6 +144,18 @@ def leer(d, nom):
     return open(os.path.join(d, nom), encoding='utf-8').read().strip()
 
 
+def que_muestra(d, item):
+    """Qué productos se ven en la pieza, para que el asesor sepa de qué le hablan cuando contestan una historia.
+    Si algo falla no pasa nada: la pieza ya salió y se guarda igual, sin este dato."""
+    try:
+        sys.path.insert(0, os.path.join(RAIZ, 'auto'))
+        from contexto import para_estado
+        return para_estado(d, item)
+    except Exception as e:  # noqa: BLE001
+        print(f'  (sin contexto para el asesor: {e})')
+        return {}
+
+
 def dia_con_plan(carpeta, d, fecha, hoy, ahora, estado):
     """Publica los contenidos de plan.json cuya hora ya llegó. Devuelve la cantidad de fallas."""
     plan = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
@@ -174,7 +186,7 @@ def dia_con_plan(carpeta, d, fecha, hoy, ahora, estado):
                 pid = publicar_reel(carpeta, it['video'], leer(d, it['texto']))
             else:
                 raise RuntimeError(f'tipo desconocido {tipo}')
-            estado[iid] = {'id': pid, 'hora': ahora.isoformat(timespec='minutes')}
+            estado[iid] = {'id': pid, 'hora': ahora.isoformat(timespec='minutes'), **que_muestra(d, it)}
             hechos.add(tipo)
             print(f'  {tipo} «{iid}» publicado.')
         except Exception as e:

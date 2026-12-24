@@ -1,14 +1,22 @@
 {
  "historia1": {
   "id": "17925368526242285",
-  "hora": "2026-12-24T11:01-03:00"
+  "hora": "2026-12-24T11:01-03:00",
+  "muestra": "un juego con los personajes de la serie: «Esta noche gana uno: 1 La proteína, 2 El pan dulce». Pide que contesten 1 o 2.",
+  "productos": []
  },
  "post1": {
   "id": "17982458357932909",
-  "hora": "2026-12-24T13:01-03:00"
+  "hora": "2026-12-24T13:01-03:00",
+  "muestra": "la pregunta del día: «¿Cuántas calorías suma la piel del pollo?». La respuesta: La B: unas 30 kcal más. Cada 100 g de pechuga asada, sin piel son unas 165 kcal y 3,6 g de grasa; con piel, unas 197 kcal y 7,8 g de grasa (USDA).",
+  "productos": []
  },
  "historia2": {
   "id": "17943604953202348",
-  "hora": "2026-12-24T15:00-03:00"
+  "hora": "2026-12-24T15:00-03:00",
+  "muestra": "producto del día: Omega 3 ENA 60 caps, $27.900 por transferencia o efectivo.",
+  "productos": [
+   "29"
+  ]
  }
 }
