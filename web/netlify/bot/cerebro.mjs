@@ -73,6 +73,7 @@ export function describirContexto(c = {}) {
     const ids = (c.pieza.productos || []).filter(i => PRODUCTO[i] || COMBO[i]);
     if (ids.length) l.push(`Productos que se ven: ${ids.map(i => `${nombreDe(i)} [${i}], ${pesos((PRODUCTO[i] || COMBO[i]).transferencia)}`).join(' · ')}. Si habla de «esto», «ese», «todos» o «los ${ids.length}», son estos: contestá sobre ellos.`);
   } else if (c.piezaDesconocida) l.push('La persona contesta una historia de BASE, pero no sabés cuál. Si hace falta, preguntale qué producto era.');
+  if (c.publicaciones?.length) l.push(`Lo último que publicó BASE, por si lo nombra (si no, no lo menciones):\n${c.publicaciones.map(x => '- ' + x).join('\n')}`);
   return l.join('\n');
 }
 
@@ -142,7 +143,7 @@ function usar(u, r, montos, links) {
 
 // Transparencia: en el primer mensaje siempre se dice que contesta un asistente.
 function presentar(t, c) {
-  if (!c.primero || /asistente/i.test(t)) return t;
+  if (!c.primero || /asistente|assistant/i.test(t)) return t;
   return `¡Buenas! Soy el asistente de BASE 🤖 ${t.replace(/^¡?\s*(buenas|hola)[^\w¿¡]*\s*/i, '')}`;
 }
 

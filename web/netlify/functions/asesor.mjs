@@ -4,7 +4,7 @@
 // La charla vive en el navegador: acá no se guarda lo que escribe la gente, solo contadores.
 import { responder, tarjeta } from '../bot/cerebro.mjs';
 import { hayIA, MODELO } from '../bot/ia.mjs';
-import { piezasRecientes, piezaPorClave } from '../bot/piezas.mjs';
+import { piezasRecientes, piezaPorClave, ultimasPublicaciones } from '../bot/piezas.mjs';
 import { respaldo } from '../bot/respaldo.mjs';
 import { anotar, deHoy, temaDe, horaArg } from '../bot/memoria.mjs';
 import { rellenar } from '../bot/saber.mjs';
@@ -29,10 +29,10 @@ export default async (req) => {
   const ultimo = mensajes.at(-1);
   if (!ultimo || ultimo.de !== 'persona') return r(400, { error: 'Escribí un mensaje' });
   const primero = !mensajes.some(m => m.de === 'base');
-  const [pieza, hoy] = await Promise.all([d.pieza ? piezaPorClave(d.pieza) : null, deHoy().catch(() => ({}))]);
+  const [pieza, hoy, publicaciones] = await Promise.all([d.pieza ? piezaPorClave(d.pieza) : null, deHoy().catch(() => ({})), ultimasPublicaciones().catch(() => [])]);
   let x;
   if (!hayIA() || (hoy.web_ia || 0) >= TOPE_DIA) x = { ...respaldo(ultimo.texto, primero), respaldo: true, creditos: 0, error: hayIA() ? 'tope del día' : 'IA no disponible' };
-  else x = await responder({ mensajes, contexto: { canal: pieza ? 'instagram' : 'web', primero, pieza, ahora: horaArg() }, ...(d.borrador ? { instrucciones: await borrador(), esfuerzo: ['low', 'medium', 'high'].includes(d.esfuerzo) ? d.esfuerzo : undefined } : {}) });
+  else x = await responder({ mensajes, contexto: { canal: pieza ? 'instagram' : 'web', primero, pieza, ahora: horaArg(), publicaciones }, ...(d.borrador ? { instrucciones: await borrador(), esfuerzo: ['low', 'medium', 'high'].includes(d.esfuerzo) ? d.esfuerzo : undefined } : {}) });
   if (x.error) console.error('asesor web:', x.error);
   await anotar({ web: 1, [x.respaldo ? 'web_respaldo' : 'web_ia']: 1, creditos: x.creditos || 0, pedidos: x.pedido ? 1 : 0, pases: x.pasar ? 1 : 0, temas: temaDe(ultimo.texto) }).catch(e => console.error('contador', String(e)));
   return r(200, {

@@ -145,3 +145,19 @@ test('un mensaje que solo habla de las tarjetas no sale', async () => {
   assert.ok(controlar('Las tarjetas están abajo con foto y precio.').length); assert.ok(controlar('Te dejo la tarjeta de la Star debajo.').length);
   assert.deepEqual(controlar('Podés pagar con tarjeta por Mercado Pago. ¿Cuál querés?'), []);
 });
+test('cuando el bot deriva, a Valentín le llega un aviso con quién es y qué necesita, y se borra cuando él contesta', async () => {
+  const { suscribir, llavePanel, esPanel } = await import('../netlify/bot/avisos.mjs'); const { pendientes, recordar } = await import('../netlify/bot/atender.mjs');
+  const llegaron = []; globalThis.asesorMandarDePrueba = async (sub, carga) => { llegaron.push(JSON.parse(carga)); };
+  await suscribir({ endpoint: 'https://push.ejemplo/1', keys: { p256dh: 'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM', auth: 'tBHItJI5svbpez7KI4CCXg' } });
+  estado.msgs = [msj('m1', ANA, 'me haces precio por 3?', 60)];
+  const llm = async () => ({ content: [{ type: 'text', text: 'Los descuentos los ve Valentín, así que le paso el chat. ¿Cuáles serían?' }, { type: 'tool_use', id: 't', name: 'pasar_a_valentin', input: { motivo: 'descuento', resumen: 'Quiere precio por llevar 3 whey.' } }] });
+  assert.equal(await correr(llm), 'contesto');
+  assert.equal(llegaron[0].titulo, 'Piden un descuento · @ana'); assert.match(llegaron[0].cuerpo, /3 whey/); assert.equal(llegaron[0].url, 'https://ig.me/m/ana');
+  assert.equal(Object.keys(await pendientes()).length, 1);
+  await recordar(C, { ahora: AHORA + 3600e3 }); assert.equal(llegaron.length, 1, 'a la hora todavía no insiste');
+  await recordar(C, { ahora: AHORA + 2.5 * 3600e3 }); await recordar(C, { ahora: AHORA + 3 * 3600e3 }); assert.equal(llegaron.length, 2, 'recuerda una sola vez');
+  assert.match(llegaron[1].titulo, /@ana todavía te espera/);
+  estado.msgs.push(msj('m9', YO, 'Hola Ana, te hago 5% por las 3', -3600)); await recordar(C, { ahora: AHORA + 4 * 3600e3 }); assert.deepEqual(await pendientes(), {});
+  assert.equal(await esPanel('cualquiera'), false); const k = await llavePanel(); assert.equal(await esPanel(k), true); assert.equal(await llavePanel(), k);
+  delete globalThis.asesorMandarDePrueba;
+});

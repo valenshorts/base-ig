@@ -15,7 +15,7 @@ export const catalogoTexto = () => [
   ...datos.combos.map(c => `${c.id} | ${c.nombre}: ${c.productos.map(i => `${PRODUCTO[i].nombre} ${PRODUCTO[i].presentacion} [${i}]`).join(' + ')} | ${pesos(c.transferencia)} | lista ${pesos(c.lista)} | ahorra ${pesos(c.separado - c.transferencia)}`),
   ...ORDEN.flatMap(cat => {
     const l = datos.productos.filter(p => p.categoria === cat);
-    return l.length ? [`\n${cat}`, ...l.map(linea)] : [];
+    return l.length ? [`\n${cat} (desde ${pesos(Math.min(...l.map(p => p.transferencia)))})`, ...l.map(linea)] : [];
   }),
   ...datos.productos.filter(p => !ORDEN.includes(p.categoria)).map(linea),
 ].join('\n');

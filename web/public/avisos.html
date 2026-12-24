@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0B0C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BASE avisos"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Avisos del bot · BASE</title><link rel="icon" type="image/png" sizes="64x64" href="/fotos/icono-64.png"><link rel="apple-touch-icon" href="/fotos/icono-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:#0B0B0C;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif;min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 22px 40px}main{max-width:460px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;font:400 20px "Archivo Black",Montserrat,sans-serif}header i{display:flex;width:40px;height:40px;background:#C6F432;align-items:flex-end;justify-content:center;padding-bottom:7px}header i:after{content:"";width:18px;height:5px;background:#0B0B0C}
+h1{font:400 28px/1.12 "Archivo Black",Montserrat,sans-serif;margin:34px 0 10px;text-wrap:balance}p{color:#b4b4b9}ol{list-style:none;padding:0;margin:26px 0 0;counter-reset:n}
+ol li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #2a2a2d;font-weight:600}ol li:before{content:counter(n);width:34px;height:34px;background:#C6F432;color:#0B0B0C;font:400 16px/34px "Archivo Black",sans-serif;text-align:center}
+svg.c{width:19px;height:19px;vertical-align:-3px;margin:0 2px}
+button,.b{display:block;width:100%;margin-top:26px;background:#C6F432;color:#0B0B0C;border:0;font:800 17px Montserrat,sans-serif;padding:17px;cursor:pointer;text-align:center;text-decoration:none}button:disabled{opacity:.5}
+#e{margin-top:16px;font-weight:700;min-height:24px}h2{font-size:14px;font-weight:700;color:#C6F432;margin:34px 0 4px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-top:1px solid #2a2a2d;color:#fff;text-decoration:none}.f b{display:block;color:#fff}.f span{color:#a5a5aa;font-size:14px}.f em{font-style:normal;font-weight:800;color:#C6F432;white-space:nowrap}
+</style>
+</head>
+<body><main><header><i aria-hidden="true"></i>BASE avisos</header>
+<section id="instalar" hidden><h1>Sumala a tu pantalla de inicio</h1><p>El iPhone solo deja mandar avisos a las páginas que están ahí. Son tres toques:</p>
+<ol><li><span>Tocá Compartir <svg class="c" viewBox="0 0 24 24" fill="none" stroke="#C6F432" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg> abajo de todo</span></li><li><span>Elegí «Agregar a inicio»</span></li><li><span>Abrí BASE desde el ícono nuevo</span></li></ol></section>
+<section id="activar" hidden><h1>Que el bot te avise cuando te necesita</h1><p>Te llega una notificación solo si piden un descuento, hay un reclamo, consultan por mayor, arman un pedido o algo deja de andar.</p><button id="ok">Activar avisos</button></section>
+<section id="listo" hidden><h1>Avisos activados</h1><p id="estado"></p><h2>Te están esperando</h2><div id="lista"></div></section>
+<div id="e" role="status"></div></main>
+<script>
+const $=i=>document.getElementById(i),ver=x=>['instalar','activar','listo'].forEach(i=>$(i).hidden=i!==x),decir=t=>$('e').textContent=t;
+let k=new URLSearchParams(location.search).get('k');
+try{if(k)localStorage.setItem('panel',k);else k=localStorage.getItem('panel')}catch{}
+const m=document.createElement('link');m.rel='manifest';m.href='/api/avisos/manifest'+(k?'?k='+encodeURIComponent(k):'');document.head.append(m);
+const api=(b)=>fetch('/api/avisos',{method:b?'POST':'GET',headers:{'x-panel':k||'','content-type':'application/json'},...(b?{body:JSON.stringify(b)}:{})}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error);return j});
+const bytes=s=>Uint8Array.from(atob((s+'==='.slice((s.length+3)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const hace=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
+let d;
+function pintar(){
+  $('estado').textContent=!d.conectado?'El bot todavía no está conectado a Instagram.':d.modo==='activo'?`El bot está contestando. Hoy atendió ${d.hoy.instagram} ${d.hoy.instagram===1?'mensaje':'mensajes'}.`:d.modo==='prueba'?'El bot está en prueba: solo te contesta a vos.':'El bot está apagado.';
+  $('lista').replaceChildren(...(d.esperan.length?d.esperan.map(x=>{const a=document.createElement('a');a.className='f';a.href='https://ig.me/m/'+encodeURIComponent(x.usuario);const s=document.createElement('span'),b=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');b.textContent='@'+x.usuario;t.textContent=x.motivo+' · '+hace(x.t);e.textContent='Abrir';s.append(b,t);a.append(s,e);return a}):[Object.assign(document.createElement('p'),{textContent:'Nadie por ahora.'})]));
+}
+async function arrancar(){
+  try{d=await api()}catch(e){ver('');decir(e.message);return}
+  if(ios&&!instalada){ver('instalar');return}
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)){ver('');decir('Este navegador no puede recibir avisos. Probá con el celu.');return}
+  const reg=await navigator.serviceWorker.register('/avisos-sw.js',{scope:'/avisos'});
+  if(Notification.permission==='granted'&&await reg.pushManager.getSubscription()){pintar();ver('listo')}else ver('activar');
+}
+$('ok').onclick=async()=>{
+  $('ok').disabled=true;decir('');
+  try{
+    if(await Notification.requestPermission()!=='granted')throw new Error('Hay que permitir las notificaciones de BASE en los ajustes del celu.');
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(d.clave)});
+    await api({suscripcion:sub.toJSON()});pintar();ver('listo');
+  }catch(e){decir(e.message)}
+  $('ok').disabled=false;
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('listo').hidden)api().then(x=>{d=x;pintar()}).catch(()=>{})});
+arrancar();
+</script></body></html>

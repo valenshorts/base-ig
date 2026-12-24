@@ -1,6 +1,8 @@
 // Cada 3 minutos (de 8 a 2, hora argentina) mira si quedó algún mensaje sin contestar.
 import { conexion, conversaciones, renovar } from '../bot/instagram.mjs';
-import { ajustes, atender, limpiar } from '../bot/atender.mjs';
+import { ajustes, atender, limpiar, recordar } from '../bot/atender.mjs';
+import { avisarCada } from '../bot/avisos.mjs';
+import { tienda } from '../bot/memoria.mjs';
 
 export default async () => {
   let c = await conexion();
@@ -8,12 +10,24 @@ export default async () => {
   const aj = await ajustes();
   if (aj.instagram === 'apagado') return;
   c = await renovar(c).catch(e => (console.error('renovar:', e.message), c));
-  const recientes = (await conversaciones(c.clave)).filter(x => Date.now() - Date.parse(x.updated_time) < 23 * 3600e3);
-  const hecho = {};
+  let recientes;
+  try { recientes = (await conversaciones(c.clave)).filter(x => Date.now() - Date.parse(x.updated_time) < 23 * 3600e3); }
+  catch (e) {
+    console.error('no pude leer Instagram:', e.message);
+    if (e.codigo === 190) await avisarCada(24, 'clave', { titulo: 'El bot se desconectó de Instagram', cuerpo: 'La clave dejó de servir. Decile a Claude que lo vuelva a conectar.', url: '/avisos', marca: 'clave' });
+    return;
+  }
+  // Un chat sin movimiento desde la última vuelta no se vuelve a leer: menos llamadas y menos créditos
+  const s = tienda(), antes = (await s.get('ig/visto', { type: 'json' }).catch(() => null)) || {}, visto = {}, hecho = {};
   for (const conv of recientes.slice(0, 12)) {
+    const marca = `${conv.updated_time} ${aj.instagram}`;
+    if (antes[conv.id] === marca) { visto[conv.id] = marca; continue; }
     const r = await atender(c, conv, aj).catch(e => (console.error('asesor:', e.message), 'error'));
     hecho[r] = (hecho[r] || 0) + 1;
+    if (!['error', 'espera-a-valentin', 'sigue-escribiendo', 'ya-lo-atiende-otro'].includes(r)) visto[conv.id] = marca;
   }
+  if (JSON.stringify(visto) !== JSON.stringify(antes)) await s.setJSON('ig/visto', visto);
+  await recordar(c).catch(e => console.error('recordar:', e.message));
   if (hecho.contesto || hecho.error) console.log('revisión:', JSON.stringify(hecho));
   if (new Date().getUTCHours() === 11 && new Date().getUTCMinutes() < 3) await limpiar().catch(() => {});
 };

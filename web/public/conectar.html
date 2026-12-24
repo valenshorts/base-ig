@@ -10,15 +10,16 @@ main{width:100%;max-width:460px}i{display:flex;width:48px;height:48px;background
 h1{font:400 26px/1.15 "Archivo Black",Montserrat,sans-serif;margin:22px 0 8px}p{color:#a5a5aa;font-size:14.5px}
 label{display:block;font-weight:700;margin:26px 0 8px;font-size:14px}input{width:100%;background:#151517;border:1px solid #2a2a2d;color:#fff;font:inherit;padding:14px}input:focus{outline:none;border-color:#C6F432}
 button{margin-top:12px;width:100%;background:#C6F432;color:#0B0B0C;border:0;font:800 16px Montserrat,sans-serif;padding:15px;cursor:pointer}button:disabled{opacity:.5}
-#r{margin-top:18px;min-height:24px;color:#fff;font-weight:700}
+#r{margin-top:18px;min-height:24px;color:#fff;font-weight:700}[hidden]{display:none!important}#p{margin-top:26px;border-top:1px solid #2a2a2d;padding-top:22px}#p h2{font-size:18px;font-weight:800;margin-bottom:6px}#q{background:#fff;width:210px;margin:18px 0 14px}#q svg{display:block;width:100%;height:auto}#p a{color:#C6F432;font-weight:700}
 </style>
 </head>
 <body><main><i aria-hidden="true"></i><h1>Conectar Instagram</h1><p id="e">Esta clave le permite al asesor leer y contestar los mensajes de @basesuplementos.ar. Solo acepta claves de esa cuenta y no se vuelve a mostrar.</p>
-<form id="f" autocomplete="off"><label for="c">Clave de Instagram</label><input id="c" name="clave" type="password" autocomplete="off" required><button id="b">Conectar</button></form><div id="r" role="status"></div></main>
+<form id="f" autocomplete="off"><label for="c">Clave de Instagram</label><input id="c" name="clave" type="password" autocomplete="off" required><button id="b">Conectar</button></form><div id="r" role="status"></div>
+<section id="p" hidden><h2>Último paso: los avisos en tu celu</h2><p>Escaneá este código con la cámara. Así te llega una notificación cuando el bot te necesita.</p><div id="q"></div><a id="l" target="_blank" rel="noopener">O abrilo en esta compu</a></section></main>
 <script>
 const $=i=>document.getElementById(i);
 fetch('/api/ig/conectar').then(r=>r.json()).then(j=>{if(j.conectado)$('r').textContent='Ya está conectado a @'+j.usuario+'.'}).catch(()=>{});
 $('f').addEventListener('submit',async e=>{e.preventDefault();$('b').disabled=true;$('r').textContent='Probando…';
  try{const r=await fetch('/api/ig/conectar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clave:$('c').value})});const j=await r.json();$('c').value='';
-  $('r').textContent=r.ok?'Listo: conectado a @'+j.usuario+'.':j.error;}catch{$('r').textContent='No se pudo conectar. Probá de nuevo.'}$('b').disabled=false;});
+  $('r').textContent=r.ok?'Listo: conectado a @'+j.usuario+'.':j.error;if(j.panel){$('q').innerHTML=j.panel.qr;$('l').href=j.panel.link;$('p').hidden=false;$('f').hidden=true;}}catch{$('r').textContent='No se pudo conectar. Probá de nuevo.'}$('b').disabled=false;});
 </script></body></html>

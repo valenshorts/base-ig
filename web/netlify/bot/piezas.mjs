@@ -35,3 +35,8 @@ export async function piezaPorClave(clave) {
   const m = /^(\d{4}-\d\d-\d\d)\/(\w{3,12})$/.exec(String(clave || ''));
   return m ? (await piezasDelDia(m[1])).find(p => p.clave === clave) || null : null;
 }
+/** Lo último que salió, en pocas palabras, por si la persona lo nombra («el video del mate», «la creatina que subiste»). */
+export async function ultimasPublicaciones() {
+  const l = await piezasRecientes(3), de = (t, n) => l.filter(p => p.tipo === t).slice(0, n);
+  return [...de('reel', 3), ...de('post', 2), ...de('historia', 3)].map(p => `${p.tipo === 'reel' ? 'video' : p.tipo} del ${p.cuando}: ${p.muestra.slice(0, 190)}`);
+}

@@ -5,7 +5,8 @@ import { respaldo } from './respaldo.mjs';
 import { hayIA, claude } from './ia.mjs';
 import { transcribir } from './audio.mjs';
 import { tienda, anotar, deHoy, temaDe, horaArg } from './memoria.mjs';
-import { buscarPieza } from './piezas.mjs';
+import { buscarPieza, ultimasPublicaciones } from './piezas.mjs';
+import { avisar, avisarCada, TITULOS } from './avisos.mjs';
 import * as IG from './instagram.mjs';
 
 const AJUSTES = 'https://raw.githubusercontent.com/valenshorts/base-ig/main/auto/asesor.json';
@@ -57,6 +58,31 @@ export async function traducir(msgs, yo) {
   return r;
 }
 
+// Los mensajes de BASE que escribió Valentín con sus manos: los del bot quedan anotados al mandarlos
+const aMano = (msgs, yo, memo) => msgs.filter(m => de(m) === yo && !memo.enviados.includes(m.id) && !memo.textos?.includes(huella(m.message)));
+
+/** Chats que esperan a Valentín: { persona: { t, motivo, usuario, conv } }. Se borran cuando él contesta. */
+export const pendientes = async () => (await tienda().get('avisos/pendientes', { type: 'json' }).catch(() => null)) || {};
+async function esperar(persona, x) {
+  const p = await pendientes();
+  if (x) p[persona] = x; else delete p[persona];
+  await tienda().setJSON('avisos/pendientes', p);
+}
+
+/** Si un chat quedó para Valentín y a las 2 horas no contestó, se lo recuerda una vez (de 9 a 23). */
+export async function recordar(c, { ahora = Date.now(), aviso = avisar } = {}) {
+  const hora = new Date(ahora - 3 * HORA).getUTCHours();
+  for (const [persona, x] of Object.entries(await pendientes())) {
+    const memo = (await tienda().get(`ig/chat/${persona}`, { type: 'json' }).catch(() => null)) || { enviados: [], textos: [] };
+    const msgs = await IG.mensajesDe(c.clave, x.conv).catch(() => []);
+    if (aMano(msgs, String(c.id), memo).some(m => Date.parse(m.created_time) > x.t) || ahora - x.t > 48 * HORA) { await esperar(persona, null); continue; }
+    if (x.recordado || ahora - x.t < 2 * HORA || hora < 9 || hora >= 23) continue;
+    await aviso({ titulo: `@${x.usuario} todavía te espera`, cuerpo: `${TITULOS[x.motivo] || 'Te necesita'}. El bot ya le dijo que le contestás vos.`, url: chatCon(x.usuario), marca: persona });
+    await esperar(persona, { ...x, recordado: true });
+  }
+}
+const chatCon = usuario => (usuario ? `https://ig.me/m/${usuario}` : 'https://www.instagram.com/direct/inbox/');
+
 /** Devuelve qué hizo, en una palabra: sirve para los registros y para las pruebas. */
 export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)), llm = claude } = {}) {
   const yo = String(c.id), s = tienda();
@@ -71,7 +97,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
 
   // ¿Escribió Valentín a mano? Lo que mandó el bot está anotado; el resto de los mensajes de BASE son de él.
   const memo = (await s.get(`ig/chat/${persona}`, { type: 'json' })) || { enviados: [], hoy: {} };
-  const suyos = msgs.filter(m => de(m) === yo && Date.parse(m.created_time) >= c.desde && !memo.enviados.includes(m.id) && !memo.textos?.includes(huella(m.message)));
+  const suyos = aMano(msgs, yo, memo).filter(m => Date.parse(m.created_time) >= c.desde);
   const humano = suyos.length ? Date.parse(suyos.at(-1).created_time) : 0;
   if (humano && t - humano < 12 * HORA && ahora - t < aj.si_contesto_valentin_minutos * MIN) return 'espera-a-valentin';
 
@@ -93,7 +119,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   const mensajes = await traducir(msgs, yo);
   const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
   const primero = !msgs.some(m => de(m) === yo && ahora - Date.parse(m.created_time) < 72 * HORA);
-  const contexto = { canal: 'instagram', primero, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg() };
+  const contexto = { canal: 'instagram', primero, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg(), publicaciones: await ultimasPublicaciones().catch(() => []) };
   if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
 
   const gasto = await deHoy().catch(() => ({}));
@@ -119,6 +145,13 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   }
   anotado.enviados = anotado.enviados.filter(Boolean).slice(-40); anotado.textos = anotado.textos.slice(-40);
   await s.setJSON(`ig/chat/${persona}`, anotado);
+  if (r.pasar) {
+    await esperar(persona, { t: ahora, motivo: r.pasar.motivo, usuario, conv: conv.id }).catch(e => console.error('pendientes:', e.message));
+    await avisar({ titulo: `${TITULOS[r.pasar.motivo] || 'Te necesitan'} · @${usuario}`, cuerpo: r.pasar.resumen, url: chatCon(usuario), marca: persona }).catch(e => console.error('aviso:', e.message));
+  } else if (r.pedido) {
+    await avisar({ titulo: `Pedido armado de ${r.pedido.total} · @${usuario}`, cuerpo: 'Le pasé el link para elegir sabor y pagar.', url: chatCon(usuario), marca: persona }).catch(e => console.error('aviso:', e.message));
+  }
+  if (r.respaldo) await avisarCada(12, 'ia', { titulo: 'La IA del bot no respondió', cuerpo: 'Contesté con los precios fijos. Si se repite, decíselo a Claude.', url: '/avisos', marca: 'ia' }).catch(() => {});
   await anotar({ ig: 1, [r.respaldo ? 'ig_respaldo' : 'ig_ia']: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0, pases: r.pasar ? 1 : 0, a_historias: ref ? 1 : 0, temas: temaDe(ultimos), ...(r.pasar ? { motivos: r.pasar.motivo } : {}) }).catch(() => {});
   return r.respaldo ? 'contesto-sin-ia' : 'contesto';
 }
