@@ -1,25 +1,12 @@
 """ESCENAS del feed. Cada función arma un set completo; `python kit/estudio/escenas.py nombre [nombre…] [--pct 100] [--muestras 72]`
 deja kit/banco3d/<nombre>.jpg y, si la escena usa letras detrás del objeto, <nombre>_m.png (silueta del frente).
 `python kit/estudio/escenas.py --lista` muestra todas. No se dibujan precios ni textos que puedan cambiar: eso lo pone auto/ encima."""
-import argparse, hashlib, inspect, math, os, random, sys, time
+import argparse, hashlib, inspect, math, os, random, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from personajes import *
 from objetos import *
 BANCO = os.path.join(RAIZ, 'kit', 'banco3d')
-E = {}
-
-
-def escena(mascara=False, w=1080, h=1350, **k):
-    def d(f): E[f.__name__] = (f, dict(mascara=mascara, w=w, h=h, **k)); return f
-    return d
-
-
-def frente(*gs):
-    """Marca objetos como «adelante»: las letras gigantes pueden pasar por detrás."""
-    def baja(o):
-        o['frente'] = 1
-        for c in o.children: baja(c)
-    for g in gs: baja(g)
+from registro import E, escena, frente  # noqa: E402
 
 
 # ==================== LA PIEL DEL POLLO
@@ -432,10 +419,14 @@ def marcas_5():
     luces('oscuro', 1.1, (0, 0, 2)); camara((0, -17, 2.7), (0, 0, 2.62), 62)
 
 
+import escenas_educa  # noqa: E402,F401  (segunda tanda: se registran solas en E)
+
+
 def huella(n):
     """Cambia solo si cambia la escena → en GitHub se renderiza nada más que lo nuevo."""
     f, k = E[n]
     if k.get('clave'): x = k['clave'] + inspect.getsource(hero if n.startswith('p_') else _vs)
+    elif f.__module__ == 'escenas_educa': x = inspect.getsource(f) + ''.join(inspect.getsource(g) for q, g in vars(escenas_educa).items() if q[0] == '_' and callable(g) and getattr(g, '__module__', '') == 'escenas_educa' and re.search(rf'\b{q}\(', inspect.getsource(f)))
     else: x = inspect.getsource(f) + ''.join(inspect.getsource(g) for q, g in (('_fuente_pollo', _fuente_pollo), ('hero(', hero), ('_combo(', _combo), ('_gondola(', _gondola)) if q in inspect.getsource(f))
     return hashlib.sha1(x.encode()).hexdigest()[:12]
 

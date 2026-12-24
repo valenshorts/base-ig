@@ -134,7 +134,7 @@ def render_dia(el, out):
     else:
         r['post2'] = P.post_destacado(p2.get('k') or el['producto_dia'], f'{out}/post2')
     cuando = 'a las 13:00 en el post' if p1['tipo'] == 'educa' else 'en el reel de las 20:30'
-    r['historia1'] = P.h_pregunta(t, cuando, f'{out}/historia1')
+    r['historia1'] = F3.render_pregunta(t['id'], cuando, f'{out}/historia1') or P.h_pregunta(t, cuando, f'{out}/historia1')
     r['historia2'] = F3.render_historia_producto(el['producto_dia'], f'{out}/historia2') or P.h_producto(el['producto_dia'], f'{out}/historia2')
     nuevo = F3.render_historia3(el, f'{out}/historia3')
     if nuevo:
@@ -143,7 +143,7 @@ def render_dia(el, out):
         r['historia3'] = P.h_b2b(MAYORISTAS[p2['i']], f'{out}/historia3')
     else:
         r['historia3'] = P.h_adelanto(titulo_post2(el), visual_post2(el), f'{out}/historia3')
-    r['historia4'] = P.h_cierre(t, f'{out}/historia4')
+    r['historia4'] = F3.render_cierre(t['id'], f'{out}/historia4') or P.h_cierre(t, f'{out}/historia4')
     return r
 
 

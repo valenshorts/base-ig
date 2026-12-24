@@ -151,8 +151,17 @@ def manteca(pos, lado, giro=0, padre=None, color='#F7D978'):
 
 
 # ---------- cosas del gimnasio
+def suave(p, n=7):
+    """Perfil de torno con más puntos (curva que pasa por todos): que no se vean facetas en primer plano."""
+    q = []
+    for i in range(len(p) - 1):
+        a, b, c, d = p[max(i - 1, 0)], p[i], p[i + 1], p[min(i + 2, len(p) - 1)]
+        for k in range(n): t = k / n; q.append(tuple(.5 * (2 * b[z] + (c[z] - a[z]) * t + (2 * a[z] - 5 * b[z] + 4 * c[z] - d[z]) * t * t + (3 * b[z] - a[z] - 3 * c[z] + d[z]) * t ** 3) for z in (0, 1)))
+    return [(max(0, x), y) for x, y in q] + [p[-1]]
+
+
 def pesa_rusa(pos, color=NEGRO, giro=0, esc=1, padre=None, banda=LIMA):
-    g = G(pos, giro, esc, padre, nombre='pesa'); m = mat(color, .45, coat=.15, bump=.06, bump_esc=60); torno([(0, 0), (.38, 0), (.46, .03), (.66, .38), (.70, .62), (.62, .92), (.42, 1.12), (.2, 1.18), (0, 1.18)], m, (0, 0, 0), g, 72).modifiers.new('s', 'SUBSURF').render_levels = 1
+    g = G(pos, giro, esc, padre, nombre='pesa'); m = mat(color, .45, coat=.15, bump=.06, bump_esc=60); torno([(0, 0), (.38, 0)] + suave([(.40, 0), (.47, .04), (.62, .28), (.70, .60), (.63, .90), (.44, 1.10), (.2, 1.18), (0, 1.19)]), m, (0, 0, 0), g, 128)
     tubo([(-.30, 1.0, 0), (-.50, 1.35, 0), (-.40, 1.78, 0), (0, 1.88, 0), (.40, 1.78, 0), (.50, 1.35, 0), (.30, 1.0, 0)], .095, m, g)
     if banda:
         for s in (-1, 1): torno([(.106, -.05), (.112, 0), (.106, .05)], mat(banda, .4), (s * .468, 1.42, 0), g, 32, (0, 0, -s * .05))

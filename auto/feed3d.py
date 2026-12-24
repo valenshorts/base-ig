@@ -7,10 +7,11 @@ import etiquetas as Q  # noqa: E402
 from piezas import PIE, limpio  # noqa: E402
 from catalogo import PRODUCTOS, COMBOS, COMPARACIONES, MAYORISTAS, CONFIANZA, CATEGORIA, MARCA  # noqa: E402
 from etiquetas import pesos  # noqa: E402
+import educa3d as E3  # noqa: E402
 import feed  # noqa: E402
 
 # temas de banco.py que ya tienen escenas propias
-EDUCA = {'piel-pollo': P3.piel_pollo, 'scoops-2lb': P3.scoops, 'proteina-25': P3.proteina_25, 'ranking-creatinas': P3.ranking_creatinas}
+EDUCA = {'piel-pollo': P3.piel_pollo, 'scoops-2lb': P3.scoops, 'proteina-25': P3.proteina_25, 'ranking-creatinas': P3.ranking_creatinas, **E3.EDUCA2}
 # Fechas en las que el calendario común no va (mes-día → post de las 19:30). Un 25 o un 1° nadie lee un posteo para dueños de gimnasio.
 FECHAS = {'12-25': {'tipo': 'fecha', 'id': 'navidad'}, '12-31': {'tipo': 'fecha', 'id': 'anio_nuevo'}, '01-01': {'tipo': 'destacado', 'k': 'creatina_star_300g'}}
 ESPECIAL = {'navidad': (P3.navidad, P3.h_navidad, 'Navidad: hoy comé tranquilo'), 'anio_nuevo': (P3.anio_nuevo, P3.h_anio_nuevo, 'Año nuevo: este año sí')}
@@ -45,6 +46,18 @@ def render_historia3(el, prefijo):
     x = el['post2']
     try: return feed.render(ESPECIAL[x['id']][1]() if x['tipo'] == 'fecha' else P3.h_mayorista(MAYORISTAS[el['post2']['i']]) if el['b2b'] else P3.h_adelanto(el['post2']), prefijo, 1080, 1920)
     except FileNotFoundError as e: print(f'::warning::historia3: {e}', flush=True); return None
+
+
+def render_pregunta(tema, cuando, prefijo):
+    """Historia de las 11:00."""
+    try: h = E3.h_pregunta(tema, cuando); return feed.render(h, prefijo, 1080, 1920) if h else None
+    except FileNotFoundError as e: print(f'::warning::historia1: {e}', flush=True); return None
+
+
+def render_cierre(tema, prefijo):
+    """Historia de las 21:30."""
+    try: return feed.render(E3.h_cierre(tema), prefijo, 1080, 1920)
+    except FileNotFoundError as e: print(f'::warning::historia4: {e}', flush=True); return None
 
 
 # ==================== textos (no repiten las placas; terminan en pregunta)

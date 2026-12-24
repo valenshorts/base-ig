@@ -93,7 +93,7 @@ def p(txt, x, y, fs, w=None, ali='left', cls='', der=None, col=None, peso=None, 
 
 def ops(lista, y):
     """Opciones A-B-C-D del quiz."""
-    return f'<div class="ops" style="top:{y}px">' + ''.join(f'<div><em>{"ABCD"[i]}</em><b data-w="200">{o}</b></div>' for i, o in enumerate(lista)) + '</div>'
+    return f'<div class="ops" style="top:{y}px">' + ''.join(f'<div><em>{"ABCD"[i]}</em><b data-w="{200 if len(lista) > 2 else 420}">{o}</b></div>' for i, o in enumerate(lista)) + '</div>'
 
 
 def chip(txt, x, y, fs=30, cls='', der=None, pad='14px 20px 15px', giro=0):
