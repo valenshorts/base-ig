@@ -3,8 +3,10 @@
 ## Estado y traspaso (24/12/2026, revisión con Opus 5.6). Leer esto primero
 - **El contenido sale solo, sin Claude:** `generar` arma los próximos 3 días, `voz` le pone la voz de Valentín al reel y
   `publicar` sube cada pieza a su hora (la dispara cron-job.org). El 21/12 salieron las 7 piezas en horario.
-- **Reel de las 20:30 = SERIE 3D con personajes (desde el 22/12, Valentín: «todos los días de esta manera»).** Todo en `videos/serie/README.md`.
+- **Reel de las 20:30 = SERIE 3D con personajes (desde el 22/12, Valentín: «todos los días de esta manera»).** Todo en `videos/serie/README.md`. **Hay capítulos hasta el 14/01/2027.**
+  Desde el 24/12 el cierre dura 2,5 s y engancha con el principio (OK de Valentín), y cada capítulo se renderiza en su propia máquina.
   Lo primero de cada chat de BASE: mirar cuántos capítulos quedan en `videos/serie/calendario.json` y escribir la tanda que sigue si quedan menos de 3.
+  Si se terminan, la serie se repite sola cada 17 días: el reel animado viejo no vuelve (solo sale si falla el render).
 - **Los dos posteos y las historias comunes = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
   Los 34 temas educativos, los productos, combos, comparaciones, mayoristas y confianza tienen escena propia. Un tema nuevo necesita la suya (si no, sale la plantilla vieja).
   Historias de 11:00 y 21:30: hasta el 31/12 van los duelos y capturas de la serie; desde el 01/01 se alternan con la pregunta del día y el cierre en 3D (eran 11 piezas y se repetían cada 5 días).
@@ -33,6 +35,11 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 - **rea-video** (skill): desarma un reel de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
   y arma el plan para replicarlo. Usarla cuando Valentín pase un reel de otra marca para copiar la técnica.
 
-## Mejora propuesta para los reels de la serie (24/12, esperando el OK de Valentín)
-El cierre con los tres productos dura unos 5 s de 19 a 23 (se ve en los del 24 y el 25/12) y está quieto: acortarlo a 2,5 s y que la última
-frase enganche con la primera, así el reel vuelve a empezar solo. El volumen está bien (-15 LUFS en los cuatro que hay en la cola). No tocarlo sin su OK.
+## Cómo trabajar con Valentín (24/12, sus palabras)
+«Si son cosas obvias que van a mejorar las cosas, vos no me tenés que preguntar, las tenés que hacer siempre solo.» Las mejoras claras de diseño, sonido, ritmo o
+código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
+
+## Bot de respuestas de Instagram (24/12, investigado)
+Las opciones y los textos para pegar están en el doc «Bot de Instagram de BASE» (claude.ai/artifact/NkcCbLwe1RNmhYbUvosxmL). Lo tiene que activar él desde Meta Business Suite.
+Si el agente con IA de Meta no le aparece, el plan es un bot propio en una función de `web/netlify/functions` con la API oficial de mensajes.
+Este repo es público: nunca guardar acá mensajes ni datos de clientes.

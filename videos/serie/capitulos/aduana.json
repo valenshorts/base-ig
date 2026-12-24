@@ -1,0 +1,110 @@
+{
+ "id": "aduana",
+ "titulo": "El control",
+ "escenario": "aeropuerto",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "mano": {
+  "piel": "#4f8fe0",
+  "manga": "#1b2738"
+ },
+ "nube": "#f4f4f1",
+ "frases": [
+  {
+   "voz": "[whispers] Nos mira el de *seguridad*.",
+   "cara": "susto",
+   "cam": "cerca",
+   "mira": "der",
+   "nivel": -17.5
+  },
+  {
+   "voz": "[whispers] Vos actuá *normal*.",
+   "cara": "serio",
+   "cam": "medio",
+   "nivel": -17.5,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[annoyed] ¡Eso no es *normal*!",
+   "cara": "enojo",
+   "cam": "cerca",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[panicked] ¡Me está *abriendo*!",
+   "cara": "susto",
+   "cam": "arriba",
+   "mira": "arriba",
+   "ev": "tapa",
+   "ev2": "manoadentro",
+   "abierta": true,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[desperate] ¡Soy *monohidrato*, señor!",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "tiembla",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[relieved] Leyó la *etiqueta*. Ya está.",
+   "cara": "feliz",
+   "cam": "medio",
+   "ev": "manoafuera",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[serious] Siempre en el pote *original*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[playful] Mandáselo al que viaja con la creatina.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "VIAJA CON"
+  ],
+  "palabra": "LA CREATINA",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Vos: tranquilo. Tu cara en el control: 🫠\n\n✈️ Si viajás, llevala en el pote original, cerrado y con la etiqueta. Nada de bolsitas sueltas: en el control te pueden pedir que la abras y ahí la etiqueta contesta por vos.\n\n📲 Mandáselo al que viaja con la creatina.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Te revisaron la valija alguna vez? 👇\n\n#creatina #vacaciones #viajar #humorgym #basesuplementos"
+}

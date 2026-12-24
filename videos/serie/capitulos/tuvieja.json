@@ -1,0 +1,101 @@
+{
+ "id": "tuvieja",
+ "titulo": "Tu vieja",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[whispers] Me encontró tu *vieja*.",
+   "cara": "susto",
+   "cam": "cerca",
+   "mira": "der",
+   "nivel": -17.5
+  },
+  {
+   "voz": "[nervous] Preguntó qué era este *polvo*.",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Le dijiste: «*Nada*, ma».",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[panicked] ¡Era lo *peor* que podías decir!",
+   "cara": "susto",
+   "cam": "medio",
+   "ev": "tiembla",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[resigned] Ya llamó a tu *tía*.",
+   "cara": "harto",
+   "cam": "bajo",
+   "ev": "golpe",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[polite] Señora: estoy en la *carne* que usted cocina.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "ISSN, posición sobre creatina (2017)",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[warm] Muy ricas las *milanesas*.",
+   "cara": "feliz",
+   "cam": "cerca",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo a tu vieja.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO"
+  ],
+  "palabra": "A TU VIEJA",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "«¿Qué es este polvo?» «Nada, ma.» La peor respuesta posible. 🫣\n\n🥩 Para mostrarle: la creatina está en la carne y el pescado, y el cuerpo también la fabrica. No es un anabólico ni una hormona.\n\nFuentes: ISSN (2017) y Antonio y col., JISSN (2021).\n\n📲 Mandáselo a tu vieja.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué te dijo tu vieja cuando la encontró? 👇\n\n#creatina #tuvieja #humorgym #gymargentina #basesuplementos"
+}

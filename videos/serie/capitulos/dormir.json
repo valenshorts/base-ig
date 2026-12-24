@@ -1,0 +1,173 @@
+{
+ "id": "dormir",
+ "titulo": "Cinco horas",
+ "escenario": "noche",
+ "personaje": {
+  "tipo": "frasco",
+  "nombre": "MAGNESIO",
+  "sub": "60 CÁPSULAS",
+  "color": "#6d45a8",
+  "cara": "harto"
+ },
+ "reloj": "03:07",
+ "extras": [
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "CREATINA",
+    "sub": "MONOHIDRATO · 300 G",
+    "color": "#1b1b1e",
+    "tapa": "#C6F432",
+    "tapa2": "#8FB31E",
+    "fondo": "#C6F432",
+    "tinta": "#17171a",
+    "parpado": "#33333a",
+    "ceja": "#C6F432",
+    "boca": "#f4f4f1",
+    "contenido": "#f4f4f1"
+   },
+   "x": -1.5,
+   "z": -0.6,
+   "esc": 0.64,
+   "giro": 0.25,
+   "cara": "dormido"
+  },
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "PROTEÍNA",
+    "sub": "WHEY · 2 LB",
+    "color": "#f4f4f1",
+    "tapa": "#17171a",
+    "tapa2": "#2b2b30",
+    "fondo": "#17171a",
+    "tinta": "#C6F432",
+    "parpado": "#a9a9a2",
+    "ceja": "#17171a",
+    "boca": "#17171a",
+    "contenido": "#f0dfb8"
+   },
+   "x": 1.5,
+   "z": -0.6,
+   "esc": 0.68,
+   "giro": -0.25,
+   "cara": "dormido"
+  },
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "PRE",
+    "sub": "ENTRENO",
+    "color": "#c1272d",
+    "tapa": "#17171a",
+    "tapa2": "#2b2b30",
+    "fondo": "#17171a",
+    "tinta": "#ffffff",
+    "parpado": "#8d1a20",
+    "ceja": "#17171a",
+    "contenido": "#ff8a3d",
+    "cara": "susto"
+   },
+   "x": -2.4,
+   "z": -1.2,
+   "esc": 0.6,
+   "giro": 0.3,
+   "cara": "susto"
+  },
+  {
+   "personaje": {
+    "tipo": "frasco",
+    "nombre": "OMEGA 3",
+    "sub": "60 CÁPSULAS",
+    "color": "#e39a1f",
+    "parpado": "#b87610"
+   },
+   "x": 2.4,
+   "z": -1.2,
+   "esc": 0.6,
+   "giro": -0.3,
+   "cara": "dormido"
+  }
+ ],
+ "frases": [
+  {
+   "voz": "[deadpan] Compraste *cinco* suplementos.",
+   "cara": "desprecio",
+   "cam": "grupo"
+  },
+  {
+   "voz": "[deadpan] Y dormís *cinco* horas.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Necesitás *siete* o más.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "AASM y SRS (2015), adultos",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[annoyed] Y no hacemos *milagros*.",
+   "cara": "enojo",
+   "cam": "grupo",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[firmly] Soltá el *celular*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "gesto": "stop",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Sí. Este video *también*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "nivel": -18,
+   "pausa": 0.55
+  },
+  {
+   "voz": "[sleepy] Hasta *mañana*.",
+   "cara": "dormido",
+   "cam": "medio",
+   "ev": "oscuro",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que te contesta a las tres.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "TE CONTESTA"
+  ],
+  "palabra": "A LAS TRES",
+  "productos": [
+   [
+    "creatina_star_300g",
+    "CREATINA STAR",
+    "$23.800"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "star_citratomg",
+    "MAGNESIO STAR",
+    "$10.900"
+   ]
+  ]
+ },
+ "texto": "Creatina, proteína, pre, omega y magnesio. Y cinco horas de sueño. 😴\n\n🛏️ La recomendación para adultos es dormir 7 horas o más, todas las noches. Lo decimos nosotros, que vendemos suplementos: primero la cama.\n\nFuente: Academia Estadounidense de Medicina del Sueño y Sociedad de Investigación del Sueño (2015).\n\n📲 Mandáselo al que te contesta a las tres.\n\n💸 Por transferencia o efectivo: Creatina Star 300 g $23.800 · ENA Whey 907 g $66.900 · Magnesio citrato Star $10.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuántas horas dormiste anoche? 👇\n\n#dormir #descanso #humorgym #gymargentina #basesuplementos"
+}

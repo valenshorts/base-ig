@@ -1,6 +1,7 @@
 name: serie
 # SERIE 3D (videos/serie): voz de Valentín + animación + cola, sin Claude. Un capítulo por día según calendario.json.
 # En una rama solo produce (para mirarlos); en main además los pone en la cola.
+# Tres pasos: 1) voces que faltan, 2) cada capítulo se renderiza en su propia máquina (14 tardan lo mismo que uno), 3) se juntan.
 on:
   push:
     paths: ['videos/serie/**', '.github/workflows/serie.yml']
@@ -15,13 +16,54 @@ concurrency:
   group: serie-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
-  serie:
+  voces:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 30
+    outputs:
+      faltan: ${{ steps.v.outputs.faltan }}
+      fallas: ${{ steps.v.outputs.fallas }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy scipy
+      - id: v
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python videos/serie/diario.py voces
+      - name: Guardar las voces (se pagan una sola vez)
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add -A videos/serie/voces
+          git diff --cached --quiet && exit 0
+          git commit -qm "Serie 3D: voces"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
+          exit 1
+  render:
+    needs: voces
+    if: needs.voces.outputs.faltan != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        capitulo: ${{ fromJSON(needs.voces.outputs.faltan) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            videos/serie/capitulos
+            videos/serie/motor
+            videos/serie/voces
+            videos/fonts
+            kit/assets
+            kit/fonts
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,20 +72,45 @@ jobs:
           pip install -q numpy scipy pillow playwright
           python -m playwright install --with-deps chromium
           (cd videos/serie/motor && npm install --no-audit --no-fund --silent)
-      - name: Voz y video
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python videos/serie/diario.py producir
+      - run: python videos/serie/diario.py uno ${{ matrix.capitulo }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cap-${{ matrix.capitulo }}
+          path: videos/serie/listos/${{ matrix.capitulo }}*
+          if-no-files-found: error
+          retention-days: 1
+  juntar:
+    needs: [voces, render]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: needs.render.result != 'skipped'
+        continue-on-error: true
+        with:
+          pattern: cap-*
+          merge-multiple: true
+          path: videos/serie/listos
       - name: Poner en la cola
-        if: always() && github.ref_name == 'main'
-        run: git pull -q --ff-only origin main; python videos/serie/diario.py poner; python videos/serie/diario.py historias
+        if: github.ref_name == 'main'
+        run: python videos/serie/diario.py poner; python videos/serie/diario.py historias
       - name: Guardar
         if: always()
         run: |
           git config user.name "base-bot"
           git config user.email "base-bot@users.noreply.github.com"
-          git add -A videos/serie/voces videos/serie/listos queue
+          git add -A videos/serie/listos queue
           git diff --cached --quiet && exit 0
           git commit -qm "Serie 3D: capítulos listos"
           for i in 1 2 3; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
           exit 1
+      - name: Avisar si algo falló
+        if: needs.voces.result == 'failure' || needs.voces.outputs.fallas != '0' || needs.render.result == 'failure'
+        run: echo "::error::Algún capítulo no se pudo hacer (mirar los pasos «voces» y «render»). Ese día sale el reel automático." && exit 1

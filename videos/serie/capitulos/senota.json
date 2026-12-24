@@ -1,0 +1,93 @@
+{
+ "id": "senota",
+ "titulo": "¿Ya se nota?",
+ "escenario": "bano",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] Me tomaste *dos* días.",
+   "cara": "harto",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[mocking] Y ya te *miraste* al espejo.",
+   "cara": "desprecio",
+   "cam": "medio",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[mocking] De *costado*. Con la luz buena.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "mira": "der",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[serious] Tardo unas *cuatro semanas* en llenar el tanque.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "ISSN (2017), con 3 a 5 g por día",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[annoyed] Van *dos días*, hermano.",
+   "cara": "enojo",
+   "cam": "cerca",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[warm] Dale. Faltan {26|veintiséis}.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "saluda",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que ya se mira al espejo.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "YA SE MIRA"
+  ],
+  "palabra": "AL ESPEJO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Día 2. De costado, con la luz del baño, metiendo cara. 🪞\n\n⏳ Con 3 a 5 g por día, los depósitos de creatina del músculo se llenan en unas 4 semanas. Lo que cuenta es tomarla todos los días, no la hora ni el espejo.\n\nFuente: ISSN, posición sobre creatina (2017).\n\n📲 Mandáselo al que ya se mira al espejo.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿A los cuántos días te empezaste a mirar? 👇\n\n#creatina #seNota #humorgym #gymargentina #basesuplementos"
+}

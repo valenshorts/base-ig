@@ -1,18 +1,24 @@
 # Serie 3D de BASE: un corto por día (aprobada por Valentín el 22/12/2026)
-Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho) con SU voz clonada. Nunca balbuceo.
+Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho, mate) con SU voz clonada. Nunca balbuceo.
 **Por qué:** los reels de quiz hacían 17-109 vistas. Comparar vistas y compartidos de la serie contra eso.
 
-**Sale solo:** `calendario.json` (fecha → capítulo) + workflow `serie` (voz → video → cola). Si un día no tiene capítulo, sale el reel automático.
-**Para que no se corte hay que escribir capítulos:** sumar `capitulos/<id>.json` y su fecha en `calendario.json`. Tandas de 7.
+**Sale solo:** `calendario.json` (fecha → capítulo) + workflow `serie` (voces → un video por máquina, todos a la vez → cola). Si un día no tiene capítulo, sale el reel automático.
+**Hay capítulos hasta el 14/01/2027.** Para que no se corte hay que escribir más: sumar `capitulos/<id>.json` y su fecha en `calendario.json`. Tandas de 14.
+**Red de seguridad:** si se terminan, la serie se repite sola (el capítulo que hace más tiempo que salió, cada 17 días) y el reel animado viejo no vuelve. No gasta voz. Los que hablan de una fecha van en `ATADOS` (`diario.py`) y no se repiten.
 
 ## Escribir un capítulo (copiar uno que ya esté)
 - 17-23 s, 7-9 frases cortas. La 1.ª es un reproche o una situación que el que mira ya vivió. Un giro en el medio. Cierre «Mandáselo al que…».
 - Humor de situación, sin puteadas (es una tienda). Dato de salud solo con fuente (`fuente`) y claims permitidos. Precios de `kit/README.md`.
 - `cara`: harto enojo desprecio feliz susto triste orgullo picaro serio asco dormido · `gesto`: quieto senala brazos encoge cintura saluda stop
-- `cam`: cerca medio lejos lado bajo arriba dos comp · `mira`: cam der izq arriba abajo · `escenario`: alacena cocina navidad noche gimnasio
-- `ev`/`ev2`: tapa entra arana mano manoadentro manoafuera luz oscuro golpe tiembla salta trombon · `pausa` antes de la frase · `quien: 2` = compañero
+- `cam`: cerca medio lejos lado bajo arriba dos comp grupo (con `extras`) · `mira`: cam der izq arriba abajo · `escenario`: alacena cocina bano navidad noche gimnasio playa aeropuerto
+- `ev`/`ev2`: tapa entra arana mano manoadentro manoafuera luz oscuro golpe tiembla sacude salta trombon agua confeti vela brillo flash visor · `demora`: segundos hasta que salta el flash o el brillo · `pausa` antes de la frase · `quien: 2` = compañero
+- Del capítulo entero: `extras` (gente de fondo: `personaje`, `x` ±1,5 y ±2,4, `z`, `esc`, `giro`, `cara`, `gesto`, `salto`; en el gimnasio `z` no menos de -0,5, atrás está el mancuernero), `vela`, `papelitos`, `ventana: noche` (cocina con compañero), `reloj` (noche), `moscas`, `sinNube` (sin polvo al abrir), `mano: {piel, manga}`
+- Del personaje: `gorro` (fiesta para los potes, corona para el pan dulce), `gafas`, `vincha`, `vacio` (pote sin polvo)
+- **La tapa del reel es el primer cuadro:** ya sale con la cara de la primera frase y, si abre con tapa, mano o agua, con la acción empezada. En la grilla se lee mejor con los ojos abiertos (susto, enojo) que con los párpados bajos.
+- **Cierre: 2,5 s justos** (pedido de Valentín, 24/12). En los últimos 0,3 s el cartel sube y aparece el primer cuadro, así el reel vuelve a empezar sin corte. Se calcula solo: no hay que tocar nada.
+- El volumen se ajusta solo a -14,5 LUFS. El pote habla en masculino («nací pelado»), porque la voz es la de Valentín.
 1. `cd videos/serie/motor && npm install` · `python3 videos/serie/hacer.py hoja <id> --fake` y MIRAR la hoja (no gasta voz).
-2. Subirlo a una rama: el workflow genera voz y video. Mirar `listos/<id>_hoja.jpg` y chequear la voz. Recién ahí, a main.
+2. Subirlo a una rama: el workflow genera voz y video (14 capítulos tardan unos 15 minutos). Mirar `listos/<id>_hoja.jpg` y chequear la voz con `oir.py`. Recién ahí, a main con `git merge --squash` (los videos de prueba no quedan en el historial) y borrar la rama.
 - Los personajes no cambian de color entre capítulos: copiar `personaje` del último capítulo donde salió (creatina: `unpoquito`; whey: `nochebuena`).
 - El shaker es alto: con frases de 3 renglones usar `cam: medio`, si no el texto pisa la tapa.
 - `extras/`: primeras muestras (22/12).

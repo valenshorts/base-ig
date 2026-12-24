@@ -1,0 +1,126 @@
+{
+ "id": "champu",
+ "titulo": "Como al champú",
+ "escenario": "bano",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8",
+  "vacio": true
+ },
+ "sinNube": true,
+ "extras": [
+  {
+   "personaje": {
+    "tipo": "frasco",
+    "nombre": "CHAMPÚ",
+    "sub": "CABELLO NORMAL",
+    "color": "#ff7fa8",
+    "parpado": "#d9507d",
+    "fondo": "#ffffff",
+    "tinta": "#b02a5a",
+    "ceja": "#7a1c3e",
+    "brazo": "#d9507d"
+   },
+   "x": 1.72,
+   "z": -0.8,
+   "esc": 0.74,
+   "giro": -0.32,
+   "cara": "susto",
+   "mx": -0.1
+  }
+ ],
+ "frases": [
+  {
+   "voz": "[offended] ¿Me estás poniendo *agua*?",
+   "cara": "susto",
+   "cam": "arriba",
+   "mira": "arriba",
+   "ev": "tapa",
+   "ev2": "agua",
+   "abierta": true
+  },
+  {
+   "voz": "[deadpan] Como al *champú*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[shaky] Y ahora me *sacudís*.",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "sacude",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[weak] Soltame. Ya *fue*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[proud] Di *treinta* batidos. Cumplí.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[dramatic] No *llores*. Comprá otra.",
+   "cara": "feliz",
+   "cam": "cerca",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[threatening] Y no me llenes de *tornillos*.",
+   "cara": "enojo",
+   "cam": "medio",
+   "gesto": "senala",
+   "ev": "golpe",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que le pone agua al champú.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "LE PONE AGUA"
+  ],
+  "palabra": "AL CHAMPÚ",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "El último scoop: agua, sacudir y rezar. 🚿\n\n🥄 La whey de 2 lb de Star trae 30 porciones de 30 g: con una por día, te dura un mes. Anotá la fecha cuando la abrís y no te agarra de sorpresa.\n\n📲 Mandáselo al que le pone agua al champú.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Vos también raspás hasta el fondo? 👇\n\n#whey #champu #humorgym #gymargentina #basesuplementos"
+}

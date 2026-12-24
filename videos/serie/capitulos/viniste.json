@@ -1,0 +1,174 @@
+{
+ "id": "viniste",
+ "titulo": "Viniste",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "extras": [
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "NUEVO",
+    "color": "#2a7de1",
+    "tapa": "#f4f4f1",
+    "tapa2": "#d9dce0",
+    "fondo": "#ffffff",
+    "tinta": "#17171a",
+    "parpado": "#1f5fb0",
+    "ceja": "#17171a",
+    "vincha": "#ffffff"
+   },
+   "x": 1.52,
+   "z": -0.45,
+   "esc": 0.56,
+   "giro": -0.25,
+   "cara": "feliz",
+   "gesto": "brazos",
+   "salto": 0.35
+  },
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "NUEVO",
+    "color": "#ef7d1a",
+    "tapa": "#f4f4f1",
+    "tapa2": "#d9dce0",
+    "fondo": "#17171a",
+    "tinta": "#ffffff",
+    "parpado": "#b95c0c",
+    "ceja": "#17171a",
+    "vincha": "#ffffff"
+   },
+   "x": -1.55,
+   "z": -0.45,
+   "esc": 0.54,
+   "giro": 0.25,
+   "cara": "susto",
+   "gesto": "brazos",
+   "salto": 0.2
+  },
+  {
+   "personaje": {
+    "tipo": "frasco",
+    "nombre": "NUEVA",
+    "color": "#e0508f",
+    "parpado": "#a8326a",
+    "vincha": "#ffffff"
+   },
+   "x": 2.42,
+   "z": -0.4,
+   "esc": 0.52,
+   "giro": -0.35,
+   "cara": "orgullo",
+   "gesto": "brazos",
+   "salto": 0.45
+  },
+  {
+   "personaje": {
+    "tipo": "pote",
+    "nombre": "NUEVO",
+    "color": "#8a4fd0",
+    "tapa": "#f4f4f1",
+    "tapa2": "#d9dce0",
+    "fondo": "#ffffff",
+    "tinta": "#17171a",
+    "parpado": "#5f3299",
+    "ceja": "#17171a",
+    "vincha": "#ffffff"
+   },
+   "x": -2.45,
+   "z": -0.4,
+   "esc": 0.5,
+   "giro": 0.35,
+   "cara": "serio",
+   "gesto": "brazos",
+   "salto": 0.3
+  }
+ ],
+ "frases": [
+  {
+   "voz": "[shocked] *Viniste*.",
+   "cara": "susto",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[suspicious] Es lunes. Y *viniste*.",
+   "cara": "desprecio",
+   "cam": "medio",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Está *lleno*, mirá.",
+   "cara": "serio",
+   "cam": "grupo",
+   "mira": "der",
+   "nivel": -18,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Y todos hacen *pecho*.",
+   "cara": "harto",
+   "cam": "grupo",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[warm] Tranquilo: todos fuimos *nuevos*.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "saluda",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[serious] Lo difícil no es *hoy*. Es el *miércoles*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que hoy arrancó el gimnasio.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "HOY ARRANCÓ"
+  ],
+  "palabra": "EL GIMNASIO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Primer lunes de enero. Lleno. Y todos haciendo pecho. 🏋️\n\n📌 Si hoy es tu primer día: no hace falta hacer todo. Volvé el miércoles, y después vemos.\n🤝 Y si ya sos de la casa: explicale la máquina al nuevo.\n\n📲 Mandáselo al que hoy arrancó el gimnasio.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuánto hace que arrancaste vos? 👇\n\n#primerdiadegym #enero #humorgym #gymargentina #basesuplementos"
+}

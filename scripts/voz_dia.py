@@ -11,10 +11,14 @@ import datetime, glob, json, os, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 hoy = (datetime.datetime.utcnow() - datetime.timedelta(hours=3)).date().isoformat()
 hechos = 0
-# Días que ya tienen un capítulo de la serie 3D listo: no gastar voz en el reel automático
-_c = os.path.join(RAIZ, 'videos', 'serie', 'calendario.json')
-SERIE = {f for f, i in (json.load(open(_c, encoding='utf-8')) if os.path.exists(_c) else {}).items()
-         if os.path.exists(os.path.join(RAIZ, 'videos', 'serie', 'listos', i + '.mp4'))}
+# Días que ya tienen un capítulo de la serie 3D: no gastar voz en el reel automático.
+# Solo se paga si es hoy y el capítulo todavía no está hecho (falló el render): ahí el automático sale de verdad.
+sys.path.insert(0, os.path.join(RAIZ, 'videos', 'serie'))
+try:
+    import diario
+    SERIE = {f for f, i in diario.CAL.items() if f > hoy or os.path.exists(os.path.join(RAIZ, 'videos', 'serie', 'listos', i + '.mp4'))}
+except Exception as e:
+    print('sin calendario de la serie:', e); SERIE = set()
 for d in sorted(glob.glob(os.path.join(RAIZ, 'queue', '20*'))):
     fecha = os.path.basename(d)
     if fecha < hoy or fecha in SERIE or os.path.exists(os.path.join(d, 'voz.ok')):

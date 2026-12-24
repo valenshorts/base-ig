@@ -1,0 +1,102 @@
+{
+ "id": "fotos",
+ "titulo": "La foto",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] Llegaste a las *seis*.",
+   "cara": "harto",
+   "cam": "medio"
+  },
+  {
+   "voz": "[deadpan] Foto a las seis y *cinco*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "ev": "flash",
+   "ev2": "visor",
+   "demora": 1.1,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[tired] La estás eligiendo hace *media hora*.",
+   "cara": "harto",
+   "cam": "bajo",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[mocking] «Sin dolor no hay *gloria*».",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "flash",
+   "ev2": "visor",
+   "demora": 1.35,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[betrayed] Hiciste *una* serie.",
+   "cara": "susto",
+   "cam": "cerca",
+   "ev": "golpe",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[betrayed] ¿Para *esto* me abriste?",
+   "cara": "triste",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Igual subila: salí *bien*.",
+   "cara": "orgullo",
+   "cam": "cerca",
+   "ev": "flash",
+   "ev2": "visor",
+   "demora": 1.5,
+   "nivel": -17.5,
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que va a sacarse la foto.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "VA A SACARSE"
+  ],
+  "palabra": "LA FOTO",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "18:00 llegaste. 18:05 foto. 18:35 seguís eligiendo cuál. 📸\n\nUna serie, pero qué foto.\n\n☕ Y si abrís un pre-entreno, que sea para entrenar: mirá en la etiqueta cuánta cafeína trae.\n\n📲 Mandáselo al que va a sacarse la foto.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Quién de tu grupo es este? 👇\n\n#gymselfie #humorgym #gymbro #gymargentina #basesuplementos"
+}
