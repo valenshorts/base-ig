@@ -298,7 +298,7 @@ def navidad():
 
 def h_navidad():
     c = lambda x: x.replace('left:72px', 'left:72px;width:936px')
-    return [placa('negro', c(t('Hoy comé', 72, 400, 136, ali='center')) + c(t('tranquilo.', 72, 522, 136, ali='center')) + '<div class="a" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div class="ch l" style="position:static;font-size:50px;padding:24px 32px 26px">El lunes te esperamos</div></div>', 'navidad', story=True, pos='50% 50%', esc=(1.09, 0, 62))]
+    return [placa('negro', c(t('Hoy comé', 72, 468, 128, ali='center')) + c(t('tranquilo.', 72, 584, 128, ali='center')) + '<div class="a" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div class="ch l" style="position:static;font-size:50px;padding:24px 32px 26px">El lunes te esperamos</div></div>', 'navidad', story=True, pos='50% 50%', esc=(1.09, 0, 62))]
 
 
 def _centro(html, y): return f'<div class="a" style="left:0;right:0;top:{y}px;display:flex;justify-content:center">{html}</div>'

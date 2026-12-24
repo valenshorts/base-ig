@@ -37,9 +37,7 @@
    "tipo": "post",
    "hora": "19:30",
    "imagenes": [
-    "post2_1.jpg",
-    "post2_2.jpg",
-    "post2_3.jpg"
+    "post2_1.jpg"
    ],
    "texto": "post2.txt"
   },
