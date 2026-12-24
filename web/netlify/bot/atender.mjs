@@ -88,7 +88,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
 
   const dia = new Date(ahora - 3 * HORA).toISOString().slice(0, 10), van = memo.hoy?.[dia] || 0;
   if (van >= aj.tope_por_chat_por_dia) return 'tope-del-chat';
-  const ref = [...msgs].reverse().find(m => de(m) === persona && m.story?.reply_to);
+  const ref = [...msgs].reverse().find(m => de(m) === persona && m.story?.reply_to && ahora - Date.parse(m.created_time) < 24 * HORA);
   const pieza = ref ? await buscarPieza(ref.story.reply_to.id).catch(() => null) : null;
   const mensajes = await traducir(msgs, yo);
   const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';

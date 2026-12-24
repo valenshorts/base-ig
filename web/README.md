@@ -8,6 +8,22 @@
 - `netlify/functions/clics.mjs`: `/clics` muestra los clics de la bio por día.
 - `tools/extraer_catalogo.py`: corre en cada deploy y genera `catalogo.json` desde `index.html`.
 
+- `public/fotos/`: las fotos de los productos, en archivos aparte (la tienda abre en menos de 1 segundo en el celu; con
+  las fotos adentro de la página pesaba 5 MB y tardaba 6). Para sumar o cambiar una: `python3 tools/foto.py foto.png "clave"`.
+
+## Asesor con IA (contesta Instagram y el chat de prueba `/asesor`)
+- `netlify/bot/instrucciones.md`: **cómo habla y qué puede decir.** Se edita como cualquier texto. Los precios nunca se
+  escriben a mano: `{{68}}` es el precio del producto 68 y `{{combo-star}}` el del combo.
+- `netlify/bot/cerebro.mjs`: contesta con Claude (AI Gateway de Netlify, sin claves; unos 0,1 créditos por respuesta) y
+  revisa cada respuesta antes de mandarla: no sale ningún precio, link ni descuento que no esté en el catálogo.
+- `netlify/bot/pedido.mjs`: las sumas y el link del pedido (`/p/68x2-61b` abre la tienda con el carrito cargado).
+- `netlify/bot/atender.mjs`: cuándo contesta en Instagram. Si Valentín escribe a mano, el bot se calla 20 minutos en ese chat.
+- `netlify/bot/respaldo.mjs`: la respuesta sin IA, por si la IA falla o se acaban los créditos.
+- **Prender, apagar o probar sin publicar:** `auto/asesor.json` del repo (`apagado`, `prueba` o `activo`).
+- `/api/asesor/resumen`: cuántas consultas por día y de qué tema. Nunca se guarda lo que escribe la gente.
+- La clave de Instagram se carga una sola vez en `/conectar`, vive en Netlify Blobs y se renueva sola.
+- Pruebas: `node --test tests/*.test.mjs`.
+
 ## Netlify
 Sitio vinculado a este repo con **base directory `web`**. Solo publica cuando cambia algo de `web/`.
 Variables de entorno (Project configuration → Environment variables):
