@@ -1,15 +1,16 @@
 # BASE · Instagram automático (notas para Claude)
 
-## Estado y traspaso (22/12/2026, revisión con Opus 5.6). Leer esto primero
+## Estado y traspaso (24/12/2026, revisión con Opus 5.6). Leer esto primero
 - **El contenido sale solo, sin Claude:** `generar` arma los próximos 3 días, `voz` le pone la voz de Valentín al reel y
   `publicar` sube cada pieza a su hora (la dispara cron-job.org). El 21/12 salieron las 7 piezas en horario.
 - **Reel de las 20:30 = SERIE 3D con personajes (desde el 22/12, Valentín: «todos los días de esta manera»).** Todo en `videos/serie/README.md`.
   Lo primero de cada chat de BASE: mirar cuántos capítulos quedan en `videos/serie/calendario.json` y escribir la tanda que sigue si quedan menos de 3.
-- **Posteos de 13:00 y 19:30 e historias de 15:00 y 18:00 = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
+- **Los dos posteos y las historias comunes = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
+  Los 34 temas educativos, los productos, combos, comparaciones, mayoristas y confianza tienen escena propia. Un tema nuevo necesita la suya (si no, sale la plantilla vieja).
+  Historias de 11:00 y 21:30: hasta el 31/12 van los duelos y capturas de la serie; desde el 01/01 se alternan con la pregunta del día y el cierre en 3D (eran 11 piezas y se repetían cada 5 días).
   Reglas que cambió en el manual: fondos enteros en lima y en hueso, sin emojis en las placas, margen de 72 px. Las plantillas viejas (`auto/piezas.py`) quedan solo de respaldo.
 - `docs/tarea_diaria.md` es SOLO respaldo manual. El sorteo de creatinas (14 al 28/11) ya terminó: ignorar esa sección.
-- **Banco de temas:** `auto/banco.py` tiene 32 (el 22/12 se sumaron 8: quedaban 3 sin usar y desde el 29/12 se repetían antes de
-  los 30 días). Con 32 no se repite ninguno antes de un mes. Si se sacan temas, no bajar de 31.
+- **Banco de temas:** `auto/banco.py` tiene 34. Con 31 o más no se repite ninguno antes de un mes: si se sacan temas, no bajar de ahí.
 - **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
   (`python videos/hacer_reel.py guion.json --preview carpeta`): `revisar.py` mide los posts pero no ve textos pisados en el reel.
   La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
@@ -32,6 +33,6 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 - **rea-video** (skill): desarma un reel de referencia toma por toma (qué es filmado/IA/código, textos, sonido, ritmo)
   y arma el plan para replicarlo. Usarla cuando Valentín pase un reel de otra marca para copiar la técnica.
 
-## PRIMERO EN EL PRÓXIMO CHAT (pedido de Valentín, 15/12)
-Antes de hacer nada, decirle qué se puede mejorar en el PRÓXIMO reel con earshot, gsap, hyperframes y rea-video:
-propuestas concretas para el reel que sigue, no genéricas. Cuando las haya visto, borrar esta sección.
+## Mejora propuesta para los reels de la serie (24/12, esperando el OK de Valentín)
+El cierre con los tres productos dura unos 5 s de 19 a 23 (se ve en los del 24 y el 25/12) y está quieto: acortarlo a 2,5 s y que la última
+frase enganche con la primera, así el reel vuelve a empezar solo. El volumen está bien (-15 LUFS en los cuatro que hay en la cola). No tocarlo sin su OK.

@@ -1,4 +1,4 @@
-"""Rehace SOLO los posteos y las historias de las 15:00 y las 18:00 de días que ya están armados (queue/AAAA-MM-DD).
+"""Rehace SOLO los posteos y las historias de días que ya están armados (queue/AAAA-MM-DD).
 No toca el reel, ni lo que ya salió (estado.json), ni las piezas de la serie 3D (duelos, capturas, historietas).
 Sirve cuando cambian las plantillas o las escenas y no querés esperar tres días a que se note.
 
@@ -22,8 +22,9 @@ def rehacer(d):
     copia = tempfile.mkdtemp(); shutil.copytree(d, f'{copia}/dia'); out = f'{copia}/nuevo'; os.makedirs(out); tx, hechos = G.textos(el), []
     for it in plan['items']:
         i = it['id']
-        if i in salio or it.get('serie') or i not in ('post1', 'post2', 'historia2', 'historia3'): continue
-        png = F3.render_post(el, i, f'{out}/{i}') if it['tipo'] == 'post' else F3.render_historia_producto(el['producto_dia'], f'{out}/{i}') if i == 'historia2' else F3.render_historia3(el, f'{out}/{i}')
+        if i in salio or it.get('serie') or i not in ('post1', 'post2', 'historia1', 'historia2', 'historia3', 'historia4'): continue
+        png = (F3.render_post(el, i, f'{out}/{i}') if it['tipo'] == 'post' else F3.render_historia_producto(el['producto_dia'], f'{out}/{i}') if i == 'historia2' else F3.render_historia3(el, f'{out}/{i}') if i == 'historia3'
+               else F3.render_cierre(el['tema'], f'{out}/{i}') if i == 'historia4' else F3.render_pregunta(el['tema'], G.cuando(el), f'{out}/{i}'))
         if not png: continue
         if it['tipo'] == 'post':
             for x in it['imagenes']: os.remove(f'{d}/{x}')
