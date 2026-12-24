@@ -75,7 +75,7 @@ def eleccion(fecha, usados, excluir=()):
         el['post2'] = dict(F3.FECHAS[el['fecha'][5:]])
     el['producto_dia'] = ORDEN_PRODUCTO_DIA[n % len(ORDEN_PRODUCTO_DIA)]
     if el['post2'].get('k') == el['producto_dia']:
-        el['producto_dia'] = ORDEN_PRODUCTO_DIA[(n + 1) % len(ORDEN_PRODUCTO_DIA)]
+        el['producto_dia'] = ORDEN_PRODUCTO_DIA[(n + len(ORDEN_PRODUCTO_DIA) // 2) % len(ORDEN_PRODUCTO_DIA)]   # no el de mañana: salía dos días seguidos
     el['b2b'] = el['post2']['tipo'] == 'mayorista'
     return el
 
