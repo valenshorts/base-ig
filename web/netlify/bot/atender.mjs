@@ -1,0 +1,138 @@
+// Decide si un chat de Instagram necesita respuesta y la manda. Lo llaman el aviso al instante (ig-aviso → ig-atender)
+// y la revisión de cada pocos minutos (ig-revisar), que agarra lo que el aviso no trajo.
+import { responder, tarjeta } from './cerebro.mjs';
+import { respaldo } from './respaldo.mjs';
+import { hayIA, claude } from './ia.mjs';
+import { transcribir } from './audio.mjs';
+import { tienda, anotar, deHoy, temaDe, horaArg } from './memoria.mjs';
+import { buscarPieza } from './piezas.mjs';
+import * as IG from './instagram.mjs';
+
+const AJUSTES = 'https://raw.githubusercontent.com/valenshorts/base-ig/main/auto/asesor.json';
+const MIN = 60e3, HORA = 3600e3;
+
+/** auto/asesor.json del repo: prende, apaga o deja en prueba el bot sin volver a publicar la web. */
+export async function ajustes() {
+  const base = { instagram: 'apagado', probar_con: [], espera_segundos: 8, si_contesto_valentin_minutos: 20, tope_por_chat_por_dia: 15, tope_por_dia: 200 };
+  try {
+    const r = await fetch(process.env.BOT_AJUSTES || AJUSTES, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = { ...base, ...(await r.json()) };
+    await tienda().setJSON('ig/ajustes', j).catch(() => {});
+    return j;
+  } catch { return (await tienda().get('ig/ajustes', { type: 'json' }).catch(() => null)) || base; }
+}
+
+const de = m => String(m.from?.id || '');
+const adjuntos = m => (m.attachments?.data || []);
+const urlDe = a => a.image_data?.url || a.file_url || a.audio_data?.url || a.video_data?.url || '';
+const esImagen = a => !!a.image_data || /^image\//.test(a.mime_type || '');
+const esAudio = a => !!a.audio_data || /^audio\//.test(a.mime_type || '') || /\.(m4a|aac|ogg|mp3|wav)(\?|$)/i.test(urlDe(a));
+
+async function bajarImagen(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const tipo = (r.headers.get('content-type') || '').split(';')[0];
+  const b = Buffer.from(await r.arrayBuffer());
+  if (!r.ok || !/^image\/(jpeg|png|webp|gif)$/.test(tipo) || b.length > 4.5e6) return null;
+  return { type: 'base64', media_type: tipo, data: b.toString('base64') };
+}
+
+/** Pasa los mensajes de Instagram a lo que entiende el cerebro. Las fotos y audios, solo los de la última tanda. */
+export async function traducir(msgs, yo) {
+  const r = [];
+  let tanda = msgs.length; while (tanda > 0 && de(msgs[tanda - 1]) !== yo) tanda--;
+  for (const [i, m] of msgs.entries()) {
+    const x = { de: de(m) === yo ? 'base' : 'persona', texto: m.message || '' };
+    if (x.de === 'persona') for (const a of adjuntos(m)) {
+      const nueva = i >= tanda;
+      if (esImagen(a)) { if (nueva && !x.imagen) x.imagen = await bajarImagen(urlDe(a)).catch(() => null); x.texto ||= x.imagen ? '(mandó esta foto)' : '(mandó una foto)'; }
+      else if (esAudio(a)) { const t = nueva ? await transcribir(urlDe(a)).catch(e => (console.error('audio:', e.message), '')) : ''; x.texto ||= t ? `(audio) ${t}` : '(mandó un audio que no se pudo escuchar: pedile que lo escriba)'; }
+      else x.texto ||= '(mandó un archivo que no podés ver)';
+    }
+    if (x.de === 'persona' && m.shares?.data?.length) x.texto ||= '(compartió un posteo)';
+    if (x.de === 'persona' && m.is_unsupported) x.texto ||= '(mandó algo que no se puede ver por acá)';
+    if (m.story?.mention) x.texto ||= '(nombró a BASE en su historia)';
+    if (x.texto || x.imagen) r.push(x);
+  }
+  return r;
+}
+
+/** Devuelve qué hizo, en una palabra: sirve para los registros y para las pruebas. */
+export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)), llm = claude } = {}) {
+  const yo = String(c.id), s = tienda();
+  let msgs = await IG.mensajesDe(c.clave, conv.id);
+  if (!msgs.length || de(msgs.at(-1)) === yo) return 'al-dia';
+  let ult = msgs.at(-1), t = Date.parse(ult.created_time);
+  if (t < c.desde) return 'anterior-a-conectar';
+  if (ahora - t > 23 * HORA) return 'fuera-de-24-horas';
+  const persona = de(ult), usuario = ult.from?.username || '';
+  if (aj.instagram !== 'activo' && !(aj.instagram === 'prueba' && aj.probar_con.includes(usuario))) return 'apagado';
+  if (ult.story?.mention) return 'mencion';
+
+  // ¿Escribió Valentín a mano? Lo que mandó el bot está anotado; el resto de los mensajes de BASE son de él.
+  const memo = (await s.get(`ig/chat/${persona}`, { type: 'json' })) || { enviados: [], hoy: {} };
+  const suyos = msgs.filter(m => de(m) === yo && Date.parse(m.created_time) >= c.desde && !memo.enviados.includes(m.id) && !memo.textos?.includes(huella(m.message)));
+  const humano = suyos.length ? Date.parse(suyos.at(-1).created_time) : 0;
+  if (humano && t - humano < 12 * HORA && ahora - t < aj.si_contesto_valentin_minutos * MIN) return 'espera-a-valentin';
+
+  // La gente escribe de a pedacitos: espera a que termine
+  if (ahora - t < aj.espera_segundos * 1000) {
+    await dormir(aj.espera_segundos * 1000 - (ahora - t));
+    msgs = await IG.mensajesDe(c.clave, conv.id);
+    if (de(msgs.at(-1)) === yo) return 'al-dia';
+    if (msgs.at(-1).id !== ult.id) return 'sigue-escribiendo'; // el aviso de ese mensaje nuevo (o la revisión) lo contesta
+  }
+  // Un solo proceso contesta cada mensaje
+  const turno = await s.setJSON(`ig/turno/${ult.id}`, { t: ahora }, { onlyIfNew: true });
+  if (turno && turno.modified === false) return 'ya-lo-atiende-otro';
+
+  const dia = new Date(ahora - 3 * HORA).toISOString().slice(0, 10), van = memo.hoy?.[dia] || 0;
+  if (van >= aj.tope_por_chat_por_dia) return 'tope-del-chat';
+  const ref = [...msgs].reverse().find(m => de(m) === persona && m.story?.reply_to);
+  const pieza = ref ? await buscarPieza(ref.story.reply_to.id).catch(() => null) : null;
+  const mensajes = await traducir(msgs, yo);
+  const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
+  const primero = !msgs.some(m => de(m) === yo && ahora - Date.parse(m.created_time) < 72 * HORA);
+  const contexto = { canal: 'instagram', primero, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg() };
+  if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
+
+  const gasto = await deHoy().catch(() => ({}));
+  const r = !hayIA() && llm === claude || (gasto.ig_ia || 0) >= aj.tope_por_dia
+    ? { ...respaldo(ultimos, primero), respaldo: true, creditos: 0, error: 'sin IA o tope del día' }
+    : await responder({ mensajes, contexto, llm });
+  if (r.error) console.error('asesor instagram:', r.error);
+
+  // Si mientras pensaba contestó Valentín, no se mete
+  const fin = await IG.mensajesDe(c.clave, conv.id);
+  if (de(fin.at(-1)) === yo) return 'contesto-valentin';
+
+  const anotado = { enviados: memo.enviados, textos: memo.textos || [], hoy: { [dia]: van + 1 }, ...(r.pasar ? { pase: { motivo: r.pasar.motivo, t: ahora } } : memo.pase ? { pase: memo.pase } : {}) };
+  for (const parte of IG.partir(r.texto)) {
+    const j = await IG.escribir(c.clave, persona, parte);
+    anotado.enviados.push(j.message_id); anotado.textos.push(huella(parte));
+  }
+  if (r.tarjetas?.length) {
+    try { const j = await IG.mandarTarjetas(c.clave, persona, r.tarjetas.map(tarjeta).filter(Boolean)); anotado.enviados.push(j.message_id); }
+    catch (e) { console.error('tarjetas:', e.message); }
+  }
+  anotado.enviados = anotado.enviados.filter(Boolean).slice(-40); anotado.textos = anotado.textos.slice(-40);
+  await s.setJSON(`ig/chat/${persona}`, anotado);
+  await anotar({ ig: 1, [r.respaldo ? 'ig_respaldo' : 'ig_ia']: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0, pases: r.pasar ? 1 : 0, a_historias: ref ? 1 : 0, temas: temaDe(ultimos), ...(r.pasar ? { motivos: r.pasar.motivo } : {}) }).catch(() => {});
+  return r.respaldo ? 'contesto-sin-ia' : 'contesto';
+}
+
+// Para reconocer un mensaje propio sin guardar lo que dice
+export function huella(t) { let h = 5381; for (const ch of String(t || '').trim()) h = (h * 33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); }
+
+/** Borra lo que ya no hace falta: turnos de más de 2 días y chats de más de 30. */
+export async function limpiar(ahora = Date.now()) {
+  const s = tienda();
+  for (const [prefijo, dias] of [['ig/turno/', 2], ['ig/chat/', 30]]) {
+    const { blobs } = await s.list({ prefix: prefijo });
+    for (const b of blobs.slice(0, 200)) {
+      const x = await s.get(b.key, { type: 'json' }).catch(() => null);
+      const t = x?.t || Date.parse(Object.keys(x?.hoy || {}).sort().at(-1) || '') || 0;
+      if (ahora - t > dias * 864e5) await s.delete(b.key);
+    }
+  }
+}

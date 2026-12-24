@@ -4,6 +4,7 @@
   El navegador nunca manda precios: solo ids.
 - netlify/bot/datos.json: todo lo que el asesor con IA sabe de cada producto (los dos precios, sabores, porciones
   de la etiqueta y foto). Así, si cambia un precio en la tienda, el bot se entera solo en el mismo deploy.
+- netlify/bot/instrucciones.json: copia de instrucciones.md (cómo habla el asesor) para que la función la pueda leer.
 """
 import json
 import os
@@ -99,5 +100,6 @@ for c in combos:
     if sum(por_id[i]['transferencia'] for i in c['productos']) != c['separado']:
         raise SystemExit(f"{c['nombre']}: «por separado» no coincide con la suma del catálogo")
 guardar({'productos': productos, 'combos': combos}, 'netlify', 'bot', 'datos.json')
+guardar({'instrucciones': open(os.path.join(AQUI, '..', 'netlify', 'bot', 'instrucciones.md'), encoding='utf-8').read()}, 'netlify', 'bot', 'instrucciones.json')
 sin_foto = [p['id'] for p in productos if not all(p['fotos'])]
 print(f"catálogo: {len(productos)} productos, {len(combos)} combos" + (f' · sin foto: {sin_foto}' if sin_foto else ''))

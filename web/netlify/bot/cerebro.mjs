@@ -21,7 +21,13 @@ export function controlar(texto, { montos = new Set(), links = new Set(), person
   const t = String(texto || '');
   if (!t.trim()) return ['la respuesta está vacía'];
   const dijo = new Set((String(persona).match(/\d[\d.]*/g) || []).flatMap(x => [num(x), num(x) * 1000]));
-  for (const m of montosDe(t)) if (!FIJOS.has(m) && !montos.has(m) && !dijo.has(m)) f.push(`el monto ${pesos(m)} no sale del catálogo ni de calcular_pedido`);
+  for (const x of t.matchAll(MONTO)) {
+    const m = num(x[0]);
+    if (FIJOS.has(m) || montos.has(m)) continue;
+    // un monto que dijo la persona se puede nombrar («con $50.000 te alcanza»), pero nunca como precio de algo
+    const comoPrecio = /(te l[aeo]s? dejo|sale[ns]?|cuesta[ns]?|vale[ns]?|queda[ns]?|precio)\W+(?:[\wáéíóú]+\W+){0,2}$/i.test(t.slice(0, x.index));
+    if (!dijo.has(m) || comoPrecio) f.push(`el monto ${pesos(m)} no sale del catálogo ni de calcular_pedido`);
+  }
   if (/\b\d+([.,]\d+)?\s?(lucas|luca|k|mil pesos)\b/i.test(t)) f.push('escribí los precios completos, por ejemplo $23.800');
   if (/gracias|excelente elecci|con gusto|estimad[oa]/i.test(t)) f.push('usa una palabra prohibida (gracias, excelente elección, con gusto, estimado)');
   if (/más vendid|en stock|hay stock|tenemos stock|garantiz/i.test(t)) f.push('promete stock, garantía o «más vendido», y no hay datos de eso');
@@ -68,13 +74,13 @@ export function describirContexto(c = {}) {
   return l.join('\n');
 }
 
-export async function responder({ mensajes, contexto = {}, llm = claude, modelo = MODELO, esfuerzo }) {
+export async function responder({ mensajes, contexto = {}, llm = claude, modelo = MODELO, esfuerzo, instrucciones = INSTRUCCIONES }) {
   const ultimo = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
   const persona = mensajes.filter(m => m.de === 'persona').map(m => m.texto).join('\n');
   const montos = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => montosDe(m.texto)));
   const links = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => String(m.texto).match(new RegExp(SITIO.replaceAll('.', '\\.') + '/p/[\\w-]+', 'g')) || []));
   const system = [
-    { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: instrucciones, cache_control: { type: 'ephemeral' } },
     { type: 'text', text: describirContexto(contexto) },
   ];
   const charla = armarCharla(mensajes);

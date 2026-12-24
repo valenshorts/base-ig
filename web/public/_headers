@@ -1,0 +1,7 @@
+# Las fotos llevan en el nombre una marca de su contenido: si cambia la foto cambia el nombre, así que se guardan un año
+/fotos/*
+  Cache-Control: public, max-age=31536000, immutable
+/fotos/compartir.jpg
+  Cache-Control: public, max-age=86400
+/conectar
+  X-Robots-Tag: noindex

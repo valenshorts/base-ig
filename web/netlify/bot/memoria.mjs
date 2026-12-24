@@ -3,7 +3,7 @@ import { getStore } from '@netlify/blobs';
 import { fechaArg } from './piezas.mjs';
 
 const real = () => globalThis.Netlify?.context?.deploy?.context === 'production' || process.env.CONTEXT === 'production';
-export const tienda = () => getStore({ name: real() ? 'asesor' : 'asesor-prueba', consistency: 'strong' });
+export const tienda = () => globalThis.asesorTiendaDePrueba || getStore({ name: real() ? 'asesor' : 'asesor-prueba', consistency: 'strong' });
 
 /** Suma en el resumen del día: consultas, pedidos armados, pases a Valentín, créditos y temas. */
 export async function anotar(suma) {

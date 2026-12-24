@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Conectar Instagram · BASE</title><link rel="icon" type="image/png" sizes="64x64" href="/fotos/icono-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0B0B0C;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:460px}i{display:flex;width:48px;height:48px;background:#C6F432;align-items:flex-end;justify-content:center;padding-bottom:9px}i:after{content:"";width:21px;height:6px;background:#0B0B0C}
+h1{font:400 26px/1.15 "Archivo Black",Montserrat,sans-serif;margin:22px 0 8px}p{color:#a5a5aa;font-size:14.5px}
+label{display:block;font-weight:700;margin:26px 0 8px;font-size:14px}input{width:100%;background:#151517;border:1px solid #2a2a2d;color:#fff;font:inherit;padding:14px}input:focus{outline:none;border-color:#C6F432}
+button{margin-top:12px;width:100%;background:#C6F432;color:#0B0B0C;border:0;font:800 16px Montserrat,sans-serif;padding:15px;cursor:pointer}button:disabled{opacity:.5}
+#r{margin-top:18px;min-height:24px;color:#fff;font-weight:700}
+</style>
+</head>
+<body><main><i aria-hidden="true"></i><h1>Conectar Instagram</h1><p id="e">Esta clave le permite al asesor leer y contestar los mensajes de @basesuplementos.ar. Solo acepta claves de esa cuenta y no se vuelve a mostrar.</p>
+<form id="f" autocomplete="off"><label for="c">Clave de Instagram</label><input id="c" name="clave" type="password" autocomplete="off" required><button id="b">Conectar</button></form><div id="r" role="status"></div></main>
+<script>
+const $=i=>document.getElementById(i);
+fetch('/api/ig/conectar').then(r=>r.json()).then(j=>{if(j.conectado)$('r').textContent='Ya está conectado a @'+j.usuario+'.'}).catch(()=>{});
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('b').disabled=true;$('r').textContent='Probando…';
+ try{const r=await fetch('/api/ig/conectar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clave:$('c').value})});const j=await r.json();$('c').value='';
+  $('r').textContent=r.ok?'Listo: conectado a @'+j.usuario+'.':j.error;}catch{$('r').textContent='No se pudo conectar. Probá de nuevo.'}$('b').disabled=false;});
+</script></body></html>

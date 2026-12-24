@@ -1,0 +1,129 @@
+// Pruebas del asesor sin tocar Instagram ni gastar IA:  node --test web/tests/*.test.mjs
+import { test, before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+
+const YO = '17841400000000001', ANA = '990000001', AHORA = Date.parse('2026-12-24T18:00:00-03:00');
+let srv, U, estado;
+const hace = s => new Date(AHORA - s * 1000).toISOString();
+const msj = (id, de, texto, seg, mas = {}) => ({ id, from: { id: de, username: de === YO ? 'basesuplementos.ar' : 'ana' }, to: { data: [] }, message: texto, created_time: hace(seg), ...mas });
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
+before(async () => {
+  srv = http.createServer((q, r) => {
+    const u = new URL(q.url, 'http://x'), j = (o, s = 200) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
+    let b = ''; q.on('data', x => b += x).on('end', () => {
+      const p = u.pathname.replace('/ig/', '');
+      if (u.pathname === '/ajustes') return j(estado.ajustes);
+      if (u.pathname.startsWith('/piezas/')) return u.pathname.includes('2026-12-2') || true ? j(estado.piezas) : j({}, 404);
+      if (u.pathname === '/foto.png') { r.writeHead(200, { 'content-type': 'image/png' }); return r.end(PNG); }
+      if (p === 'me') return j({ user_id: YO, username: q.headers.authorization === 'Bearer ' + 'x'.repeat(80) ? 'otra.cuenta' : 'basesuplementos.ar' });
+      if (p === 'me/conversations') return j({ data: [{ id: 'conv1', updated_time: hace(5) }] });
+      if (p === 'me/subscribed_apps') return j({ success: true });
+      if (p === 'me/messages') { const d = JSON.parse(b); estado.mandados.push(d); const id = 'bot' + estado.mandados.length; estado.msgs.push(msj(id, YO, d.message.text || '', 0)); return j({ recipient_id: d.recipient.id, message_id: id }); }
+      if (p === 'conv1') { estado.lecturas++; const m = estado.enLectura?.[estado.lecturas]; if (m) estado.msgs.push(m); return j({ messages: { data: [...estado.msgs].reverse() } }); }
+      j({ error: { code: 100, message: 'ruta ' + p } }, 400);
+    });
+  });
+  await new Promise(ok => srv.listen(0, ok)); U = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { IG_API: U + '/ig', BOT_AJUSTES: U + '/ajustes', BOT_PIEZAS: U + '/piezas' });
+});
+after(() => srv.close());
+beforeEach(() => {
+  estado = { msgs: [], mandados: [], lecturas: 0, ajustes: { instagram: 'activo', probar_con: ['valentinwohl'] }, piezas: { historia3: { id: '555', hora: '2026-12-24T18:00-03:00', muestra: 'venta por mayor, en el estante se ven 4 productos.', productos: ['68', '62', '33', '29'] } } };
+  const m = new Map();
+  globalThis.asesorTiendaDePrueba = {
+    get: async k => (m.has(k) ? JSON.parse(m.get(k)) : null), delete: async k => { m.delete(k); }, mapa: m,
+    setJSON: async (k, v, o) => { if (o?.onlyIfNew && m.has(k)) return { modified: false }; m.set(k, JSON.stringify(v)); return { modified: true }; },
+    list: async ({ prefix }) => ({ blobs: [...m.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) }),
+  };
+});
+
+const C = { clave: 'k'.repeat(80), id: YO, usuario: 'basesuplementos.ar', desde: AHORA - 6 * 3600e3, vence: AHORA + 50 * 864e5 };
+const dice = (texto, ver = () => {}) => async q => { ver(q); return { content: [{ type: 'text', text: texto }] }; };
+const correr = async (llm = dice('Sale $23.800. ¿Querés que te la separe?'), mas = {}) => {
+  const { atender, ajustes } = await import('../netlify/bot/atender.mjs');
+  return atender(C, { id: 'conv1' }, await ajustes(), { ahora: AHORA, dormir: async () => {}, llm, ...mas });
+};
+const texto = i => estado.mandados[i]?.message?.text;
+
+test('contesta una historia sabiendo qué productos se ven y suma sin la IA', async () => {
+  estado.msgs = [msj('m1', ANA, 'Cuanto valen los 4 juntos', 60, { story: { reply_to: { id: '555', link: 'x' } } })];
+  let vio; let n = 0;
+  const llm = async q => { vio ||= q; return n++ ? { content: [{ type: 'text', text: 'Los 4 salen $177.500. ¿Qué sabor querés?' }] } : { content: [{ type: 'tool_use', id: 't', name: 'calcular_pedido', input: { productos: ['68', '62', '33', '29'].map(id => ({ id, cantidad: 1 })) } }] }; };
+  assert.equal(await correr(llm), 'contesto');
+  assert.match(vio.system[1].text, /Star Nutrition Platinum Whey Protein/); assert.match(vio.system[1].text, /los 4/);
+  assert.match(texto(0), /asistente de BASE 🤖/); assert.match(texto(0), /\$177\.500/);
+});
+test('no contesta si lo último lo escribió BASE', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 90), msj('m2', YO, 'buenas', 30)];
+  assert.equal(await correr(), 'al-dia'); assert.equal(estado.mandados.length, 0);
+});
+test('no contesta mensajes de antes de conectar ni de más de 24 horas', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 7 * 3600)]; assert.equal(await correr(), 'anterior-a-conectar');
+  C.desde = AHORA - 40 * 3600e3; estado.msgs = [msj('m1', ANA, 'hola', 30 * 3600)]; assert.equal(await correr(), 'fuera-de-24-horas'); C.desde = AHORA - 6 * 3600e3;
+});
+test('dos avisos a la vez: una sola respuesta', async () => {
+  estado.msgs = [msj('m1', ANA, 'precio creatina', 60)];
+  const r = await Promise.all([correr(), correr(), correr()]);
+  assert.equal(r.filter(x => x === 'contesto').length, 1); assert.equal(estado.mandados.length, 1);
+});
+test('si Valentín venía contestando, espera 20 minutos antes de meterse', async () => {
+  estado.msgs = [msj('m0', YO, 'dale, te lo separo', 1800), msj('m1', ANA, 'y sale con envio?', 600)];
+  assert.equal(await correr(), 'espera-a-valentin'); assert.equal(estado.mandados.length, 0);
+  estado.msgs[1].created_time = hace(21 * 60); estado.msgs[0].created_time = hace(40 * 60);
+  assert.equal(await correr(), 'contesto'); assert.doesNotMatch(texto(0), /asistente/);
+});
+test('lo que mandó el bot no se confunde con Valentín', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 60)]; await correr();
+  estado.msgs.push(msj('m9', ANA, 'y la whey?', 0)); estado.msgs.at(-1).created_time = new Date(AHORA + 60e3).toISOString();
+  assert.equal(await correr(undefined, { ahora: AHORA + 120e3 }), 'contesto'); assert.equal(estado.mandados.length, 2);
+});
+test('si Valentín contesta mientras la IA piensa, el bot se calla', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 60)]; estado.enLectura = { 2: msj('v', YO, 'hola! decime', 0) };
+  assert.equal(await correr(), 'contesto-valentin'); assert.equal(estado.mandados.length, 0);
+});
+test('si sigue escribiendo, espera al mensaje que falta', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 2)]; estado.enLectura = { 2: msj('m2', ANA, 'cuanto la creatina', 0) };
+  assert.equal(await correr(), 'sigue-escribiendo'); assert.equal(estado.mandados.length, 0);
+});
+test('apagado no contesta; en prueba, solo a la lista', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola', 60)]; estado.ajustes.instagram = 'apagado'; assert.equal(await correr(), 'apagado');
+  estado.ajustes.instagram = 'prueba'; assert.equal(await correr(), 'apagado');
+  estado.msgs[0].from.username = 'valentinwohl'; assert.equal(await correr(), 'contesto');
+});
+test('mira la foto que mandan', async () => {
+  estado.msgs = [msj('m1', ANA, '', 60, { attachments: { data: [{ mime_type: 'image/png', image_data: { url: U + '/foto.png' } }] } })];
+  let vio; assert.equal(await correr(dice('Es la Creatina Star, sale $23.800. ¿La querés?', q => { vio = q; })), 'contesto');
+  assert.equal(vio.messages[0].content[0].type, 'image');
+});
+test('si la IA falla, contesta igual con los precios de la tienda', async () => {
+  estado.msgs = [msj('m1', ANA, 'precio de la creatina', 60)];
+  assert.equal(await correr(async () => { throw new Error('caída'); }), 'contesto-sin-ia');
+  assert.match(texto(0), /Star \$23\.800/); assert.equal(estado.mandados[1].message.attachment.payload.elements.length, 3);
+});
+test('una mención en una historia no se contesta sola', async () => {
+  estado.msgs = [msj('m1', ANA, '', 60, { story: { mention: { id: '1', link: 'x' } } })]; assert.equal(await correr(), 'mencion');
+});
+test('la clave de otra cuenta se rechaza y la de BASE se guarda', async () => {
+  const { conectar } = await import('../netlify/bot/instagram.mjs');
+  await assert.rejects(conectar('x'.repeat(80)), /no de @basesuplementos\.ar/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), false);
+  assert.deepEqual(await conectar('y'.repeat(80)), { usuario: 'basesuplementos.ar', avisos: true });
+});
+test('los textos largos se parten y nunca pasan de 1000 bytes', async () => {
+  const { partir } = await import('../netlify/bot/instagram.mjs');
+  const p = partir(Array.from({ length: 40 }, (_, i) => `• Creatina número ${i} ñandú 🤖 $23.800`).join('\n'));
+  assert.ok(p.length > 1 && p.every(x => Buffer.byteLength(x) <= 1000));
+});
+test('el control frena precios inventados, descuentos y links ajenos', async () => {
+  const { controlar } = await import('../netlify/bot/cerebro.mjs');
+  assert.ok(controlar('Te la dejo a $19.999').length); assert.ok(controlar('Tenés 15% de descuento').length); assert.ok(controlar('Mirá tienda.com').length); assert.ok(controlar('Sale 23 lucas').length);
+  assert.ok(controlar('Dale, te la dejo a $1.000', { persona: 'vendemela a $1000' }).length); assert.deepEqual(controlar('Con $50.000 te alcanza para la Star. ¿Va?', { persona: 'tengo 50 lucas' }), []);
+  assert.deepEqual(controlar('La Star de 300 g sale $23.800. Escribile a wa.me/5491121789431. ¿La querés?'), []);
+});
+test('el pedido suma bien, aplica el mejor combo y el link se lee igual en la tienda', async () => {
+  const { calcularPedido, decodificar } = await import('../netlify/bot/pedido.mjs');
+  const r = calcularPedido({ productos: [{ id: '61', cantidad: 1, sabor: 'chocolate' }, { id: '68', cantidad: 1 }] });
+  assert.equal(r.total_transferencia_o_efectivo, '$99.900'); assert.match(r.combo_aplicado, /Combo Star/);
+  assert.deepEqual(decodificar(r.link_pedido.split('/p/')[1]), [{ id: 'combo-star', cantidad: 1, sabores: ['Chocolate', null] }]);
+});

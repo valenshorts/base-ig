@@ -1,6 +1,6 @@
 // Qué historia o posteo contesta la persona. Los números de Instagram y lo que muestra cada pieza están en
 // queue/AAAA-MM-DD/estado.json del repo (los escribe scripts/publicar.py al publicar).
-const RAW = 'https://raw.githubusercontent.com/valenshorts/base-ig/main/queue';
+const RAW = process.env.BOT_PIEZAS || 'https://raw.githubusercontent.com/valenshorts/base-ig/main/queue';
 const HORA = { historia1: '11:00', post1: '13:00', historia2: '15:00', historia3: '18:00', post2: '19:30', reel: '20:30', historia4: '21:30' };
 export const fechaArg = (t = Date.now()) => new Date(t - 3 * 3600e3).toISOString().slice(0, 10);
 
