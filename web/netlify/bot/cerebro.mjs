@@ -1,0 +1,151 @@
+// El asesor de BASE: recibe la charla, contesta con Claude y controla la respuesta antes de que salga.
+// Lo usan el chat de la web (functions/asesor.mjs) y los mensajes de Instagram (functions/ig-atender.mjs).
+import datos from './datos.json' with { type: 'json' };
+import { INSTRUCCIONES, HERRAMIENTAS } from './saber.mjs';
+import { calcularPedido, PRODUCTO, COMBO, ENVIOS, SITIO, WHATSAPP, pesos, nombreDe } from './pedido.mjs';
+import { claude, MODELO } from './ia.mjs';
+import { respaldo } from './respaldo.mjs';
+
+const MONTO = /\$\s?\d[\d.,]*/g;
+const num = s => Number(String(s).replace(/[^\d]/g, ''));
+const FIJOS = new Set([
+  ...datos.productos.flatMap(p => [p.transferencia, p.lista, ...(p.porciones ? [Math.round(p.transferencia / p.porciones)] : [])]),
+  ...datos.combos.flatMap(c => [c.transferencia, c.lista, c.separado, c.separado - c.transferencia]),
+  ...Object.values(ENVIOS).map(e => e.costo),
+]);
+const montosDe = s => (String(s).match(MONTO) || []).map(num);
+
+/** Qué tiene de malo un texto antes de mandarlo. Lista vacía = puede salir. */
+export function controlar(texto, { montos = new Set(), links = new Set(), persona = '' } = {}) {
+  const f = [];
+  const t = String(texto || '');
+  if (!t.trim()) return ['la respuesta está vacía'];
+  const dijo = new Set((String(persona).match(/\d[\d.]*/g) || []).flatMap(x => [num(x), num(x) * 1000]));
+  for (const m of montosDe(t)) if (!FIJOS.has(m) && !montos.has(m) && !dijo.has(m)) f.push(`el monto ${pesos(m)} no sale del catálogo ni de calcular_pedido`);
+  if (/\b\d+([.,]\d+)?\s?(lucas|luca|k|mil pesos)\b/i.test(t)) f.push('escribí los precios completos, por ejemplo $23.800');
+  if (/gracias|excelente elecci|con gusto|estimad[oa]/i.test(t)) f.push('usa una palabra prohibida (gracias, excelente elección, con gusto, estimado)');
+  if (/más vendid|en stock|hay stock|tenemos stock|garantiz/i.test(t)) f.push('promete stock, garantía o «más vendido», y no hay datos de eso');
+  for (const m of t.matchAll(/(\d+)\s?%\s?(?:off|de descuento|menos|de rebaja)/gi)) if (Number(m[1]) !== 10) f.push(`promete un ${m[1]}% de descuento que no existe`);
+  for (const u of t.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|ar|app|me|net|org|io)(?:\/[^\s)]*)?/gi) || []) {
+    const x = u.replace(/^https?:\/\//, '').replace(/[.,;:!?]+$/, '');
+    if (x === WHATSAPP || x === SITIO || x === SITIO + '/ig' || links.has(x)) continue;
+    f.push(x.startsWith(SITIO + '/p/') ? `el link ${x} no lo armó calcular_pedido` : `el link ${x} no es de BASE`);
+  }
+  if (new TextEncoder().encode(t).length > 990) f.push('es demasiado largo: máximo 900 caracteres');
+  return f;
+}
+
+const plano = t => String(t).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').replace(/\s*—\s*/g, ', ').replace(/\n{3,}/g, '\n\n').trim();
+
+/** Junta mensajes seguidos de la misma persona (la API pide que se alternen) y arranca siempre con la persona. */
+export function armarCharla(mensajes) {
+  const r = [];
+  for (const m of mensajes) {
+    const role = m.de === 'persona' ? 'user' : 'assistant';
+    const c = [];
+    if (m.imagen && role === 'user') c.push({ type: 'image', source: m.imagen });
+    if (String(m.texto || '').trim()) c.push({ type: 'text', text: String(m.texto).slice(0, 1500) });
+    if (!c.length) continue;
+    const ult = r.at(-1);
+    if (ult?.role === role) ult.content.push(...c); else r.push({ role, content: c });
+  }
+  while (r.length && r[0].role === 'assistant') r[0] = { role: 'user', content: [{ type: 'text', text: '(BASE escribió primero: ' + r[0].content.map(x => x.text || '').join(' ').slice(0, 300) + ')' }] };
+  // dos «user» seguidos después del ajuste anterior
+  for (let i = r.length - 1; i > 0; i--) if (r[i].role === r[i - 1].role) { r[i - 1].content.push(...r[i].content); r.splice(i, 1); }
+  return r;
+}
+
+export function describirContexto(c = {}) {
+  const l = ['# Este mensaje'];
+  l.push(c.canal === 'web' ? 'Te escriben desde el chat de la tienda web.' : 'Te escriben por mensaje privado de Instagram.');
+  l.push(c.primero ? 'Es el primer mensaje de la charla: presentate como dice arriba.' : 'La charla ya empezó: no saludes ni te presentes de nuevo.');
+  if (c.ahora) l.push(`Ahora es ${c.ahora} (hora de Argentina).`);
+  if (c.pieza) {
+    l.push(`La persona contesta ${c.pieza.tipo === 'historia' ? 'esta historia' : 'este posteo'} de BASE${c.pieza.cuando ? ` (${c.pieza.cuando})` : ''}: ${c.pieza.muestra}`);
+    const ids = (c.pieza.productos || []).filter(i => PRODUCTO[i] || COMBO[i]);
+    if (ids.length) l.push(`Productos que se ven: ${ids.map(i => `${nombreDe(i)} [${i}], ${pesos((PRODUCTO[i] || COMBO[i]).transferencia)}`).join(' · ')}. Si habla de «esto», «ese», «todos» o «los ${ids.length}», son estos: contestá sobre ellos.`);
+  } else if (c.piezaDesconocida) l.push('La persona contesta una historia de BASE, pero no sabés cuál. Si hace falta, preguntale qué producto era.');
+  return l.join('\n');
+}
+
+export async function responder({ mensajes, contexto = {}, llm = claude, modelo = MODELO, esfuerzo }) {
+  const ultimo = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
+  const persona = mensajes.filter(m => m.de === 'persona').map(m => m.texto).join('\n');
+  const montos = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => montosDe(m.texto)));
+  const links = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => String(m.texto).match(new RegExp(SITIO.replaceAll('.', '\\.') + '/p/[\\w-]+', 'g')) || []));
+  const system = [
+    { type: 'text', text: INSTRUCCIONES, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: describirContexto(contexto) },
+  ];
+  const charla = armarCharla(mensajes);
+  const r = { texto: '', tarjetas: [], pedido: null, pasar: null, creditos: 0, vueltas: 0, modelo, fallas: [] };
+  try {
+    let correcciones = 0;
+    for (r.vueltas = 1; r.vueltas <= 6; r.vueltas++) {
+      const j = await llm({ system, messages: charla, tools: HERRAMIENTAS, modelo, esfuerzo });
+      r.creditos += j.creditos || 0;
+      const usos = (j.content || []).filter(b => b.type === 'tool_use');
+      const texto = plano((j.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim());
+      if (usos.length) {
+        charla.push({ role: 'assistant', content: j.content });
+        charla.push({ role: 'user', content: usos.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(usar(u, r, montos, links)) })) });
+        if (texto) r.borrador = texto; // a veces contesta y usa la herramienta en el mismo turno
+        continue;
+      }
+      const final = texto || r.borrador || '';
+      const malas = controlar(final, { montos, links, persona });
+      if (!malas.length) { r.texto = presentar(final, contexto); break; }
+      r.fallas.push(...malas);
+      if (++correcciones > 2) throw new Error('no pasó el control: ' + malas.join('; '));
+      charla.push({ role: 'assistant', content: j.content?.length ? j.content : [{ type: 'text', text: final || '…' }] });
+      charla.push({ role: 'user', content: [{ type: 'text', text: `[Control automático de BASE, no es la persona] Tu respuesta no salió porque ${malas.join('; ')}. Escribila de nuevo, completa y corregida, sin mencionar este control.` }] });
+    }
+    if (!r.texto) throw new Error('se quedó sin respuesta');
+  } catch (e) {
+    const b = respaldo(ultimo, contexto.primero);
+    return { ...r, texto: b.texto, tarjetas: b.tarjetas, respaldo: true, error: String(e?.message || e).slice(0, 300) };
+  }
+  delete r.borrador;
+  return r;
+}
+
+function usar(u, r, montos, links) {
+  const i = u.input || {};
+  if (u.name === 'calcular_pedido') {
+    const { _lineas, ...x } = calcularPedido(i);
+    if (_lineas) {
+      montosDe(JSON.stringify(x)).forEach(m => montos.add(m));
+      links.add(x.link_pedido);
+      r.pedido = { link: x.link_pedido, total: x.total_transferencia_o_efectivo, lineas: _lineas };
+    }
+    return x;
+  }
+  if (u.name === 'mostrar_productos') {
+    const ids = [...new Set((i.ids || []).map(String))].filter(x => PRODUCTO[x] || COMBO[x]).slice(0, 5);
+    r.tarjetas = ids;
+    return ids.length ? { ok: 'Las tarjetas salen debajo de tu mensaje. Ahora escribí el mensaje.' } : { error: 'Esos ids no existen.' };
+  }
+  if (u.name === 'pasar_a_valentin') {
+    r.pasar = { motivo: String(i.motivo || 'dato_que_no_se'), resumen: String(i.resumen || '').slice(0, 300) };
+    return { ok: `Valentín queda avisado. Ahora contestale a la persona: decile que lo ve Valentín y dejale el WhatsApp ${WHATSAPP}.` };
+  }
+  return { error: 'Esa herramienta no existe.' };
+}
+
+// Transparencia: en el primer mensaje siempre se dice que contesta un asistente.
+function presentar(t, c) {
+  if (!c.primero || /asistente/i.test(t)) return t;
+  return `¡Buenas! Soy el asistente de BASE 🤖 ${t.replace(/^¡?\s*(buenas|hola)[^\w¿¡]*\s*/i, '')}`;
+}
+
+/** Datos de una tarjeta para mostrar en el chat de la web o en Instagram. */
+export function tarjeta(id) {
+  const c = COMBO[id], p = PRODUCTO[id];
+  if (!c && !p) return null;
+  return {
+    id, titulo: c ? c.nombre : `${p.nombre} ${p.marca}`, detalle: c ? 'Combo' : p.presentacion,
+    precio: pesos((c || p).transferencia), lista: pesos((c || p).lista),
+    foto: `https://${SITIO}/fotos/${c ? c.foto : p.fotos[0]}`,
+    link: `https://${SITIO}/p/${c ? { 'combo-star': 'cs', 'combo-ena': 'ce', 'combo-gold': 'cg', 'combo-2x-creatina': 'cc' }[id] : id}`,
+  };
+}

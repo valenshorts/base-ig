@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Asesor BASE</title>
+<meta name="description" content="Preguntale al asesor de BASE Suplementos: precios, combos y qué te conviene.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" type="image/png" sizes="64x64" href="/fotos/icono-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--negro:#0B0B0C;--panel:#151517;--linea:#2a2a2d;--lima:#C6F432;--lima2:#8FB31E;--blanco:#fff;--gris:#a5a5aa}
+html,body{height:100%}
+body{background:var(--negro);color:var(--blanco);font:500 15px/1.45 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+.app{height:100dvh;max-width:720px;margin:0 auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid var(--linea)}
+.logo{width:40px;height:40px;background:var(--lima);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;flex:none}
+.logo i{width:18px;height:5px;background:var(--negro)}
+header h1{font:400 18px/1.1 "Archivo Black",Montserrat,sans-serif;letter-spacing:.01em}
+header p{font-size:12px;color:var(--gris);margin-top:3px}
+header a{margin-left:auto;font-weight:700;font-size:12px;text-decoration:none;border:1px solid var(--linea);padding:9px 12px;white-space:nowrap}
+header a:hover{border-color:var(--lima);color:var(--lima)}
+.historias{border-bottom:1px solid var(--linea);padding:12px 0 12px;background:#0f0f11}
+.historias p{font-size:12px;color:var(--gris);padding:0 16px 8px}
+.tira{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira button{flex:none;width:66px;text-align:center;font-size:10.5px;font-weight:600;color:var(--gris)}
+.tira button img{width:66px;height:100px;object-fit:cover;display:block;margin-bottom:5px;border:2px solid var(--linea)}
+.tira button[aria-pressed=true]{color:var(--lima)}
+.tira button[aria-pressed=true] img{border-color:var(--lima)}
+main{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.m{max-width:84%;padding:11px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.base{align-self:flex-start;background:var(--panel);border-left:3px solid var(--lima)}
+.yo{align-self:flex-end;background:var(--lima);color:var(--negro);font-weight:600}
+.base a{color:var(--lima);font-weight:700}
+.cita{align-self:flex-end;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--gris);text-align:right}
+.cita img{width:46px;height:72px;object-fit:cover;border:1px solid var(--linea)}
+.fila{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;flex:none}
+.fila::-webkit-scrollbar{display:none}
+.t{flex:none;width:156px;background:var(--panel);border:1px solid var(--linea);display:flex;flex-direction:column;text-decoration:none}
+.t .f{background:#fff;height:128px;display:flex;align-items:center;justify-content:center;padding:10px}
+.t .f img{max-width:100%;max-height:100%;object-fit:contain}
+.t .d{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.t b{font-size:12.5px;line-height:1.25;font-weight:700}
+.t small{font-size:11px;color:var(--gris)}
+.t strong{font:400 19px/1 "Archivo Black",Montserrat,sans-serif;color:var(--lima);margin-top:auto;padding-top:8px}
+.t em{font-style:normal;font-size:10.5px;color:var(--gris)}
+.t span{margin-top:8px;background:var(--lima);color:var(--negro);font-weight:800;font-size:12px;text-align:center;padding:9px 6px}
+.pedido{align-self:flex-start;background:var(--lima);color:var(--negro);padding:13px 15px;text-decoration:none;display:flex;align-items:center;gap:18px;font-weight:800}
+.pedido b{font:400 21px/1 "Archivo Black",Montserrat,sans-serif;display:block}
+.pedido small{font-weight:600;font-size:11.5px}
+.pedido span{font-size:13px;margin-left:auto;white-space:nowrap}
+.puntos{display:flex;gap:5px;padding:15px 14px}
+.puntos i{width:7px;height:7px;background:var(--lima);animation:p 1s infinite}
+.puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}
+@keyframes p{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.puntos i{animation:none;opacity:.6}}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ideas button{border:1px solid var(--linea);padding:10px 13px;font-size:13px;font-weight:600;text-align:left}
+.ideas button:hover{border-color:var(--lima);color:var(--lima)}
+form{display:flex;gap:8px;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--linea);align-items:flex-end}
+textarea{flex:1;background:var(--panel);border:1px solid var(--linea);color:#fff;font:500 16px/1.35 Montserrat,sans-serif;padding:12px 13px;resize:none;max-height:120px;min-width:0}
+textarea::placeholder{color:#77777d}
+textarea:focus{outline:none;border-color:var(--lima)}
+form button{background:var(--lima);color:var(--negro);font-weight:800;padding:0 18px;height:47px;flex:none}
+form button:disabled{opacity:.4;cursor:default}
+.legal{font-size:9.5px;color:#77777d;text-align:center;padding:0 16px 8px;letter-spacing:.02em}
+.tec{align-self:flex-start;font:500 11px/1.4 ui-monospace,monospace;color:#77777d}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true"><i></i></div>
+    <div><h1>Asesor BASE</h1><p>Contesta con IA</p></div>
+    <a href="/">Ir a la tienda</a>
+  </header>
+  <section class="historias" id="historias" hidden>
+    <p>Elegí una historia y contestala, como en Instagram:</p>
+    <div class="tira" id="tira"></div>
+  </section>
+  <main id="chat" aria-live="polite"></main>
+  <form id="f">
+    <textarea id="t" rows="1" maxlength="800" placeholder="Escribí tu pregunta" aria-label="Tu mensaje" enterkeyhint="send"></textarea>
+    <button id="b" type="submit">Enviar</button>
+  </form>
+  <p class="legal">SUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.</p>
+</div>
+<script>
+const $ = i => document.getElementById(i), chat = $('chat'), prueba = new URLSearchParams(location.search).has('prueba');
+const K = prueba ? 'base_asesor_prueba' : 'base_asesor';
+let charla = []; try { charla = JSON.parse(sessionStorage.getItem(K) || '[]'); } catch {}
+const guardar = () => { try { sessionStorage.setItem(K, JSON.stringify(charla.slice(-40))); } catch {} };
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let piezas = [], elegida = null, ocupado = false;
+
+// Los links de BASE se pueden tocar; el resto del texto entra como texto, nunca como HTML.
+function conLinks(e, texto) {
+  const re = /((?:basesuplementos\.netlify\.app|wa\.me)(?:\/[\w./-]*[\w-])?)/g; let i = 0, m;
+  while ((m = re.exec(texto))) { e.append(texto.slice(i, m.index)); const a = el('a', '', m[1]); a.href = 'https://' + m[1]; a.target = '_blank'; a.rel = 'noopener'; e.append(a); i = m.index + m[1].length; }
+  e.append(texto.slice(i)); return e;
+}
+function pintar(m) {
+  if (m.de === 'persona') {
+    if (m.foto) { const c = el('div', 'cita'); c.append(el('span', '', 'Contestaste\nesta historia')); const i = el('img'); i.src = m.foto; i.alt = ''; c.append(i); chat.append(c); }
+    chat.append(el('div', 'm yo', m.texto)); return;
+  }
+  chat.append(conLinks(el('div', 'm base'), m.texto));
+  if (m.tarjetas?.length) {
+    const f = el('div', 'fila');
+    for (const t of m.tarjetas) {
+      const a = el('a', 't'); a.href = t.link.replace('https://basesuplementos.netlify.app/p/', '/?pedido='); 
+      const v = el('div', 'f'), i = el('img'); i.src = t.foto.replace('https://basesuplementos.netlify.app', ''); i.alt = t.titulo; i.loading = 'lazy'; v.append(i);
+      const d = el('div', 'd'); d.append(el('b', '', t.titulo), el('small', '', t.detalle), el('strong', '', t.precio), el('em', '', 'transferencia o efectivo'), el('span', '', 'Lo quiero')); a.append(v, d); f.append(a);
+    }
+    chat.append(f);
+  }
+  if (m.pedido) { const a = el('a', 'pedido'); a.href = m.pedido.link.replace('https://basesuplementos.netlify.app/p/', '/?pedido='); const d = el('div'); d.append(el('b', '', m.pedido.total), el('small', '', 'por transferencia o efectivo')); a.append(d, el('span', '', 'Ver mi pedido')); chat.append(a); }
+  if (m.tec) chat.append(el('div', 'tec', m.tec));
+}
+const abajo = () => requestAnimationFrame(() => chat.scrollTo({ top: chat.scrollHeight, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
+const IDEAS = ['¿Cuánto sale la creatina?', 'Tengo $50.000, ¿qué me conviene?', '¿Hacen envíos a Córdoba?', '¿Cómo se toma la creatina?'];
+function inicio() {
+  chat.replaceChildren();
+  if (!charla.length) {
+    chat.append(el('div', 'm base', prueba ? 'Escribime como si fueras un cliente. También podés elegir una historia de arriba y contestarla.' : '¡Buenas! Soy el asesor de BASE. Preguntame por precios, combos o qué te conviene.'));
+    const c = el('div', 'ideas'); for (const t of IDEAS) { const b = el('button', '', t); b.type = 'button'; b.onclick = () => enviar(t); c.append(b); } chat.append(c);
+  } else charla.forEach(pintar);
+  abajo();
+}
+async function enviar(texto) {
+  texto = texto.trim(); if (!texto || ocupado) return;
+  ocupado = true; $('b').disabled = true;
+  chat.querySelector('.ideas')?.remove(); if (!charla.length) chat.replaceChildren();
+  const p = elegida; const m = { de: 'persona', texto, ...(p ? { foto: p.imagen, pieza: p.clave } : {}) }; charla.push(m); pintar(m); elegir(null);
+  const d = el('div', 'm base puntos'); d.append(el('i'), el('i'), el('i')); chat.append(d); abajo();
+  try {
+    const r = await fetch('/api/asesor', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mensajes: charla.map(({ de, texto }) => ({ de, texto })), pieza: charla.findLast(x => x.pieza)?.pieza, prueba }) });
+    if (r.status === 429) throw new Error('Son muchos mensajes seguidos. Esperá un minuto y probá de nuevo.');
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'No pude contestar.');
+    const q = { de: 'base', texto: j.texto, tarjetas: j.tarjetas, pedido: j.pedido, ...(j.prueba ? { tec: `${j.prueba.respaldo ? 'sin IA: ' + (j.prueba.error || '') : j.prueba.creditos + ' créditos'}${j.prueba.pasar ? ' · le avisa a Valentín (' + j.prueba.pasar.motivo + ')' : ''}` } : {}) };
+    charla.push(q); d.remove(); pintar(q); guardar();
+  } catch (e) {
+    charla.pop(); d.remove();
+    const x = conLinks(el('div', 'm base'), (/Failed|fetch|JSON/i.test(e.message) ? 'No pude contestar ahora.' : e.message) + ' También podés escribir por WhatsApp: wa.me/5491121789431'); chat.append(x); $('t').value = texto;
+  }
+  ocupado = false; $('b').disabled = false; abajo();
+}
+function cuando(f) {
+  const h = new Date(Date.now() - 3 * 36e5), d = n => new Date(h - n * 864e5).toISOString().slice(0, 10);
+  return f === d(0) ? 'hoy' : f === d(1) ? 'ayer' : f.slice(8) + '/' + f.slice(5, 7);
+}
+function elegir(p) {
+  elegida = p; [...$('tira').children].forEach((b, i) => b.setAttribute('aria-pressed', piezas[i] === p));
+  $('t').placeholder = p ? 'Contestá la historia' : 'Escribí tu pregunta'; if (p) $('t').focus();
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); const v = $('t').value; $('t').value = ''; $('t').style.height = 'auto'; enviar(v); });
+$('t').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('f').requestSubmit(); } });
+$('t').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 2 + 'px'; });
+inicio();
+if (prueba) fetch('/api/asesor').then(r => r.json()).then(j => {
+  piezas = (j.piezas || []).filter(p => p.tipo === 'historia'); if (!piezas.length) return;
+  for (const p of piezas) { const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); const i = el('img'); i.src = p.imagen; i.alt = p.muestra; i.onerror = () => { b.remove(); piezas = piezas.filter(x => x !== p); }; b.append(i, cuando(p.clave.slice(0, 10)) + ' ' + p.cuando.slice(-5)); b.onclick = () => elegir(elegida === p ? null : p); $('tira').append(b); }
+  $('historias').hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>

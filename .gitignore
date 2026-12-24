@@ -2,3 +2,5 @@
 __pycache__/
 kit/_tmp_*
 out/
+web/node_modules/
+web/.netlify/

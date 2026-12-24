@@ -1,0 +1,20 @@
+{
+ "2": {"porciones": 60, "gramos": 5},
+ "3": {"porciones": 100, "gramos": 5},
+ "4": {"porciones": 200, "gramos": 5},
+ "24": {"porciones": 30, "gramos": null},
+ "33": {"porciones": 40, "gramos": 5},
+ "34": {"porciones": 60, "gramos": 5},
+ "35": {"porciones": 200, "gramos": 5},
+ "61": {"porciones": 30, "gramos": 25},
+ "62": {"porciones": 30, "gramos": 25},
+ "64": {"porciones": 30, "gramos": 25},
+ "68": {"porciones": 60, "gramos": 5},
+ "71": {"porciones": 20, "gramos": null},
+ "78": {"porciones": 30, "gramos": null},
+ "82": {"porciones": 25, "gramos": 20},
+ "83": {"porciones": 60, "gramos": 5},
+ "84": {"porciones": 45, "gramos": 5},
+ "104": {"porciones": 93, "gramos": 3},
+ "105": {"porciones": 10, "gramos": 24}
+}
