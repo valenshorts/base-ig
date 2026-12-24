@@ -20,6 +20,8 @@ before(async () => {
       if (p === 'me') return j({ user_id: YO, username: q.headers.authorization === 'Bearer ' + 'x'.repeat(80) ? 'otra.cuenta' : 'basesuplementos.ar' });
       if (p === 'me/conversations') return j({ data: [{ id: 'conv1', updated_time: hace(5) }] });
       if (p === 'me/subscribed_apps') return j({ success: true });
+      if (/^\d+\/replies$/.test(p)) { estado.publicos.push([p.split('/')[0], JSON.parse(b).message]); return j({ id: 'r1' }); }
+      if (p === '700001' || p === '700002') return j(estado.comentarios[p]);
       if (p === 'me/messages') { const d = JSON.parse(b); estado.mandados.push(d); const id = 'bot' + estado.mandados.length; estado.msgs.push(msj(id, YO, d.message.text || '', 0)); return j({ recipient_id: d.recipient.id, message_id: id }); }
       if (p === 'conv1') { estado.lecturas++; const m = estado.enLectura?.[estado.lecturas]; if (m) estado.msgs.push(m); return j({ messages: { data: [...estado.msgs].reverse() } }); }
       j({ error: { code: 100, message: 'ruta ' + p } }, 400);
@@ -30,7 +32,7 @@ before(async () => {
 });
 after(() => srv.close());
 beforeEach(() => {
-  estado = { msgs: [], mandados: [], lecturas: 0, ajustes: { instagram: 'activo', probar_con: ['valentinwohl'] }, piezas: { historia3: { id: '555', hora: '2026-12-24T18:00-03:00', muestra: 'venta por mayor, en el estante se ven 4 productos.', productos: ['68', '62', '33', '29'] } } };
+  estado = { publicos: [], comentarios: {}, msgs: [], mandados: [], lecturas: 0, ajustes: { instagram: 'activo', probar_con: ['valentinwohl'] }, piezas: { historia3: { id: '555', hora: '2026-12-24T18:00-03:00', muestra: 'venta por mayor, en el estante se ven 4 productos.', productos: ['68', '62', '33', '29'] }, reel: { id: '888', hora: '2026-12-23T20:30-03:00', muestra: 'un capítulo de la serie.', productos: ['61'] } } };
   const m = new Map();
   globalThis.asesorTiendaDePrueba = {
     get: async k => (m.has(k) ? JSON.parse(m.get(k)) : null), delete: async k => { m.delete(k); }, mapa: m,
@@ -167,4 +169,29 @@ test('sin IA, a un chiste no se le contesta con una lista de precios: lo ve Vale
   const { respaldo } = await import('../netlify/bot/respaldo.mjs');
   const r = respaldo('jajaja me mató el video del shaker', true);
   assert.doesNotMatch(r.texto, /\$/); assert.match(r.texto, /Valentín/); assert.equal(r.pasar.motivo, 'dato_que_no_se');
+});
+test('un comentario que pregunta el precio recibe un privado y una respuesta en público; un chiste, nada', async () => {
+  const { atenderComentario, quiereComprar } = await import('../netlify/bot/comentarios.mjs'); const { ajustes } = await import('../netlify/bot/atender.mjs');
+  const com = (id, text) => ({ id, text, timestamp: hace(60), username: 'ana', from: { id: ANA, username: 'ana' }, media: { id: '888' } });
+  estado.comentarios = { 700001: com('700001', 'cuanto sale la whey?'), 700002: com('700002', 'jajaja soy yo') };
+  let vio; const llm = async q => { vio = q; return { content: [{ type: 'text', text: 'La Star de 2 lb sale $81.900 por transferencia o efectivo. ¿Qué sabor te gusta?' }] }; };
+  assert.equal(await atenderComentario(C, '700001', await ajustes(), { ahora: AHORA, llm }), 'apagado', 'nace apagado');
+  estado.ajustes.comentarios = 'activo'; const aj = await ajustes();
+  assert.equal(await atenderComentario(C, '700001', aj, { ahora: AHORA, llm }), 'contesto');
+  assert.equal(estado.mandados[0].recipient.comment_id, '700001'); assert.match(texto(0), /asistente de BASE 🤖.*\$81\.900/s); assert.match(vio.system[1].text, /comentó este video/);
+  assert.equal(estado.publicos.length, 1); assert.match(estado.publicos[0][1], /📩/);
+  assert.equal(await atenderComentario(C, '700001', aj, { ahora: AHORA, llm }), 'ya-contestado');
+  assert.equal(await atenderComentario(C, '700002', aj, { ahora: AHORA, llm }), 'charla'); assert.equal(estado.mandados.length, 1);
+  assert.equal(quiereComprar('ARAÑA!!', 'araña'), true); assert.equal(quiereComprar('que asco esa araña', ''), false);
+});
+test('si la charla ya empezó, no se vuelve a presentar', async () => {
+  estado.msgs = [msj('m0', ANA, 'hola', 600), msj('m1', YO, 'hola', 590), msj('m2', ANA, 'busco proteina', 60)];
+  asesorTiendaDePrueba.mapa.set('ig/chat/' + ANA, JSON.stringify({ enviados: ['m1'], textos: [], hoy: {} }));
+  assert.equal(await correr(dice('¡Buenas! Soy el asistente de BASE 🤖 la ENA de 907 g sale $66.900. ¿Entrenás?')), 'contesto');
+  assert.equal(texto(0), 'La ENA de 907 g sale $66.900. ¿Entrenás?');
+});
+test('al llegar al tope de créditos del mes contesta con textos fijos y avisa una sola vez', async () => {
+  const mes = 'mes/' + new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7); asesorTiendaDePrueba.mapa.set(mes, JSON.stringify({ creditos: 121 }));
+  estado.msgs = [msj('m1', ANA, 'precio de la creatina', 60)]; let uso = false;
+  assert.equal(await correr(async () => { uso = true; }), 'contesto-sin-ia'); assert.equal(uso, false); assert.ok(asesorTiendaDePrueba.mapa.has('avisos/ultimo/tope'));
 });

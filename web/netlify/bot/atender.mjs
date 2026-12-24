@@ -4,7 +4,7 @@ import { responder, tarjeta, tarjetaPedido } from './cerebro.mjs';
 import { respaldo } from './respaldo.mjs';
 import { esperarIA, claude } from './ia.mjs';
 import { transcribir } from './audio.mjs';
-import { tienda, anotar, deHoy, temaDe, horaArg } from './memoria.mjs';
+import { tienda, anotar, creditosDelMes, deHoy, temaDe, horaArg } from './memoria.mjs';
 import { buscarPieza, ultimasPublicaciones } from './piezas.mjs';
 import { avisar, avisarCada, TITULOS } from './avisos.mjs';
 import * as IG from './instagram.mjs';
@@ -14,7 +14,7 @@ const MIN = 60e3, HORA = 3600e3;
 
 /** auto/asesor.json del repo: prende, apaga o deja en prueba el bot sin volver a publicar la web. */
 export async function ajustes() {
-  const base = { instagram: 'apagado', probar_con: [], espera_segundos: 8, si_contesto_valentin_minutos: 20, tope_por_chat_por_dia: 15, tope_por_dia: 200 };
+  const base = { instagram: 'apagado', comentarios: 'apagado', probar_con: [], espera_segundos: 8, si_contesto_valentin_minutos: 20, tope_por_chat_por_dia: 15, tope_por_dia: 200, tope_creditos_mes: 120 };
   try {
     const r = await fetch(process.env.BOT_AJUSTES || AJUSTES, { signal: AbortSignal.timeout(5000) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -123,13 +123,15 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
 
   const gasto = await deHoy().catch(() => ({}));
-  const r = (gasto.ig_ia || 0) >= aj.tope_por_dia || (llm === claude && !(await esperarIA()))
+  const tope = (gasto.ig_ia || 0) >= aj.tope_por_dia || (await creditosDelMes()) >= aj.tope_creditos_mes;
+  if (tope) await avisarCada(24, 'tope', { titulo: 'El bot llegó a su tope de IA', cuerpo: 'Hasta que se renueve contesta con textos fijos. Si querés subirlo, decíselo a Claude.', url: '/avisos', marca: 'tope' }).catch(() => {});
+  const r = tope || (llm === claude && !(await esperarIA()))
     ? { ...respaldo(ultimos, primero), respaldo: true, creditos: 0, error: 'sin IA o tope del día' }
     : await responder({ mensajes, contexto, llm });
   if (r.error) console.error('asesor instagram:', r.error);
   // Si falló la IA, la revisión de los próximos minutos prueba de nuevo; recién a la tercera sale la respuesta fija
   const fallos = memo.fallos?.id === ult.id ? memo.fallos.n + 1 : 1;
-  if (r.respaldo && fallos < 3 && (gasto.ig_ia || 0) < aj.tope_por_dia) {
+  if (r.respaldo && fallos < 3 && !tope) {
     await s.setJSON(`ig/chat/${persona}`, { ...memo, fallos: { id: ult.id, n: fallos } });
     await s.delete(`ig/turno/${ult.id}`);
     return 'reintentar';

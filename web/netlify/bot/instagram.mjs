@@ -52,6 +52,13 @@ export const mandarTarjetas = (clave, persona, tarjetas) => api(clave, 'me/messa
   },
 });
 
+// Comentarios de posteos y reels
+export const comentario = (clave, id) => api(clave, id, { fields: 'id,text,timestamp,username,from,media{id}' });
+export const publicaciones = clave => api(clave, 'me/media', { fields: 'id,comments_count', limit: 8 }).then(j => j.data || []);
+export const comentariosDe = (clave, media) => api(clave, `${media}/comments`, { fields: 'id,timestamp', limit: 25 }).then(j => j.data || []);
+export const escribirPorComentario = (clave, id, texto) => api(clave, 'me/messages', { cuerpo: { recipient: { comment_id: id }, message: { text: texto } } });
+export const contestarComentario = (clave, id, texto) => api(clave, `${id}/replies`, { cuerpo: { message: texto } });
+
 /** Un texto de más de 1000 bytes no entra en un mensaje: se corta por renglones. */
 export function partir(texto, max = 950) {
   const largo = s => new TextEncoder().encode(s).length;
@@ -68,7 +75,8 @@ export async function conectar(clave) {
   await api(clave, 'me/conversations', { platform: 'instagram', limit: 1 });
   await tienda().setJSON('ig/conexion', { clave, usuario: yo.username, id: String(yo.user_id || yo.id), desde: Date.now(), vence: Date.now() + 59 * 864e5 });
   let avisos = true;
-  try { await api(clave, 'me/subscribed_apps', { cuerpo: { subscribed_fields: ['messages'] } }); } catch (e) { avisos = false; console.error('sin avisos al instante:', e.message); }
+  const pedir = campos => api(clave, 'me/subscribed_apps', { cuerpo: { subscribed_fields: campos } });
+  try { await pedir(['messages', 'comments']).catch(() => pedir(['messages'])); } catch (e) { avisos = false; console.error('sin avisos al instante:', e.message); }
   return { usuario: yo.username, avisos };
 }
 

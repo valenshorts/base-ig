@@ -17,15 +17,22 @@
 - `netlify/bot/cerebro.mjs`: contesta con Claude (AI Gateway de Netlify, sin claves; unos 0,1 créditos por respuesta) y
   revisa cada respuesta antes de mandarla: no sale ningún precio, link ni descuento que no esté en el catálogo.
 - `netlify/bot/pedido.mjs`: las sumas y el link del pedido (`/p/68x2-61b` abre la tienda con el carrito cargado).
+- `netlify/bot/piezas.mjs`: qué historia o posteo contesta la persona y qué productos se veían (sale de `queue/…/estado.json`).
 - `netlify/bot/atender.mjs`: cuándo contesta en Instagram. Si Valentín escribe a mano, el bot se calla 20 minutos en ese chat.
-- `netlify/bot/respaldo.mjs`: la respuesta sin IA, por si la IA falla o se acaban los créditos.
-- **Prender, apagar o probar sin publicar:** `auto/asesor.json` del repo (`apagado`, `prueba` o `activo`).
+  Si la IA falla, prueba dos veces más en los minutos siguientes antes de mandar la respuesta fija (`respaldo.mjs`).
+- `netlify/bot/avisos.mjs` + `/avisos`: notificación al celu de Valentín cuando el bot lo necesita, y un recordatorio a las 2 horas
+  si no contestó. El link privado aparece en `/conectar` después de pegar la clave.
+- `netlify/bot/comentarios.mjs`: si alguien comenta preguntando un precio, le escribe por privado. **Apagado** hasta el OK de Valentín.
+- **Prender, apagar o probar sin publicar:** `auto/asesor.json` del repo (`apagado`, `prueba` o `activo`, y los topes).
 - `/api/asesor/resumen`: cuántas consultas por día y de qué tema. Nunca se guarda lo que escribe la gente.
 - La clave de Instagram se carga una sola vez en `/conectar`, vive en Netlify Blobs y se renueva sola.
 - Pruebas: `node --test tests/*.test.mjs`.
 
 ## Netlify
-Sitio vinculado a este repo con **base directory `web`**. Solo publica cuando cambia algo de `web/`.
+Sitio vinculado a este repo con **base directory `web`**. Solo publica cuando lo que hay en `web/` es distinto de lo que está en
+vivo (`tools/hace_falta_publicar.sh` compara contra `/version.txt`).
+**Cuidar los créditos:** el plan gratis trae 300 por mes para todo y cada publicación gasta 15. Si se acaban, Netlify pausa la
+tienda. Juntar los cambios y publicar una sola vez. La IA tiene tope propio (`tope_creditos_mes`).
 Variables de entorno (Project configuration → Environment variables):
 - `MP_ACCESS_TOKEN`: Access Token de la app «BASE web» de Mercado Pago. Hoy tiene el de **prueba**.
 - `MP_MODO`: sin cargar = modo prueba (el pago online solo se ve entrando con `?prueba-mp`).

@@ -2,13 +2,14 @@
 import { conexion, conversaciones, renovar } from '../bot/instagram.mjs';
 import { ajustes, atender, limpiar, recordar } from '../bot/atender.mjs';
 import { avisarCada } from '../bot/avisos.mjs';
+import { revisarComentarios } from '../bot/comentarios.mjs';
 import { tienda } from '../bot/memoria.mjs';
 
 export default async () => {
   let c = await conexion();
   if (!c) return;
   const aj = await ajustes();
-  if (aj.instagram === 'apagado') return;
+  if (aj.instagram === 'apagado' && !['prueba', 'activo'].includes(aj.comentarios)) return;
   c = await renovar(c).catch(e => (console.error('renovar:', e.message), c));
   let recientes;
   try { recientes = (await conversaciones(c.clave)).filter(x => Date.now() - Date.parse(x.updated_time) < 23 * 3600e3); }
@@ -27,6 +28,7 @@ export default async () => {
     if (!['error', 'reintentar', 'espera-a-valentin', 'sigue-escribiendo', 'ya-lo-atiende-otro'].includes(r)) visto[conv.id] = marca;
   }
   if (JSON.stringify(visto) !== JSON.stringify(antes)) await s.setJSON('ig/visto', visto);
+  await revisarComentarios(c, aj).catch(e => console.error('comentarios:', e.message));
   await recordar(c).catch(e => console.error('recordar:', e.message));
   if (hecho.contesto || hecho.error) console.log('revisión:', JSON.stringify(hecho));
   if (new Date().getUTCHours() === 11 && new Date().getUTCMinutes() < 3) await limpiar().catch(() => {});

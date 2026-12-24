@@ -14,8 +14,14 @@ export async function anotar(suma) {
     else if (v) { d[c] ||= {}; d[c][v] = (d[c][v] || 0) + 1; }
   }
   await s.setJSON(k, d);
+  if (suma.creditos) {
+    const m = `mes/${fechaArg().slice(0, 7)}`, x = (await s.get(m, { type: 'json' }).catch(() => null)) || { creditos: 0 };
+    await s.setJSON(m, { creditos: Math.round((x.creditos + suma.creditos) * 1000) / 1000 });
+  }
   return d;
 }
+/** Créditos de Netlify que gastó la IA este mes. El plan gratis trae 300 para TODO y, si se acaban, Netlify pausa la tienda. */
+export const creditosDelMes = async () => (await tienda().get(`mes/${fechaArg().slice(0, 7)}`, { type: 'json' }).catch(() => null))?.creditos || 0;
 export async function deHoy() {
   return (await tienda().get(`dia/${fechaArg()}`, { type: 'json' }).catch(() => null)) || {};
 }

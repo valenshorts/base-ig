@@ -9,10 +9,12 @@ export default async (req) => {
     return new Response(ok ? u.searchParams.get('hub.challenge') || '' : 'ok', { status: 200, headers: { 'content-type': 'text/plain' } });
   }
   const d = await req.json().catch(() => ({}));
-  const personas = new Set();
+  const personas = new Set(), comentarios = new Set();
   for (const e of d.entry || []) for (const m of e.messaging || []) if (m.message && !m.message.is_echo && !m.message.is_deleted && /^\d{5,25}$/.test(m.sender?.id || '')) personas.add(m.sender.id);
-  const c = personas.size ? await conexion() : null;
-  if (c) await Promise.all([...personas].slice(0, 5).map(p => fetch(`${u.origin}/api/ig/atender`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-base': sena(c) }, body: JSON.stringify({ persona: p }) }).catch(e => console.error('aviso:', String(e)))));
+  for (const e of d.entry || []) for (const x of e.changes || []) if (x.field === 'comments' && /^\d{5,25}$/.test(x.value?.id || '')) comentarios.add(x.value.id);
+  const tareas = [...[...personas].map(persona => ({ persona })), ...[...comentarios].map(comentario => ({ comentario }))].slice(0, 6);
+  const c = tareas.length ? await conexion() : null;
+  if (c) await Promise.all(tareas.map(t => fetch(`${u.origin}/api/ig/atender`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-base': sena(c) }, body: JSON.stringify(t) }).catch(e => console.error('aviso:', String(e)))));
   return new Response('EVENT_RECEIVED');
 };
 export const config = { path: '/api/ig', rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

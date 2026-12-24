@@ -65,11 +65,14 @@ export function armarCharla(mensajes) {
 
 export function describirContexto(c = {}) {
   const l = ['# Este mensaje'];
-  l.push(c.canal === 'web' ? 'Te escriben desde el chat de la tienda web.' : 'Te escriben por mensaje privado de Instagram.');
+  l.push({
+    web: 'Te escriben desde el chat de la tienda web. Valentín no puede contestar por este chat: si hace falta una persona, en vez de «le paso el chat» decile que le escriba por WhatsApp.',
+    comentario: 'La persona comentó en público un posteo o video de BASE y vos le escribís por privado. Instagram te deja mandarle UN solo mensaje: contestá lo que preguntó con precio y link, y cerrá con una pregunta para que responda. No uses mostrar_productos.',
+  }[c.canal] || 'Te escriben por mensaje privado de Instagram.');
   l.push(c.primero ? 'Es el primer mensaje de la charla: presentate como dice arriba.' : 'La charla ya empezó: no saludes ni te presentes de nuevo.');
   if (c.ahora) l.push(`Ahora es ${c.ahora} (hora de Argentina).`);
   if (c.pieza) {
-    l.push(`La persona contesta ${c.pieza.tipo === 'historia' ? 'esta historia' : 'este posteo'} de BASE${c.pieza.cuando ? ` (${c.pieza.cuando})` : ''}: ${c.pieza.muestra}`);
+    l.push(`La persona ${c.canal === 'comentario' ? 'comentó' : 'contesta'} ${c.pieza.tipo === 'historia' ? 'esta historia' : c.pieza.tipo === 'reel' ? 'este video' : 'este posteo'} de BASE${c.pieza.cuando ? ` (${c.pieza.cuando})` : ''}: ${c.pieza.muestra}`);
     const ids = (c.pieza.productos || []).filter(i => PRODUCTO[i] || COMBO[i]);
     if (ids.length) l.push(`Productos que se ven: ${ids.map(i => `${nombreDe(i)} [${i}], ${pesos((PRODUCTO[i] || COMBO[i]).transferencia)}`).join(' · ')}. Si habla de «esto», «ese», «todos» o «los ${ids.length}», son estos: contestá sobre ellos.`);
   } else if (c.piezaDesconocida) l.push('La persona contesta una historia de BASE, pero no sabés cuál. Si hace falta, preguntale qué producto era.');
@@ -143,7 +146,8 @@ function usar(u, r, montos, links) {
 
 // Transparencia: en el primer mensaje siempre se dice que contesta un asistente.
 function presentar(t, c) {
-  if (!c.primero || /asistente|assistant/i.test(t)) return t;
+  if (!c.primero) return t.replace(/^¡?buenas!?\s*soy el asistente[^.!?¿¡🤖]{0,25}(🤖|[.!])?\s*/iu, '').replace(/^[a-záéíóú]/, x => x.toUpperCase()) || t;
+  if (/asistente|assistant/i.test(t)) return t;
   return `¡Buenas! Soy el asistente de BASE 🤖 ${t.replace(/^¡?\s*(buenas|hola)[^\w¿¡]*\s*/i, '')}`;
 }
 
