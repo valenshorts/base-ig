@@ -52,9 +52,12 @@ def historias():
         f = os.path.basename(d)
         if f < hoy or not os.path.exists(f'{d}/plan.json'): continue
         q = dict(P['dias'].get(f, {})); n = datetime.date.fromisoformat(f).toordinal()
-        if f >= R0['desde']:
-            for k in ('historia1', 'historia4'): q.setdefault(k, R0[k][n % len(R0[k])])
-        plan = json.load(open(f'{d}/plan.json', encoding='utf-8')); est = json.load(open(f'{d}/estado.json', encoding='utf-8')) if os.path.exists(f'{d}/estado.json') else {}; cambio = False
+        plan = json.load(open(f'{d}/plan.json', encoding='utf-8'))
+        if f >= R0['desde']:   # con 6 y 5 piezas se repetían cada 5 días: se alternan con la pregunta del día y el cierre en 3D (auto/educa3d.py)
+            wd = (n - 1) % 7; historieta = 'post1' in q; semana = (n - 1) // 7
+            if wd in (2, 5) or historieta: q.setdefault('historia1', R0['historia1'][(semana * 2 + (wd == 5)) % len(R0['historia1'])])   # los otros días, la pregunta anuncia el posteo de las 13:00
+            if n % 2 == 0: q.setdefault('historia4', R0['historia4'][n // 2 % len(R0['historia4'])])
+        est = json.load(open(f'{d}/estado.json', encoding='utf-8')) if os.path.exists(f'{d}/estado.json') else {}; cambio = False
         for it in plan['items']:
             z = q.get(it['id'])
             if not z or it['id'] in est or it.get('serie') == z: continue

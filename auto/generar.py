@@ -108,6 +108,11 @@ def visual_post2(el):
     return P.tiles([(f, '') for f in fotos], 1010, w, 440)
 
 
+def cuando(el):
+    """Dónde sale la respuesta de la pregunta del día."""
+    return 'a las 13:00 en el post' if el['post1']['tipo'] == 'educa' else 'en el reel de las 20:30'
+
+
 def render_dia(el, out):
     """Renderiza todas las imágenes del día en la carpeta out (la usa también scripts/revisar.py)."""
     os.makedirs(out, exist_ok=True)
@@ -133,8 +138,8 @@ def render_dia(el, out):
         r['post2'] = P.post_comparacion(*COMPARACIONES[p2['i']], f'{out}/post2')
     else:
         r['post2'] = P.post_destacado(p2.get('k') or el['producto_dia'], f'{out}/post2')
-    cuando = 'a las 13:00 en el post' if p1['tipo'] == 'educa' else 'en el reel de las 20:30'
-    r['historia1'] = F3.render_pregunta(t['id'], cuando, f'{out}/historia1') or P.h_pregunta(t, cuando, f'{out}/historia1')
+    sale = cuando(el)
+    r['historia1'] = F3.render_pregunta(t['id'], sale, f'{out}/historia1') or P.h_pregunta(t, sale, f'{out}/historia1')
     r['historia2'] = F3.render_historia_producto(el['producto_dia'], f'{out}/historia2') or P.h_producto(el['producto_dia'], f'{out}/historia2')
     nuevo = F3.render_historia3(el, f'{out}/historia3')
     if nuevo:
