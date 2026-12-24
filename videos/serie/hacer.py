@@ -91,13 +91,13 @@ def tomas(c, i, fake):
 
 
 def tiempos(i, fake=False):
-    c = cap(i); TO = tomas(c, i, fake); t = .12; F = []; X = []; ult = len(TO) - 1; vz = np.zeros(SR * 90); cie = 0
+    c = cap(i); TO = tomas(c, i, fake); t = .12; F = []; X = []; ult = len(TO) - 1; vz = np.zeros(SR * 90); cie = 0; CIERRE = 2.5   # segundos justos del cartel final (Valentín, 24/12)
     for j, (f, (s, w)) in enumerate(zip(c['frases'], TO)):
         if j: t += f.get('pausa', .3)
         if j == ult: cie = t - .1
         vz[int(t * SR):int(t * SR) + len(s)] += s; e = t + len(s) / SR - .08
         F.append(dict(s=round(t, 3), e=round(e, 3), quien=f.get('quien', 1), cara=f.get('cara', 'harto'), cam=f.get('cam', 'medio'), gesto=f.get('gesto', 'quieto'),
-                      mira=f.get('mira', 'cam'), ev=f.get('ev'), ev2=f.get('ev2'), abierta=f.get('abierta', False), reaccion=f.get('reaccion')))
+                      mira=f.get('mira', 'cam'), ev=f.get('ev'), ev2=f.get('ev2'), abierta=f.get('abierta', False), reaccion=f.get('reaccion'), demora=f.get('demora')))
         if j < ult:
             tk = tokens(f['voz']); k = 0; T = []
             for d, n, v in tk: T.append((d, t + w[k], v)); k += n
@@ -123,10 +123,17 @@ def tiempos(i, fake=False):
                 X.append(x)
             X[-1]['f'] = e + .45
         t = e
+    cie = max(cie, t + .28 - CIERRE)   # si la última frase es larga, el personaje arranca a decirla en cámara
+    if cie - F[-1]['s'] < .5:   # …y si es un instante, se queda la toma anterior (sin corte de dos cuadros)
+        for q in ('cara', 'cam', 'gesto', 'mira', 'quien'): F[-1][q] = F[-2][q]
+    else:
+        tk = tokens(c['frases'][ult]['voz']); w = TO[ult][1]; T = []; k = 0
+        for d, n, v in tk: T.append((d, F[-1]['s'] + w[k], v)); k += n
+        T = [q for q in T if q[1] < cie - .15][:3]; X.append(dict(t=T[0][1] - .03, f=cie, l=[['*' + T[0][0] + '*']] + ([[q[0] for q in T[1:]]] if T[1:] else []), w=[q[1] for q in T]))
     for a, b in zip(X, X[1:]): a['f'] = min(a['f'], b['t'] - .02)
     X[-1]['f'] = min(X[-1]['f'], cie)
     X[0]['t'] = -1; X[0]['w'] = [-1] * len(X[0]['w'])   # el primer cuadro ya tiene el gancho completo
-    dur = round(max(t + 1.7, cie + 4.0), 2); n = int(dur * SR); vz = vz[:n]
+    dur = round(cie + CIERRE, 2); n = int(dur * SR); vz = vz[:n]
     e = np.array([np.sqrt((vz[int(k * SR / FPS):int((k + 1) * SR / FPS) + 400] ** 2).mean()) for k in range(int(dur * FPS))]); e = np.clip(e / np.percentile(e[e > .01], 88), 0, 1)
     return dict(cap=c, frases=F, textos=X, cierre=round(cie, 3), dur=dur, env=[round(float(q), 3) for q in e]), vz
 
@@ -148,12 +155,17 @@ def mezcla(D, vz, sal):
     if esc == 'navidad': bpm, baj, mel = 126, [36, None, 43, None, 41, None, 43, None], [72, 76, 79, None, 77, 76, 74, None, 72, 74, 76, 79, 77, None, 74, None]
     elif esc == 'noche': bpm, baj, mel = 88, [33, None, None, 40, 32, None, None, 39], [None, 69, None, 72, None, 71, None, None, None, 68, None, 71, None, 69, None, None]
     elif esc == 'cocina': bpm, baj, mel = 118, [40, None, 47, 40, 45, None, 46, 47], [64, None, 67, 71, None, 70, None, 67, 64, None, 71, 74, None, 73, 70, None]
+    elif esc == 'bano': bpm, baj, mel = 116, [43, None, 50, None, 45, None, 50, 47], [67, None, 71, 74, None, 72, 71, None, 69, None, 72, 76, None, 74, None, None]
+    elif esc == 'playa': bpm, baj, mel = 124, [48, None, 43, None, 45, None, 43, 45], [72, None, 76, 79, None, 81, 79, None, 77, None, 76, 74, None, 72, 74, None]
+    elif esc == 'aeropuerto': bpm, baj, mel = 104, [40, None, 40, 41, None, 40, 39, None], [64, None, None, 65, None, 64, None, None, 67, None, None, 68, None, 67, None, None]
     else: bpm, baj, mel = 112, [38, None, 45, None, 38, None, 44, 43], [62, 65, None, 69, 68, None, 65, None, 62, 65, 69, 74, 73, None, 68, None]
     b = 60 / bpm; t = 0; k = 0
     while t < cie - .1:
         if baj[k % 8]: put(mus, pluck(hz(baj[k % 8] + tr), .7), t, .55)
-        if mel[k % 16] and t > 1.8: put(mus, marim(hz(mel[k % 16] + tr)), t, .10)
-        if esc == 'navidad': put(mus, hat(2600, 700), t, .03)
+        if mel[k % 16] and t > 1.8:
+            if esc == 'bano': m_ = hz(mel[k % 16] + 12 + tr); put(mus, silbo(m_ * .96, m_, .27), t, .042)   # alguien silba en la ducha
+            else: put(mus, marim(hz(mel[k % 16] + tr)), t, .10)
+        if esc in ('navidad', 'playa'): put(mus, hat(2600, 700), t, .03)
         elif k % 2 and t > 5: put(mus, hat(), t, .02)
         t += b / 2; k += 1
     t = cie; k = 0; be = 60 / 124
@@ -161,6 +173,11 @@ def mezcla(D, vz, sal):
         put(mus, bombo(), t, .62); put(mus, hat(1800, 300), t + be / 2, .05); put(mus, pluck(hz([38, 38, 41, 43][k % 4]), .4), t + be / 2, .6)
         put(mus, marim(hz([62, 65, 69, 74][k % 4])), t, .12); put(mus, marim(hz([69, 74, 77, 81][k % 4])), t + be / 2, .09); t += be; k += 1
     F = D['frases']; put(fx, W('hit'), 0, .28)
+    def ruido(d, a, b_): q = lfilter(*butter(2, [a / (SR / 2), b_ / (SR / 2)], 'band'), rng.normal(size=int(d * SR))); return q / max(abs(q).max(), 1e-6)
+    if esc == 'playa':   # olas de fondo, van y vienen
+        m_ = int(cie * SR); tt = np.arange(m_) / SR; put(fx, ruido(cie, 180, 2600)[:m_] * (.35 + .65 * (.5 + .5 * np.sin(2 * np.pi * tt / 4.3 - 1)) ** 2) * np.minimum(1, (cie - tt) / .2), 0, .085)
+    if esc == 'aeropuerto':   # aviso de altavoz
+        for q, m in enumerate((76, 72)): put(fx, marim(hz(m), 1.1), .35 + q * .38, .16)
     for a, f in zip([None] + F, F):
         s = f['s']
         if a and a['cam'] != f['cam'] and s < cie - .2: put(fx, W('whoosh'), s - .36, .15)
@@ -173,19 +190,34 @@ def mezcla(D, vz, sal):
             if v == 'mano': put(fx, W('whoosh'), s, .2); put(fx, W('box'), s + .62 * max(1.6, f['e'] - s), .25)
             if v == 'manoadentro': put(fx, W('whoosh'), s - .3, .25)
             if v == 'golpe': put(fx, W('thud'), s - .1, .5)
+            if v == 'flash':   # obturador: dos clics
+                for q, g_ in ((0, .5), (.085, .34)): put(fx, ruido(.05, 1800, 9000) * np.exp(-np.arange(int(.05 * SR)) / SR * 90), s + (f.get('demora') or .2) - .02 + q, g_)
+            if v == 'sacude':
+                for q in np.arange(s, f['e'] + .15, .1): put(fx, ruido(.11, 350, 3200) * np.hanning(int(.11 * SR)), q, .2)
+            if v == 'confeti': put(fx, W('pop'), s - .05, .5); put(fx, silbo(420, 1250, .28), s, .1); put(fx, silbo(1250, 700, .35), s + .3, .08)
+            if v == 'brillo': put(fx, W('ding'), s + (f.get('demora') or .25), .42)
+            if v == 'vela': put(fx, ruido(.35, 700, 5000) * np.exp(-np.arange(int(.35 * SR)) / SR * 11), s - .12, .3)
+            if v == 'agua':   # chorro + burbujas
+                d_ = f['e'] - s + .45; m_ = int(d_ * SR); tt = np.arange(m_) / SR; put(fx, ruido(d_, 420, 5200)[:m_] * np.minimum(1, tt / .08) * np.minimum(1, (d_ - tt) / .15), s - .12, .13)
+                for q in np.arange(s, s + d_ - .1, .055): p_ = rng.uniform(380, 1050); put(fx, silbo(p_, p_ * 1.7, .045), q + rng.uniform(0, .03), .05)
             if v == 'trombon':
                 for q, (m, d) in enumerate([(62, .24), (61, .24), (60, .24), (59, .6)]):
                     m_ = int(d * SR); tt = np.arange(m_) / SR; z = 2 * ((np.cumsum(hz(m - 12) * (1 + (.018 * np.sin(2 * np.pi * 5.5 * tt) if q == 3 else 0 * tt))) / SR) % 1) - 1
                     put(mus, (bp(z, 520, 2) + .5 * bp(z, 1200, 3)) * np.minimum(1, tt / .03) * np.minimum(1, (d - tt) / .06), f['e'] + .08 + q * .25, .26)
-    put(fx, W('hit'), cie - .05, .2); put(fx, W('ding'), D['dur'] - 1.5, .2)
+    put(fx, W('hit'), cie - .05, .2); put(fx, W('ding'), cie + .6, .2); put(fx, W('whoosh'), D['dur'] - .42, .22)
     mus, fx = mus[:n], fx[:n]; ev = np.clip(lfilter([.0006], [1, -.9994], abs(vz)) / .03, 0, 1)
     x = vz + mus / abs(mus).max() * .26 * (1 - .8 * ev) + fx * .75 * (1 - .45 * ev); f = int(.25 * SR); x[-f:] *= np.linspace(1, 0, f)
     for j, q in enumerate(F):
         a, b_ = int(q['s'] * SR), int(q['e'] * SR); r = lambda z: 20 * np.log10(np.sqrt((z[a:b_] ** 2).mean()) + 1e-9); dif = r(vz) - r(x - vz)
         if dif < 6: print(f'  ojo: frase {j + 1}, la voz está solo {dif:.0f} dB arriba')
     crudo = sal + '.crudo.wav'; w = wave.open(crudo, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
-    m = re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', crudo, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', crudo, '-af', f'volume={-14 - float(m)}dB,alimiter=limit=0.84:attack=3:release=60:level=false', '-ar', str(SR), sal], check=True); os.remove(crudo)
+    def lufs(a): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', a, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+    g = -14.5 - lufs(crudo)   # el limitador baja un poco el volumen: se mide el resultado y se corrige, así todos los capítulos suenan igual
+    for _ in range(4):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', crudo, '-af', f'volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=false', '-ar', str(SR), sal], check=True); fin = lufs(sal)
+        if abs(fin + 14.5) < .25: break
+        g += -14.5 - fin
+    print(f'  volumen {fin:.1f} LUFS'); os.remove(crudo)
 
 
 class Srv(http.server.SimpleHTTPRequestHandler):

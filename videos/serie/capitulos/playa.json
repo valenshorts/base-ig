@@ -1,0 +1,115 @@
+{
+ "id": "playa",
+ "titulo": "El batido en la playa",
+ "escenario": "playa",
+ "personaje": {
+  "tipo": "shaker",
+  "nombre": "SHAKER",
+  "cara": "asco"
+ },
+ "moscas": true,
+ "nube": "#9fbf5a",
+ "companero": {
+  "tipo": "moho",
+  "cara": "feliz",
+  "sale": "adentro",
+  "tono": 1.32,
+  "escala": 0.98,
+  "ceja": "#3f7020",
+  "brazo": "#5b8a2a",
+  "gafas": true
+ },
+ "frases": [
+  {
+   "voz": "[annoyed] Me trajiste a la *playa*.",
+   "cara": "asco",
+   "cam": "medio"
+  },
+  {
+   "voz": "[nervous] Con *leche* adentro.",
+   "cara": "susto",
+   "cam": "cerca",
+   "mira": "abajo",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[panicked] Y hace {35|treinta y cinco} *grados*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[cheerful] ¡*Vacaciones*!",
+   "cara": "feliz",
+   "cam": "dos",
+   "quien": 2,
+   "gesto": "saluda",
+   "ev": "tapa",
+   "ev2": "entra",
+   "reaccion": "susto",
+   "pausa": 0.7
+  },
+  {
+   "voz": "[angry] ¿*Otra vez* vos?",
+   "cara": "enojo",
+   "cam": "dos",
+   "mira": "der",
+   "gesto": "senala",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Con este calor, la leche aguanta *una hora*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "USDA: 1 hora con más de 32 °C",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[serious] Traé el *polvo* y mezclalo acá.",
+   "cara": "serio",
+   "cam": "medio",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[sad] ¿Y mi *reposera*?",
+   "cara": "triste",
+   "cam": "comp",
+   "quien": 2,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que lleva el batido a la playa.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "LLEVA EL BATIDO"
+  ],
+  "palabra": "A LA PLAYA",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "Batido con leche, 35 grados y dos horas de sol. Alguien ya se instaló. 🏖️\n\n🌡️ Con más de 32 °C, la comida que va en la heladera no tiene que estar afuera más de 1 hora.\n🥤 Más fácil: llevá el polvo seco en el shaker y agregale agua fría allá.\n\nFuente: Departamento de Agricultura de Estados Unidos (USDA).\n\n📲 Mandáselo al que lleva el batido a la playa.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué llevás vos en la heladerita? 👇\n\n#playa #verano #shaker #humorgym #basesuplementos"
+}

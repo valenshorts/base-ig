@@ -1,0 +1,114 @@
+{
+ "id": "rosca",
+ "titulo": "La rosca de Reyes",
+ "escenario": "navidad",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8"
+ },
+ "companero": {
+  "tipo": "pandulce",
+  "cara": "orgullo",
+  "tono": 0.86,
+  "escala": 0.8,
+  "ceja": "#ffffff",
+  "brazo": "#a85f25",
+  "gorro": "corona"
+ },
+ "frases": [
+  {
+   "voz": "[relieved] Hoy se desarma el *arbolito*.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura"
+  },
+  {
+   "voz": "[smug] Chau, pan *dulce*.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "saluda",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[regal] Perdón. Soy la *rosca* de Reyes.",
+   "cara": "orgullo",
+   "cam": "comp",
+   "quien": 2,
+   "gesto": "cintura",
+   "ev": "entra",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[annoyed] Sos el *pan dulce* con una corona.",
+   "cara": "desprecio",
+   "cam": "dos",
+   "mira": "der",
+   "gesto": "senala",
+   "reaccion": "susto",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[deadpan] Las roscas tienen un *agujero*.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[whispers] Estoy en *eso*.",
+   "cara": "picaro",
+   "cam": "comp",
+   "quien": 2,
+   "nivel": -17.5,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[defeated] No se va *más*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "ev": "trombon",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que no desarmó el arbolito.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "NO DESARMÓ"
+  ],
+  "palabra": "EL ARBOLITO",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "6 de enero: chau arbolito, chau pan dulce. O no. 👑\n\n🥐 Se puso una corona y dice que es la rosca de Reyes. En esta casa nadie le cree, pero tampoco lo tira nadie.\n\n📲 Mandáselo al que no desarmó el arbolito.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Ya lo desarmaste o llega a marzo? 👇\n\n#reyes #roscadereyes #pandulce #humorgym #basesuplementos"
+}

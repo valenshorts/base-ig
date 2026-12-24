@@ -1,5 +1,7 @@
 """Lo que corre todos los días el workflow «serie»: voz → video → cola.
-  python videos/serie/diario.py producir   genera voz y video de los capítulos del calendario que falten (de hoy en adelante)
+  python videos/serie/diario.py voces      genera las voces que falten (de hoy en adelante) y anota qué capítulos hay que renderizar
+  python videos/serie/diario.py uno <id>   video + hoja de un capítulo
+  python videos/serie/diario.py producir   lo mismo pero todo seguido, para usar a mano
   python videos/serie/diario.py poner      los pone como reel de su día en queue/ (solo si el reel todavía no salió)
   python videos/serie/diario.py historias  duelos, capturas e historietas (videos/serie/historias/piezas.json)
 Si un capítulo falla o no hay capítulo para un día, ese día sale el reel automático de siempre: nunca queda sin reel.
@@ -15,14 +17,29 @@ def lee(f): return open(f, encoding='utf-8').read().strip() if os.path.exists(f)
 def salio(f): e = f'{R}/queue/{f}/estado.json'; return os.path.exists(e) and 'reel' in json.load(open(e, encoding='utf-8'))
 
 
+def faltan(): return [(f, i) for f, i in sorted(CAL.items()) if f >= hoy and not salio(f) and not (lee(f'{A}/listos/{i}.huella') == huella(i) and os.path.exists(f'{A}/listos/{i}.mp4'))]
+
+
+def voces():
+    """Primer paso del workflow: las voces que faltan (nunca paga dos veces el mismo guion) y la lista de capítulos para renderizar."""
+    lista, fallas = [], 0
+    for f, i in faltan():
+        if subprocess.run([sys.executable, f'{A}/hacer.py', 'voz', i]).returncode: fallas += 1; print(f'::error::{f} {i}: no salió la voz')
+        else: lista.append(i)
+    open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a').write(f'faltan={json.dumps(lista)}\nfallas={fallas}\n'); print('Para renderizar:', lista or 'nada')
+
+
+def uno(i):
+    """Un capítulo entero: video + hoja de cuadros + huella (cada uno corre en su propia máquina)."""
+    for o in ('video', 'hoja'): subprocess.run([sys.executable, f'{A}/hacer.py', o, i], check=True)
+    open(f'{A}/listos/{i}.huella', 'w').write(huella(i))
+
+
 def producir():
+    """Todo seguido en una sola máquina (para usar a mano; el workflow reparte con «voces» y «uno»)."""
     mal = 0
-    for f, i in sorted(CAL.items()):
-        if f < hoy or salio(f): continue
-        if lee(f'{A}/listos/{i}.huella') == huella(i) and os.path.exists(f'{A}/listos/{i}.mp4'): print(f, i, 'ya está listo'); continue
-        try:
-            for o in ('voz', 'video', 'hoja'): subprocess.run([sys.executable, f'{A}/hacer.py', o, i], check=True)
-            open(f'{A}/listos/{i}.huella', 'w').write(huella(i))
+    for f, i in faltan():
+        try: subprocess.run([sys.executable, f'{A}/hacer.py', 'voz', i], check=True); uno(i)
         except subprocess.CalledProcessError as e: mal += 1; print(f'::error::{f} {i}: {e}')
     return mal
 
@@ -75,4 +92,4 @@ def historias():
         if cambio: json.dump(plan, open(f'{d}/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
-if __name__ == '__main__': sys.exit(1 if {'producir': producir, 'poner': poner, 'historias': historias}[sys.argv[1]]() else 0)
+if __name__ == '__main__': sys.exit(1 if {'voces': voces, 'uno': uno, 'producir': producir, 'poner': poner, 'historias': historias}[sys.argv[1]](*sys.argv[2:]) else 0)

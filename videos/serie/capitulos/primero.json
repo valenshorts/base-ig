@@ -1,0 +1,104 @@
+{
+ "id": "primero",
+ "titulo": "Primero de enero",
+ "escenario": "alacena",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1",
+  "gorro": "fiesta"
+ },
+ "papelitos": true,
+ "frases": [
+  {
+   "voz": "[deadpan] Dijiste que *hoy* arrancabas.",
+   "cara": "desprecio",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[deadpan] Te levantaste a las *cinco* de la tarde.",
+   "cara": "harto",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Seguís en *pijama*.",
+   "cara": "desprecio",
+   "cam": "bajo",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[sighs] Bueno. Hoy es *feriado*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "mira": "arriba",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[thoughtful] Mañana es *sábado*. El domingo no *cuenta*.",
+   "cara": "serio",
+   "cam": "medio",
+   "mira": "arriba",
+   "gesto": "brazos",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[excited] ¡Listo! Arrancamos el *lunes*.",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "salta",
+   "ev2": "confeti",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Igual que el año *pasado*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "ev": "trombon",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[playful] Mandáselo al que arranca el lunes.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "ARRANCA"
+  ],
+  "palabra": "EL LUNES",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "«El primero de enero arranco.» Hoy es viernes. Y feriado. 🥲\n\n📌 Para que esta vez dure, empezá con poco: la OMS recomienda ejercicios de fuerza 2 o más días por semana. Elegí dos y anotalos.\n\nFuente: OMS, guías de actividad física (2020).\n\n📲 Mandáselo al que arranca el lunes.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué día arrancás de verdad? 👇\n\n#añonuevo #arrancoellunes #humorgym #gymargentina #basesuplementos"
+}

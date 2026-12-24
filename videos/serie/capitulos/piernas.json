@@ -1,0 +1,88 @@
+{
+ "id": "piernas",
+ "titulo": "Día de piernas",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] Hoy tocan *piernas*.",
+   "cara": "serio",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[mocking] Ah, te duele la *cabeza*.",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[mocking] Y la otra vez *lloviznaba*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "mira": "arriba",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Mirame *bien*.",
+   "cara": "serio",
+   "cam": "lejos",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[deadpan] Yo no tengo *piernas*.",
+   "cara": "harto",
+   "cam": "lejos",
+   "gesto": "encoge",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[angry] ¿Cuál es *tu* excusa?",
+   "cara": "enojo",
+   "cam": "cerca",
+   "gesto": "senala",
+   "ev": "golpe",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que siempre falta a piernas.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SIEMPRE FALTA A"
+  ],
+  "palabra": "PIERNAS",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "Te dolía la cabeza. Lloviznaba. Tenías un cumpleaños. 🦵\n\n📌 La OMS recomienda trabajar todos los grandes grupos musculares 2 o más días por semana. Las piernas también son un grupo muscular.\n\nFuente: OMS, guías de actividad física (2020).\n\n📲 Mandáselo al que siempre falta a piernas.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuál fue tu peor excusa? 👇\n\n#diadepiernas #legday #humorgym #gymargentina #basesuplementos"
+}

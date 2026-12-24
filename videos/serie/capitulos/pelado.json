@@ -1,0 +1,97 @@
+{
+ "id": "pelado",
+ "titulo": "¿Te deja pelado?",
+ "escenario": "bano",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "sinNube": true,
+ "frases": [
+  {
+   "voz": "[offended] ¿Que yo te dejo *pelado*?",
+   "cara": "enojo",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[deadpan] Esperá que me saco la *gorra*.",
+   "cara": "desprecio",
+   "cam": "medio",
+   "ev": "tapa",
+   "ev2": "brillo",
+   "abierta": true,
+   "demora": 1.5,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[deadpan] Nací *pelado*. Y no culpo a nadie.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.6
+  },
+  {
+   "voz": "[serious] Lo midieron: *ninguna* diferencia en el pelo.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "Lak et al., JISSN (2025), 12 semanas",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[gently] Mirá una foto de tu *abuelo*.",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[whispers] Ahí está el *culpable*.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "nivel": -17.5,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que se está quedando pelado.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SE ESTÁ QUEDANDO"
+  ],
+  "palabra": "PELADO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "«La creatina te deja pelado.» Este pote también nació pelado y no le echa la culpa a nadie. 👨‍🦲\n\n🔬 En 2025 lo midieron: 12 semanas, 5 g por día contra placebo. No hubo diferencias en la DHT ni en el crecimiento del pelo. Es un solo estudio, en hombres jóvenes que entrenan, pero es el primero que miró el pelo de verdad.\n\nFuente: Lak y col., JISSN (2025).\n\n📲 Mandáselo al que se está quedando pelado.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿A quién culpás vos? 👇\n\n#creatina #pelado #mitos #humorgym #basesuplementos"
+}

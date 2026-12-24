@@ -1,0 +1,117 @@
+{
+ "id": "mate",
+ "titulo": "Un mate",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "companero": {
+  "tipo": "mate",
+  "nombre": "MATE",
+  "cara": "feliz",
+  "tono": 0.84,
+  "escala": 0.86,
+  "ceja": "#2b190c",
+  "brazo": "#4a2a12",
+  "boca": "#f4e3c8",
+  "interior": "#2a0709"
+ },
+ "frases": [
+  {
+   "voz": "[suspicious] ¿Cuántos *mates* lleva?",
+   "cara": "serio",
+   "cam": "dos",
+   "mira": "der"
+  },
+  {
+   "voz": "[calm] *Uno*.",
+   "cara": "feliz",
+   "cam": "comp",
+   "quien": 2,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[suspicious] ¿*Uno*?",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "mira": "der",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Un *termo*.",
+   "cara": "picaro",
+   "cam": "comp",
+   "quien": 2,
+   "gesto": "cintura",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[alarmed] ¡Y me quiere *abrir* a mí!",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "tiembla",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] La cafeína *suma*: hasta {400|cuatrocientos} miligramos por *día*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "EFSA (2015), adultos sanos",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[calm] Yo arranqué a las *siete*.",
+   "cara": "orgullo",
+   "cam": "comp",
+   "quien": 2,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[resigned] Hoy *paso*.",
+   "cara": "harto",
+   "cam": "cerca",
+   "gesto": "encoge",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que se toma un termo solo.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SE TOMA UN TERMO"
+  ],
+  "palabra": "SOLO",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "«¿Cuántos mates tomaste?» «Uno.» Un termo. 🧉\n\n☕ La cafeína suma: mate, café, gaseosa cola y pre-entreno van a la misma cuenta. Para adultos sanos, la EFSA pone la referencia en hasta 400 mg por día (en el embarazo, 200 mg). Fijate cuánta trae tu pre en la etiqueta.\n\nFuente: EFSA, opinión sobre la seguridad de la cafeína (2015).\n\n📲 Mandáselo al que se toma un termo solo.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Dulce o amargo? 👇\n\n#mate #preentreno #cafeina #humorgym #basesuplementos"
+}
