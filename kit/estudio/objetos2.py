@@ -256,12 +256,17 @@ def salame(pos, giro=0, esc=1, padre=None):
 PEZ = {'caballa': ('#17506B', '#E9EEF0', 'rayas', .150, .125, 1), 'merluza': ('#8C949C', '#EDEFF0', '', .135, .115, 1), 'bacalao': ('#8A7A4A', '#EFEBDD', 'manchas', .165, .135, 3), 'salmon': ('#5E7A8C', '#F2E3DC', 'puntos', .165, .125, 1)}
 
 
+def paso(x, a, b):
+    """Escalón suave de 0 a 1 entre a y b (si a > b, baja)."""
+    k = max(0, min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k)
+
+
 def pescado(pos, tipo='caballa', largo=5.4, giro=0, esc=1, padre=None, incl=0, cab=0):
     """De perfil, cabeza a la izquierda. tipo: caballa, merluza, bacalao, salmon, lenguado (plano)."""
     g = G(pos, giro, esc, padre, incl, cab, 'pescado'); L = largo
     if tipo == 'lenguado':
         R = lambda u: .25 * L * math.sin(math.pi * u ** .82) ** .72
-        sup(lambda u, v: (lambda t: ((u - .5) * L * .84, math.sin(t) * R(u), math.cos(t) * .16 * math.sin(math.pi * u) ** .5))(2 * math.pi * v), lambda u, v: mez('#8B6B42', '#5E4527', .8 if math.sin(u * 23 + math.sin(v * 30) * 1.3) * math.sin(v * 40 + u * 9) > .62 else 0), mat_vc(.42, coat=.35, bump=.35, bump_esc=30, var=.25, var_esc=4), 80, 80, g); al = mat('#6E5230', .5, coat=.2)
+        sup(lambda u, v: (lambda t: ((u - .5) * L * .84, math.sin(t) * R(u), math.cos(t) * .16 * math.sin(math.pi * u) ** .5))(2 * math.pi * v), lambda u, v: mez('#8B6B42', '#5E4527', .8 * paso(math.sin(u * 23 + math.sin(v * 30) * 1.3) * math.sin(v * 40 + u * 9), .52, .72)), mat_vc(.42, coat=.35, bump=.35, bump_esc=30, var=.25, var_esc=4), 240, 240, g); al = mat('#6E5230', .5, coat=.2)
         n = 40; ar = [((u - .5) * L * .84, R(u)) for u in [.10 + i / n * .84 for i in range(n + 1)]]
         for s in (1, -1): plancha([(x, s * y * .97) for x, y in ar] + [(x, s * (y + .20 + .05 * math.sin(i * 2.2)) * 1.0) for i, (x, y) in list(enumerate(ar))[::-1]], .05, al, g, bisel=0)
         plancha([(L * .40, .12), (L * .52, .40), (L * .54, 0), (L * .52, -.40), (L * .40, -.12)], .05, al, g, bisel=.01)
@@ -271,13 +276,13 @@ def pescado(pos, tipo='caballa', largo=5.4, giro=0, esc=1, padre=None, incl=0, c
     def f(u, v): t = 2 * math.pi * v; h = al(u); w = h * W / H; s = math.sin(t); return ((u - .5) * L * .86, h * s * (1 if s > 0 else 1.02), w * math.cos(t) * .92)
     def col(u, v):
         s = math.sin(2 * math.pi * v); k = (s + .02) / .30; c = mez(c2, c1, k)
-        if dib == 'rayas' and s > .12 and .2 < u < .95: c = mez(c, '#06202C', 1 if math.sin(u * 62 + math.sin(s * 7) * 1.6) > .25 else 0)
-        if dib == 'manchas' and s > -.2: c = mez(c, '#54461F', .75 if math.sin(u * 47 + s * 5) * math.sin(s * 11 + u * 13) > .45 else 0)
-        if dib == 'puntos' and s > .25: c = mez(c, '#1D2A33', 1 if math.sin(u * 80) * math.sin(s * 16 + u * 30) > .72 else 0)
+        if dib == 'rayas': c = mez(c, '#06202C', paso(math.sin(u * 62 + math.sin(s * 7) * 1.6), .10, .40) * paso(s, .08, .16) * paso(u, .19, .22) * paso(u, .96, .93))
+        if dib == 'manchas': c = mez(c, '#54461F', .75 * paso(math.sin(u * 47 + s * 5) * math.sin(s * 11 + u * 13), .34, .56) * paso(s, -.24, -.14))
+        if dib == 'puntos': c = mez(c, '#1D2A33', paso(math.sin(u * 80) * math.sin(s * 16 + u * 30), .60, .78) * paso(s, .20, .30))
         g_ = .185 + .022 * (1 - s * s)
-        if g_ < u < g_ + .012 and -.80 < s < .62: c = mez(c, '#30383D', .5)
+        c = mez(c, '#30383D', .5 * paso(abs(u - g_ - .006), .009, .004) * paso(s, -.86, -.74) * paso(s, .68, .56))
         return c
-    sup(f, col, mat_vc(.25, coat=.55, metal=.22, bump=.12, bump_esc=70, var=.08, var_esc=3), 110, 90, g); fin = mat(c1, .45, coat=.25, var=.2); x1 = L * .43; h1 = al(1)
+    sup(f, col, mat_vc(.25, coat=.55, metal=.22, bump=.12, bump_esc=70, var=.08, var_esc=3), 420, 300, g); fin = mat(c1, .45, coat=.25, var=.2); x1 = L * .43; h1 = al(1)
     plancha([(x1 - .10, h1 * .8), (x1 + .16 * L * .55, .150 * L), (x1 + .155 * L, .165 * L), (x1 + .095 * L, 0), (x1 + .155 * L, -.165 * L), (x1 + .16 * L * .55, -.150 * L), (x1 - .10, -h1 * .8)], .06, fin, g, bisel=.01)
     for a, b, k in ([(.36, .52, .085), (.68, .78, .045)] if nd == 1 else [(.24, .38, .085), (.42, .60, .075), (.64, .80, .06)]): xa, xb = (a - .5) * L * .86, (b - .5) * L * .86; plancha([(xa, al(a) * .9), (xa + (xb - xa) * .30, al(a) + k * L), (xb, al(b) * .95)], .045, fin, g, bisel=.008)
     xa, xb = (.62 - .5) * L * .86, (.76 - .5) * L * .86; plancha([(xa, -al(.62) * .92), (xa + .08 * L, -al(.62) - .045 * L), (xb, -al(.76) * .92)], .045, fin, g, bisel=.008)
@@ -413,8 +418,8 @@ def cronometro(pos, texto='30', sub='MIN', r=1.5, giro=0, esc=1, padre=None, col
     if sub: q.text((c, c * 1.42), sub, font=F_('Montserrat-900.ttf', c * .22), fill='#0B0B0C', anchor='mm')
     al = Image.new('L', (S, S), 0); ImageDraw.Draw(al).ellipse((4, 4, S - 4, S - 4), fill=255); im.putalpha(al); ru = tmp('crono'); im.save(ru); imagen(ru, r * 1.82, r * 1.82, g, (0, y, .268), rug=.3, coat=.4, alfa=True)
     if aguja is not None: a = grupo((0, y, .30), g, (0, 0, -aguja * 2 * math.pi)); capsula(.045, r * .72, mat('#E5302A', .35, coat=.3), (0, r * .30, 0), a); esfera(.10, mat('#E5302A', .35, coat=.3), (0, 0, 0), a, (1, 1, .5), seg=24)
-    torno(redondo(.20, .30, .05), m, (0, y + r + .14, 0), g, 48); torno(redondo(.33, .26, .06), mat(aro, .35, coat=.3), (0, y + r + .40, 0), g, 64)
-    for s in (-1, 1): b = grupo((0, y, 0), g, (0, 0, s * .72)); torno(redondo(.16, .30, .05), m, (0, r + .10, 0), b, 40)
+    e = 1 if r > .8 else r / 1.05; torno(redondo(.20 * e, .30 * e, .05 * e), m, (0, y + r + .14 * e, 0), g, 48); torno(redondo(.33 * e, .26 * e, .06 * e), mat(aro, .35, coat=.3), (0, y + r + .40 * e, 0), g, 64)
+    for s in (-1, 1): b = grupo((0, y, 0), g, (0, 0, s * .72)); torno(redondo(.16 * e, .30 * e, .05 * e), m, (0, r + .10 * e, 0), b, 40)
     return g
 
 
@@ -566,7 +571,7 @@ def fritas(pos, giro=0, esc=1, padre=None, color=NEGRO, n=30):
     """Cucurucho de papas fritas, sin marca."""
     g = G(pos, giro, esc, padre, nombre='fritas'); m = mat(color, .5, coat=.2); vs = [(-.75, 0, -.42), (.75, 0, -.42), (.75, 0, .42), (-.75, 0, .42), (-1.05, 2.0, -.55), (1.05, 2.0, -.55), (1.02, 1.55, .58), (-1.02, 1.55, .58)]; me = bpy.data.meshes.new('caja'); me.from_pydata(vs, [], [(0, 1, 2, 3), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]); me.update(); o = _pon_(me, m, (0, 0, 0), g, suave=False); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .05; k = o.modifiers.new('b', 'BEVEL'); k.width = .03; k.segments = 3
     caja(1.62, .30, .03, mat(LIMA, .5), (0, .78, .545), g, (.09, 0, 0), .01); pa = [mat_piel(a, b, '#A8641A', .2, 5, .5) for a, b in (('#F6CF62', '#EDB23A'), ('#F9D878', '#E8A92E'), ('#F2C24C', '#DE9A22'))]
-    for i in range(n): x = (random.random() - .5) * 1.75; z = (random.random() - .5) * .8; L = 2.0 + random.random() * .95; caja(.20, L, .20, pa[i % 3], (x, .55 + L / 2 + random.random() * .25, z), g, ((random.random() - .5) * .25, random.random() * 1.5, -x * .16 + (random.random() - .5) * .16), .035, 3)
+    for i in range(n): x = (random.random() - .5) * 1.24; z = (random.random() - .5) * .42; L = 2.0 + random.random() * .95; y = .62 + random.random() * .22; q = grupo((x, y, z), g, ((random.random() - .5) * .10 + z * .22, 0, -x * .34 + (random.random() - .5) * .08)); caja(.20, L, .20, pa[i % 3], (0, L / 2, 0), q, (0, random.random() * 1.5, 0), .035, 3)
     return g
 
 

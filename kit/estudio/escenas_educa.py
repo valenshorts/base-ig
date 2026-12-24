@@ -90,7 +90,7 @@ def mov_portada():
 def mov_cinco():
     """30 minutos por día, 5 días; sábado y domingo, descanso."""
     q = dias((0, 0, 0), (0, 1, 2, 3, 4), lado=.76, paso=.83, apagado='#ffffff', tinta_off='#b9b9b2')
-    for i in range(5): cronometro(q[i], '30', '', r=.355, parte=.5, giro=0)
+    for i in range(5): cronometro(q[i], '30', '', r=.375, parte=.5, giro=0)   # botones en proporción
     p = (q[5][0] + .42, .15, .76); reposera((p[0], .1, .76), giro=-.25, esc=.34, c1=NEGRO); _claro(HUESO, 3.2, 1.30, 78)
 
 
@@ -167,8 +167,9 @@ def por_pechugas():
 def por_reparto():
     """Cada 3 o 4 horas, a lo largo del día."""
     for i, h in enumerate((8, 12, 16, 20)):
-        x = (i - 1.5) * 1.52; reloj_pared((x, .9, 1.50), h, 0, r=.60); plato((x, -.6, 0), .72, '#ffffff')
-        (lambda x: [huevo((x + d, -.6, .42), c, 0, .1, esc=.60) for d, c in ((-.24, '#D79B6B'), (.24, '#E3B188'))], lambda x: pechuga((x - .1, -.6, .10), giro=.3, esc=.56), lambda x: shaker((x, -.6, .08), giro=.3, esc=.42), lambda x: (bowl((x, -.6, .06), .58, .42), lentejas((x, -.6, .06), .53, .34, 420)))[i](x)
+        x = (i - 1.5) * 1.52; r = reloj_pared((x, .9, 1.50), h, 0, r=.60); plato((x, -.6, 0), .72, '#ffffff')
+        for o in r.children_recursive: o.visible_shadow = False   # colgados: sin manchas de sombra en el fondo
+        (lambda x: [huevo((x + d, -.6, .42), c, 0, .1, esc=.60) for d, c in ((-.24, '#D79B6B'), (.24, '#E3B188'))], lambda x: pechuga((x - .1, -.6, .10), giro=.3, esc=.56), lambda x: shaker((x, -.6, .08), giro=.3, esc=.42), lambda x: (lambda g: (bowl((0, 0, 0), 1.38, 1.0, padre=g), lentejas((0, 0, 0), 1.22, .84, 620, padre=g)))(G((x, -.6, .06), 0, .42)))[i](x)
     _claro(HUESO, 4.4, 1.60, 78)
 
 
@@ -210,7 +211,7 @@ def agua_vasos():
 def agua_comida():
     """De los 10 vasos, 2 o 3 vienen en la comida."""
     for i in range(7): agua(((i % 5 - 2) * 1.20, 1.6 if i < 5 else -1.5, 0), r=.44, h=1.5)
-    sandia((.10, -1.5, 0), giro=-.1, esc=.44); tomate((1.28, -1.5, 0), esc=.72); naranja((2.42, -1.5, .06), cortada=True, cab=.95, esc=.66); _claro(LIMA, 6.4, .95, 74)
+    sandia((.10, -1.5, 0), giro=-.1, esc=.44); tomate((1.28, -1.5, 0), esc=.72); naranja((2.34, -1.5, .23), cortada=True, cab=.95, esc=.66); _claro(LIMA, 6.4, .95, 74)
 
 
 # ==================== AZÚCAR
@@ -251,7 +252,7 @@ def azu_jugo():
 
 # ==================== SAL
 @escena(mascara=True)
-def sal_portada(): a = salero((0, .3, 0), esc=1.10, cara='picaro', gesto='cintura', mira='der'); b = polvo((1.95, -1.5, 0), .62, .30); frente(a, b); _oscuro(3.6, 2.52, contra='#ffffff')
+def sal_portada(): a = salero((0, .3, 0), esc=1.10, cara='picaro', gesto='cintura', mira='der'); frente(a); _oscuro(3.6, 2.52, contra='#ffffff')
 
 
 @escena()
@@ -271,7 +272,7 @@ def alc_portada(): a = cerveza((0, .2, 0), esc=1.18, cara='picaro', gesto='cintu
 
 
 @escena()
-def alc_siete(): _letras('7', 5.0, (-1.15, .8, 0), color=NEGRO, prof=1.1); cerveza((1.38, -.9, 0), esc=.98, cara='susto', gesto='encoge', mira='izq_arriba', giro=-.25); _claro(HUESO, 4.0, 2.10)
+def alc_siete(): _letras('7', 4.7, (-1.62, .8, 0), color=NEGRO, prof=1.1); cerveza((.98, -.9, 0), esc=.93, cara='susto', gesto='encoge', mira='izq_arriba', giro=-.25); _claro(HUESO, 4.0, 2.05)
 
 
 # ==================== GRASA
@@ -345,7 +346,7 @@ def pap_balanza(): g, a, b = balanza_platos((0, .3, 0), -.055, 1.0, L=1.95, H=4.
 @escena()
 def pap_fritas():
     """Hervida ≈ 86 kcal; frita ≈ 312 kcal (cada 100 g)."""
-    plato((-1.62, 0, 0), 1.52, '#f3f3f1'); papa((-2.05, .15, .12), 1.75, .3, '#F1D98A', asada=False); papa((-1.10, -.40, .12), 1.45, 1.6, '#EED27C', asada=False); fritas((1.72, .1, 0), giro=-.12, esc=.95, color='#C1272D'); _oscuro(4.6, 1.80, contra='#fff0c8', k=1.3)
+    plato((-1.62, 0, 0), 1.52, '#f3f3f1'); papa((-2.05, .15, .12), 1.75, .3, '#F1D98A', asada=False); papa((-1.10, -.40, .12), 1.45, 1.6, '#EED27C', asada=False); fritas((1.72, .1, 0), giro=-.12, esc=.95, color='#C1272D', n=34); _oscuro(4.6, 1.80, contra='#fff0c8', k=1.3)
 
 
 # ==================== PAN INTEGRAL
@@ -377,7 +378,7 @@ def pan_fibra():
 # ==================== FIBRA
 @escena(mascara=True)
 def fib_portada():
-    o = [espiga((x, 1.2, 0), incl=i, esc=e) for x, i, e in ((-1.45, .06, .74), (-1.05, -.05, .68), (1.15, .05, .68), (1.55, -.06, .74))] + [bowl((0, .2, 0), 1.35, .98), lentejas((0, .2, 0), 1.26, .82, 1100), manzana((-1.85, -.9, 0), esc=.95), pan((1.75, -.6, 0), 'integral', giro=-.2, esc=.78), banana((-.05, -1.9, .30), giro=.05, incl=-.05, esc=.70)]; frente(*o); _claro(LIMA, 5.2, 2.38)
+    o = [espiga((x, 1.2, 0), incl=i, esc=e) for x, i, e in ((-1.45, .06, .74), (-1.05, -.05, .68), (1.15, .05, .68), (1.55, -.06, .74))] + [bowl((0, .2, 0), 1.35, .98), lentejas((0, .2, 0), 1.26, .82, 1100), manzana((-1.85, -.9, 0), esc=.95), pan((1.75, -.6, 0), 'integral', giro=-.2, esc=.78), banana((-.05, -1.8, .56), giro=.05, incl=-.05, esc=.68)]; frente(*o); _claro(LIMA, 5.2, 2.38)
 
 
 @escena()
@@ -431,7 +432,7 @@ def des_semana():
     """La toma, los 7 días. Las pesas, cuando toque."""
     q = dias((0, .6, 0), range(7), lado=.76, paso=.83)
     for i in range(7): scoop((q[i][0] - .10, .55, .76), '#ffffff', giro=.5, esc=.40, color='#ffffff', detalle=False)
-    for i in (0, 1, 3, 4): pesa_rusa((q[i][0], -2.7, 0), '#F1F0EA', giro=.3, esc=.46)
+    for i in (0, 1, 3, 4): pesa_rusa((q[i][0] * .84, -2.7, 0), '#F1F0EA', giro=.3, esc=.44)   # .84: están más cerca, así quedan debajo de su día
     _oscuro(6.4, .75, 78, foco=(0, 0, .5), k=1.3)
 
 
@@ -485,7 +486,7 @@ def ana_pruebas():
     """Prueba 1: la carne. Prueba 2: el pescado."""
     m = mat(LIMA, .45, coat=.15); caja(6.0, 1.95, 1.9, mat('#1f1f23', .42, coat=.25), (0, .975, -1.0), G((0, 0, 0)), bisel=.05)
     for i, (x, y, z) in enumerate(((1.95, .35, 1.95), (-2.25, -1.5, 0))): c = grupo((0, 0, 0), G((x, y, z), 0), (-.22, 0, 0)); caja(.95, 1.10, .05, m, (0, .55, 0), c, bisel=.02); texto3d(str(i + 1), .92, mat(NEGRO, .5), (0, .24, .03), c, prof=.03, bisel=.006)
-    bife((-.55, 1.0, 2.05), giro=.2, esc=1.22, cab=.62); pescado((.42, -1.4, .78), 'salmon', 3.9, giro=.05); _oscuro(4.6, 1.95, 74, foco=(0, 0, 1.4), contra='#fff0f0', k=1.3)
+    bife((-.55, 1.25, 2.53), giro=.2, esc=1.16, cab=.80); pescado((.42, -1.4, .78), 'salmon', 3.9, giro=.05); _oscuro(4.6, 1.95, 74, foco=(0, 0, 1.4), contra='#fff0f0', k=1.3)
 
 
 # ==================== ¿DÓNDE HAY CREATINA?
@@ -519,17 +520,18 @@ def hom_todos():
 # ==================== PESCADO GRASO
 @escena()
 def pes_portada():
+    """Cuatro pescados, uno por opción."""
     for x, z, k in ((-1.52, 3.05, 'caballa'), (1.52, 3.05, 'merluza'), (-1.52, 1.18, 'lenguado'), (1.52, 1.18, 'bacalao')): caja(2.86, 1.70, .10, mat('#141416', .5, coat=.15), (x, z, -.42), G((0, 0, 0)), bisel=.03); pescado((x - (.16 if k != 'lenguado' else .12), 0, z), k, 2.38)
     _claro(HUESO, 2.7, 2.35)
 
 
 @escena(mascara=True)
-def pes_caballa(): a = pescado((-.32, 0, 1.95), 'caballa', 5.15, incl=.06); frente(a); limon((2.0, -.7, .52), giro=.2, incl=.35, cab=1.05, esc=1.0); capsula_gel((-2.0, -.9, 0), giro=.3, esc=1.0); capsula_gel((-1.2, -1.2, 0), giro=-.4, esc=1.0); capsula_gel((-1.75, -1.6, 0), giro=.1, esc=1.0); _claro(LIMA, 4.0, 2.30)
+def pes_caballa(): a = pescado((-.32, 0, 1.98), 'caballa', 5.15, incl=.06); frente(a); limon((2.0, -.7, .52), giro=.2, incl=.35, cab=1.05, esc=1.0); capsula_gel((-2.0, -.9, 0), giro=.3, esc=1.0); capsula_gel((-1.2, -1.2, 0), giro=-.4, esc=1.0); capsula_gel((-1.75, -1.6, 0), giro=.1, esc=1.0); _claro(LIMA, 4.0, 2.30)
 
 
 @escena()
 def pes_grupos():
-    """Grasos (caballa, salmón) y magros (merluza, bacalao)."""
+    """Grasos (caballa, salmón) y magros (merluza, bacalao), en dos columnas."""
     for x, ks in ((-1.55, ('caballa', 'salmon')), (1.55, ('merluza', 'bacalao'))):
         for i, k in enumerate(ks): pescado((x - .16, 0, 3.08 - i * 1.90), k, 2.42)
     _oscuro(2.9, 2.30, foco=(0, 0, 2.2), contra='#e8f6ff')
@@ -551,7 +553,7 @@ def mag_fuerza():
 def mag_comida():
     """Semillas de zapallo, almendras y porotos negros (NIH: 156, 80 y 60 mg de magnesio)."""
     r_, h_, al = .93, .72, .62
-    for x, f in ((-2.02, lambda p: granos(p, r_ * .92, al, 420, ('#8FA85A', '#7C9648', '#A2B96C'), (.62, .30, 1.25), .115, '#6E8440')), (0, lambda p: almendras(p, r_ * .95, al, 70)), (2.02, lambda p: granos(p, r_ * .91, al, 210, ('#1D1719', '#2A2123', '#141012'), (.62, .52, 1.05), .155, '#171214', rug=.22))): bowl((x, 0, 0), r_, h_, '#141416' if x < 1 else '#ffffff'); f((x, 0, 0))
+    for x, f in ((-2.02, lambda p: granos(p, r_ * .85, al + .02, 420, ('#8FA85A', '#7C9648', '#A2B96C'), (.62, .30, 1.25), .115, '#6E8440')), (0, lambda p: almendras(p, r_ * .84, al, 64)), (2.02, lambda p: granos(p, r_ * .84, al + .02, 210, ('#1D1719', '#2A2123', '#141012'), (.62, .52, 1.05), .155, '#171214', rug=.22))): bowl((x, 0, 0), r_, h_, '#141416' if x < 1 else '#ffffff'); f((x, 0, 0))
     _claro(HUESO, 7.0, .55)
 
 

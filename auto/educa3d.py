@@ -181,12 +181,12 @@ def pan_integral():
 
 def fibra_dia():
     n = lambda tx, d, x, y: f'<div class="p" style="left:{x - 220}px;top:{y}px;width:440px;text-align:center;color:#fff"><div style="font-weight:900;font-size:64px;letter-spacing:-.03em;color:#C6F432;line-height:1">{tx}</div><div style="font-weight:800;font-size:27px;line-height:1.2;margin-top:8px">{d}</div></div>'
-    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('Así llegás a 25 g', 120)) + n('16 g', '200 g de lentejas cocidas', 295, 722) + n('4,4 g', '1 manzana con cáscara', 785, 722) + n('3,1 g', '1 banana', 295, 1070) + n('2 g', '1 rodaja de pan integral', 785, 1070) + p('Meta: EFSA (2010), adultos. Fibra: USDA FoodData Central. Valores aproximados.', 72, 1266, 20, 936, 'center', 'sm'), 'fib_dia')
+    b = placa('negro', chip('Es la C', 72, 164, 34, 'l') + tit(246, ('Así llegás a 25 g', 120)) + n('16 g', '200 g de lentejas cocidas', 295, 706) + n('4,4 g', '1 manzana con cáscara', 785, 706) + n('3,1 g', '1 banana', 295, 1070) + n('2 g', '1 rodaja de pan integral', 785, 1070) + p('Meta: EFSA (2010), adultos. Fibra: USDA FoodData Central. Valores aproximados.', 72, 1266, 20, 936, 'center', 'sm'), 'fib_dia')
     return [portada('fibra-dia'), b, cierre('fibra-dia', 'hueso', 'c_mandar_prote', 'Mandáselo al', 'que no come', 'verdura')]
 
 
 def musculo_grasa():
-    b = placa('negro', chip('Mito', 72, 164, 34, 'l') + tit(246, ('Un kilo', 160), ('es un kilo', 150)) + pie('Lo que cambia es cuánto lugar ocupa cada uno.', 1190, 36, ali='center'), 'mus_balanza')
+    b = placa('negro', chip('Mito', 72, 164, 34, 'l') + tit(240, ('Un kilo', 150), ('es un kilo', 140)) + pie('Lo que cambia es cuánto lugar ocupa cada uno.', 1190, 36, ali='center'), 'mus_balanza')
     c = placa('hueso', tit(172, ('La grasa ocupa', 124), ('18 % más', 176)) + rot('943 ml', 279, 1004, 66, 400, '1 kg de músculo', dfs=30) + rot('1.111 ml', 793, 1004, 66, 400, '1 kg de grasa', dfs=30) + pie('Están a escala. La diferencia real es menor que la de las fotos que circulan.', 1136, 32) + p('Cuenta con densidades de 1,06 g/ml (músculo) y 0,9 g/ml (grasa).', 72, 1262, 21, 936, 'center', 'sm'), 'mus_volumen')
     return [portada('musculo-grasa'), b, c, cierre('musculo-grasa', 'lima', 'c_mandar_creatina', 'Mandáselo al que', 'vive arriba', 'de la balanza')]
 
@@ -232,7 +232,7 @@ def whey_hombres():
 
 
 def pescado_graso():
-    b = placa('lima', chip('Es la A', 72, 164, 34) + tit(246, ('La caballa', 190)) + pie('Los pescados grasos son los que más omega 3 EPA y DHA traen. En cápsulas, mirá esos dos números por porción.', 1130, 32) + fuente('USDA FoodData Central.'), 'pes_caballa')
+    b = placa('lima', chip('Es la A', 72, 164, 34) + tit(246, ('La caballa', 190)) + pie('Los pescados grasos son los que más omega 3 (EPA y DHA) traen. En cápsulas, compará esos números.', 1134, 32) + fuente('USDA FoodData Central.'), 'pes_caballa')
     n = lambda tx, x, y: rot(tx, x, y, 32, 420)
     c = placa('negro', t('*Grasos*', 72, 210, 100) + t('Magros', 566, 210, 100) + n('Caballa', 270, 668) + n('Salmón', 270, 978) + n('Merluza', 790, 668) + n('Bacalao', 790, 978) + p('Sardina y arenque, también.', 60, 1052, 27, 420, 'center', peso=700) + p('Lenguado, también.', 580, 1052, 27, 420, 'center', peso=700) + pie('Los magros también son buena proteína: solo tienen muy poca grasa.', 1146, 32) + fuente('USDA FoodData Central.'), 'pes_grupos')
     return [portada('pescado-graso'), b, c, cierre('pescado-graso', 'hueso', 'c_mandar_prote', 'Mandáselo al', 'que nunca come', 'pescado', chip_='¿Cuántas veces por semana comés?')]
@@ -241,7 +241,7 @@ def pescado_graso():
 def magnesio_para_que():
     b = placa('negro', chip('Es la A', 72, 164, 34, 'l') + tit(246, ('Para los', 140), ('*músculos*', 150)) + pie('Contribuye al funcionamiento normal de los músculos y a disminuir el cansancio y la fatiga.', 1130) + fuente('EFSA, declaraciones de propiedades saludables.'), 'mag_fuerza')
     c = placa('hueso', tit(172, ('¿Dónde está', 140), ('en la comida?', 140)) + rot('156 mg', 210, 900, 62, 300, 'semillas<br>de zapallo', dfs=30) + rot('80 mg', 540, 900, 62, 300, 'almendras', dfs=30) + rot('60 mg', 870, 900, 62, 300, 'porotos<br>negros', dfs=30) + pie('Magnesio en un puñado de 28 g. Los porotos: media taza, ya cocidos.', 1130, 33, ali='center') + fuente('NIH, Office of Dietary Supplements.', 1262), 'mag_comida')
-    return [portada('magnesio-para-que'), b, c, cierre('magnesio-para-que', 'lima', 'c_guardar_magnesio', 'Mandáselo a', 'quien toma', ('magnesio', 150))]
+    return [portada('magnesio-para-que'), b, c, cierre('magnesio-para-que', 'lima', 'c_guardar_magnesio', ('Guardalo', 140), 'para tu próxima', ('compra', 140))]
 
 
 def bebida_vegetal():
@@ -258,7 +258,7 @@ def atun():
 def deshidratacion():
     b = placa('negro', chip('Es la A', 72, 164, 34, 'l') + tit(246, ('Con 70 kilos,', 126), ('es esto: 1,4 L', 126)) + pie('Perder en sudor más del 2 % de tu peso ya puede empeorar el rendimiento.', 1130) + fuente('ACSM, ejercicio y reposición de líquidos (2007).'), 'hid_botella')
     c = placa('hueso', tit(172, ('Pesate antes', 150), ('y después', 170)) + rot('Antes', 266, 1062, 44, 360) + rot('Después', 814, 1062, 44, 360) + pie('La diferencia es casi todo agua.', 1160, 38, ali='center') + fuente('ACSM, ejercicio y reposición de líquidos (2007).'), 'hid_pesate')
-    return [portada('deshidratacion'), b, c, cierre('deshidratacion', 'negro', 'c_guardar_shaker', 'Mandáselo al', 'que entrena', 'sin botella')]
+    return [portada('deshidratacion'), b, c, cierre('deshidratacion', 'negro', 'c_guardar_shaker', ('Guardalo', 140), 'para los días', ('de calor', 140))]
 
 
 def sueno():
