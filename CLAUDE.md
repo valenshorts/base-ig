@@ -40,17 +40,32 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## Bot de respuestas de Instagram (24/12)
-- **Los textos están en `auto/respuestas.py`** (precios tomados de `auto/catalogo.py`). Si cambia un precio: correr ese script y
-  volver a pegar en Business Suite los textos que cambiaron.
-- **Qué hay cargado en Meta Business Suite** (Bandeja de entrada → Automatizaciones, cuenta de BASE): saludo al primer mensaje,
-  4 preguntas frecuentes en Instagram y 7 respuestas por palabra clave. Se cargó todo APAGADO: se prende con el OK de Valentín.
-- **Cómo entrar:** el navegador de la app de Claude ya tiene la sesión de Instagram de BASE. En business.facebook.com se entra con
+Hay DOS cosas distintas. Hoy contesta la 1; la 2 está hecha, probada y sin conectar todavía.
+
+**1. Respuestas automáticas de Meta (PRENDIDAS desde el 24/12 con el OK de Valentín).** Saludo al primer mensaje, 4 preguntas frecuentes y
+7 respuestas por palabra clave (9 automatizaciones en Business Suite → Bandeja de entrada → Automatizaciones, cuenta de BASE).
+- Los textos salen de `auto/respuestas.py` (precios de `auto/catalogo.py`). Si cambia un precio: correr ese script y volver a pegar los que cambiaron.
+- **Cómo entrar:** el navegador de la app de Claude ya tiene la sesión de Instagram de BASE; en business.facebook.com se entra con
   «Continuar con Instagram». En el Chrome personal de Valentín no hay ninguna sesión de BASE.
-- **Mañas del editor de Meta:** guardar con un canal tildado PRENDE la automatización aunque diga «Off»; para cargar sin prender, dejar
-  los dos canales sin tildar. El texto hay que escribirlo con el teclado (completar el campo de una no lo registra). En las palabras
-  clave, esperar 2 segundos antes de cada Enter. La lista se actualiza recargando la página.
-- **El agente con IA de Meta no está habilitado para BASE:** pide un mínimo de conversaciones por mes y el enlace oficial manda a la
-  lista de espera. Volver a probar cuando haya más mensajes.
-- **Lo que sigue, si hace falta:** un bot propio en `web/netlify/functions` con la API oficial de mensajes, que sepa a qué historia
-  responde la persona y sume precios del catálogo.
-- Este repo es público: nunca guardar acá mensajes ni datos de clientes.
+- **Mañas del editor:** guardar con un canal tildado PRENDE la automatización aunque diga «Off»; prenderla desde la lista NO le pone el canal (hay que
+  entrar y tildar Instagram). El texto se escribe con el teclado (completar el campo de una no lo registra). En las palabras clave, esperar 2 segundos
+  antes de cada Enter. La lista se actualiza recargando la página.
+- El agente con IA de Meta no está habilitado para BASE (pide un mínimo de conversaciones por mes).
+
+**2. Asesor con IA propio** (Valentín, 24/12: «que esté hecho con IA, que responda específicamente a las cosas que le pregunta la gente»). Vive en
+`web/netlify/bot/` y se cuenta entero en `web/README.md`. Sabe precios, combos y envíos del catálogo, qué se publicó cada día (si preguntan «¿cuánto
+valen los 4?» de una historia, mira cuál era), arma el link del pedido y le pasa a Valentín lo que no sabe.
+- **Probarlo sin Instagram:** basesuplementos.netlify.app/asesor?prueba · tests: `node --test web/tests/*.test.mjs` (25).
+- **Prender o apagar:** `auto/asesor.json` (`apagado`, `prueba` = le contesta solo a `probar_con`, `activo`). Se lee de `main` al momento, sin publicar la
+  tienda. Pasarlo a `activo` necesita el OK de Valentín, y ese mismo día se apagan las 9 automatizaciones de Meta para que no contesten las dos.
+- **Conexión con Instagram:** basesuplementos.netlify.app/conectar (un botón, sin copiar claves). `GET /api/ig/conectar` dice si está conectado.
+  App de Meta «BASE publicador», panel developers.facebook.com, con el perfil de Facebook «Base Suplementos». Ya está cargado: configuración de inicio
+  «BASE asesor de mensajes» (solo Instagram; perfil, mensajes y comentarios), dirección de vuelta, avisos de mensajes nuevos, privacidad y categoría.
+  **Falta:** que Valentín acepte los permisos y publicar la app. Después, ver si llegan los mensajes de clientes que no tienen un rol en la app: si no
+  llegan, Meta pide revisión de la app y verificar el negocio.
+- La clave secreta de la app no se copia ni se escribe en ningún lado.
+
+**Publicar la tienda (`web/`) cuesta unos 15 créditos de Netlify de los 300 por mes, y si se acaban la tienda se pausa.** Juntar los cambios de `web/` en una
+sola subida. Los cambios fuera de `web/` no publican nada (lo decide `web/tools/hace_falta_publicar.sh`). El 24/12 se usaron unos 100.
+
+Este repo es público: nunca guardar acá mensajes ni datos de clientes.
