@@ -4,3 +4,4 @@ kit/_tmp_*
 out/
 web/node_modules/
 web/.netlify/
+web/public/version.txt

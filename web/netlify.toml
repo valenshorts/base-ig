@@ -1,10 +1,10 @@
 # Sitio de BASE (basesuplementos.netlify.app). En Netlify: base directory = web
 [build]
-  command = "python3 tools/extraer_catalogo.py"
+  command = "python3 tools/extraer_catalogo.py && echo $COMMIT_REF > public/version.txt"
   publish = "public"
   functions = "netlify/functions"
   # Solo vuelve a publicar cuando cambia algo de web/ (el resto del repo es Instagram)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+  ignore = "bash tools/hace_falta_publicar.sh"
 
 [functions]
   node_bundler = "esbuild"
