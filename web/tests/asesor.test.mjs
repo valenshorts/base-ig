@@ -99,7 +99,9 @@ test('mira la foto que mandan', async () => {
 });
 test('si la IA falla, contesta igual con los precios de la tienda', async () => {
   estado.msgs = [msj('m1', ANA, 'precio de la creatina', 60)];
-  assert.equal(await correr(async () => { throw new Error('caída'); }), 'contesto-sin-ia');
+  const cae = async () => { throw new Error('caída'); };
+  assert.equal(await correr(cae), 'reintentar'); assert.equal(await correr(cae), 'reintentar'); assert.equal(estado.mandados.length, 0);
+  assert.equal(await correr(cae), 'contesto-sin-ia');
   assert.match(texto(0), /Star \$23\.800/); assert.equal(estado.mandados[1].message.attachment.payload.elements.length, 3);
 });
 test('una mención en una historia no se contesta sola', async () => {
@@ -160,4 +162,9 @@ test('cuando el bot deriva, a Valentín le llega un aviso con quién es y qué n
   estado.msgs.push(msj('m9', YO, 'Hola Ana, te hago 5% por las 3', -3600)); await recordar(C, { ahora: AHORA + 4 * 3600e3 }); assert.deepEqual(await pendientes(), {});
   assert.equal(await esPanel('cualquiera'), false); const k = await llavePanel(); assert.equal(await esPanel(k), true); assert.equal(await llavePanel(), k);
   delete globalThis.asesorMandarDePrueba;
+});
+test('sin IA, a un chiste no se le contesta con una lista de precios: lo ve Valentín', async () => {
+  const { respaldo } = await import('../netlify/bot/respaldo.mjs');
+  const r = respaldo('jajaja me mató el video del shaker', true);
+  assert.doesNotMatch(r.texto, /\$/); assert.match(r.texto, /Valentín/); assert.equal(r.pasar.motivo, 'dato_que_no_se');
 });

@@ -24,7 +24,7 @@ export default async () => {
     if (antes[conv.id] === marca) { visto[conv.id] = marca; continue; }
     const r = await atender(c, conv, aj).catch(e => (console.error('asesor:', e.message), 'error'));
     hecho[r] = (hecho[r] || 0) + 1;
-    if (!['error', 'espera-a-valentin', 'sigue-escribiendo', 'ya-lo-atiende-otro'].includes(r)) visto[conv.id] = marca;
+    if (!['error', 'reintentar', 'espera-a-valentin', 'sigue-escribiendo', 'ya-lo-atiende-otro'].includes(r)) visto[conv.id] = marca;
   }
   if (JSON.stringify(visto) !== JSON.stringify(antes)) await s.setJSON('ig/visto', visto);
   await recordar(c).catch(e => console.error('recordar:', e.message));

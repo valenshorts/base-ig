@@ -15,6 +15,7 @@ const TEMAS = [
 export function respaldo(texto, primero) {
   const t = limpio(texto);
   const x = TEMAS.find(([, re]) => re.test(t));
-  const [r, tarjetas] = x ? x[2]() : [`Algunos precios, por transferencia o efectivo:\n\n• Creatina Star 300 g: ${$('68')}\n• Star Whey 2 lb: ${$('61')}\n• Las dos juntas, Combo Star: ${$('combo-star')}\n\nTodo el catálogo: ${SITIO}/ig\n${pedir}\n\n¿Qué estás buscando?`, []];
-  return { texto: (primero ? '¡Buenas! Soy el asistente automático de BASE 🤖\n\n' : '') + r, tarjetas, tema: x ? x[0] : 'otro' };
+  // Si no se sabe de qué habla (un chiste, un emoji, algo personal) no se le tira una lista de precios: lo ve Valentín
+  const [r, tarjetas] = x ? x[2]() : [`Te leí, y esto lo contesta Valentín en un rato. Si es por un precio o un pedido, el catálogo completo está en ${SITIO}/ig y el WhatsApp (solo mensajes) es ${WHATSAPP}.`, []];
+  return { texto: (primero ? '¡Buenas! Soy el asistente automático de BASE 🤖\n\n' : '') + r, tarjetas, tema: x ? x[0] : 'otro', pasar: x ? null : { motivo: 'dato_que_no_se', resumen: 'La IA no respondió y no supe de qué hablaba. Fijate vos.' } };
 }

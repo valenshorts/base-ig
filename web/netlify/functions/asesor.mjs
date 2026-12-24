@@ -3,7 +3,7 @@
 //   POST { mensajes:[{de:'persona'|'base', texto}], pieza? } → { texto, tarjetas, pedido }
 // La charla vive en el navegador: acá no se guarda lo que escribe la gente, solo contadores.
 import { responder, tarjeta } from '../bot/cerebro.mjs';
-import { hayIA, MODELO } from '../bot/ia.mjs';
+import { esperarIA, hayIA, MODELO } from '../bot/ia.mjs';
 import { piezasRecientes, piezaPorClave, ultimasPublicaciones } from '../bot/piezas.mjs';
 import { respaldo } from '../bot/respaldo.mjs';
 import { anotar, deHoy, temaDe, horaArg } from '../bot/memoria.mjs';
@@ -31,7 +31,7 @@ export default async (req) => {
   const primero = !mensajes.some(m => m.de === 'base');
   const [pieza, hoy, publicaciones] = await Promise.all([d.pieza ? piezaPorClave(d.pieza) : null, deHoy().catch(() => ({})), ultimasPublicaciones().catch(() => [])]);
   let x;
-  if (!hayIA() || (hoy.web_ia || 0) >= TOPE_DIA) x = { ...respaldo(ultimo.texto, primero), respaldo: true, creditos: 0, error: hayIA() ? 'tope del día' : 'IA no disponible' };
+  if ((hoy.web_ia || 0) >= TOPE_DIA || !(await esperarIA())) x = { ...respaldo(ultimo.texto, primero), respaldo: true, creditos: 0, error: hayIA() ? 'tope del día' : 'IA no disponible' };
   else x = await responder({ mensajes, contexto: { canal: pieza ? 'instagram' : 'web', primero, pieza, ahora: horaArg(), publicaciones }, ...(d.borrador ? { instrucciones: await borrador(), esfuerzo: ['low', 'medium', 'high'].includes(d.esfuerzo) ? d.esfuerzo : undefined } : {}) });
   if (x.error) console.error('asesor web:', x.error);
   await anotar({ web: 1, [x.respaldo ? 'web_respaldo' : 'web_ia']: 1, creditos: x.creditos || 0, pedidos: x.pedido ? 1 : 0, pases: x.pasar ? 1 : 0, temas: temaDe(ultimo.texto) }).catch(e => console.error('contador', String(e)));

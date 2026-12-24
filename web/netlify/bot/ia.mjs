@@ -2,16 +2,23 @@
 // y descuenta el uso de los créditos del plan (180 créditos por dólar).
 const PRECIO = { 'claude-haiku-5-5': [0.10, 0.50, 0.01, 0.12], 'claude-sonnet-5-6': [2, 10, 0.10, 2.5] }; // USD por millón: entrada, salida, caché leída, caché escrita
 export const MODELO = process.env.BOT_MODELO || 'claude-haiku-5-5';
-export const hayIA = () => !!(process.env.ANTHROPIC_BASE_URL && process.env.ANTHROPIC_API_KEY);
+const dato = n => process.env[n] || globalThis.Netlify?.env?.get?.(n) || '';
+export const hayIA = () => !!(dato('ANTHROPIC_BASE_URL') && dato('ANTHROPIC_API_KEY'));
+/** El 24/12/2026 una función recién arrancada no tuvo la clave de Netlify por un instante: se espera un poco antes de rendirse. */
+export async function esperarIA(ms = 3000) {
+  for (let t = 0; t < ms && !hayIA(); t += 250) await new Promise(ok => setTimeout(ok, 250));
+  if (!hayIA()) console.error('IA: falta la clave del AI Gateway. Hay:', Object.keys(process.env).filter(k => /ANTHROPIC|GEMINI|GATEWAY/.test(k)).join(', ') || 'ninguna');
+  return hayIA();
+}
 
 export async function claude({ system, messages, tools, modelo = MODELO, max_tokens = 1500, esfuerzo = 'low', espera = 25000 }) {
   const cuerpo = { model: modelo, max_tokens, system, messages, tools, output_config: { effort: esfuerzo } };
   let error;
   for (let intento = 0; intento < 3; intento++) {
     try {
-      const r = await fetch(`${process.env.ANTHROPIC_BASE_URL}/v1/messages`, {
+      const r = await fetch(`${dato('ANTHROPIC_BASE_URL')}/v1/messages`, {
         method: 'POST', signal: AbortSignal.timeout(espera),
-        headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+        headers: { 'content-type': 'application/json', 'x-api-key': dato('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01' },
         body: JSON.stringify(cuerpo),
       });
       const j = await r.json().catch(() => ({}));

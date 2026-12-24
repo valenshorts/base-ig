@@ -113,7 +113,7 @@ export async function responder({ mensajes, contexto = {}, llm = claude, modelo 
     if (!r.texto) throw new Error('se quedó sin respuesta');
   } catch (e) {
     const b = respaldo(ultimo, contexto.primero);
-    return { ...r, texto: b.texto, tarjetas: b.tarjetas, respaldo: true, error: String(e?.message || e).slice(0, 300) };
+    return { ...r, texto: b.texto, tarjetas: b.tarjetas, pasar: r.pasar || b.pasar, pedido: null, respaldo: true, error: String(e?.message || e).slice(0, 300) };
   }
   return r;
 }
