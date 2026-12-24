@@ -15,6 +15,7 @@ Reemplaza a las plantillas de emojis de `auto/piezas.py`, que quedan solo como r
 Al subir un cambio en `kit/estudio/**`, el workflow **estudio** renderiza en 14 máquinas SOLO las escenas nuevas o cambiadas y las guarda en `kit/banco3d` (no publica nada).
 Prueba rápida: `python kit/estudio/escenas.py nombre --pct 45 --muestras 20 --sal /tmp/prueba` (necesita `pip install bpy`). `--lista` muestra todas.
 `BASE_OSCURO=1` renderiza los sets lima y hueso en gris/negro.
+Cambiar un objeto de `objetos.py` u `objetos2.py` no vuelve a renderizar nada: para que se note en una escena ya hecha hay que tocar también la función de esa escena.
 
 ## Sumar un tema educativo
 Los 34 temas de `auto/banco.py` ya tienen el suyo. Para uno nuevo:
@@ -23,7 +24,7 @@ Los 34 temas de `auto/banco.py` ya tienen el suyo. Para uno nuevo:
 3. `python auto/educa3d.py /tmp/x id-del-tema` y mirar TODAS las placas a tamaño real; `python auto/educa3d.py /tmp/x historias` para las historias.
 4. `python scripts/revisar.py queue/AAAA-MM-DD` tiene que dar ✅ (los títulos no se pueden pisar, los precios tienen que existir).
 
-Estructura: portada con la pregunta (que NO adelante la respuesta) → la respuesta a la vista → un dato que dé ganas de mandar → cierre (`c_mandar_*`, `c_guardar_*`, `c_comentar`). Dos placas seguidas nunca llevan el mismo fondo.
+Estructura: portada con la pregunta (que NO adelante la respuesta) → la respuesta a la vista → un dato que dé ganas de mandar → cierre: el avión (`c_mandar_*`) va con «Mandáselo…», el señalador (`c_guardar_*`) con «Guardalo…» y el grupo (`c_comentar`) con una pregunta. Dos placas seguidas nunca llevan el mismo fondo.
 Cualquier objeto puede ser personaje: `cara3d()` y `brazos3d()` le ponen la misma cara de la serie (la papa, la birra, el salero, el terrón).
 
 ## Reglas
