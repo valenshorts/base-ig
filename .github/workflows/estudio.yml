@@ -1,0 +1,61 @@
+name: estudio
+# ESTUDIO 3D: renderiza (Blender) las escenas nuevas o cambiadas de kit/estudio/escenas.py y las guarda en kit/banco3d.
+# No publica nada: solo deja las fotos listas para que auto/ arme las placas. Se reparte en 14 máquinas (unos minutos).
+on:
+  push:
+    paths: ['kit/estudio/**', '.github/workflows/estudio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: estudio-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            kit
+            videos/fonts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1
+          pip install -q bpy==5.3.1 pillow numpy
+      - run: python kit/estudio/escenas.py --faltan --parte ${{ matrix.parte }}/14 --sal salida
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: salida
+          if-no-files-found: ignore
+          retention-days: 1
+  juntar:
+    needs: render
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: kit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          merge-multiple: true
+          path: kit/banco3d
+      - run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add kit/banco3d
+          git diff --cached --quiet && { echo "Nada nuevo."; exit 0; }
+          git commit -qm "Banco 3D: escenas renderizadas"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
+          exit 1

@@ -24,6 +24,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import piezas as P  # noqa: E402
+import feed3d as F3  # noqa: E402  (placas 3D; si falta una escena, sale la plantilla de piezas.py)
 from banco import TEMAS  # noqa: E402
 from catalogo import (PRODUCTOS, COMBOS, ORDEN_PRODUCTO_DIA, ORDEN_DESTACADO, COMPARACIONES,  # noqa: E402
                       MAYORISTAS, CONFIANZA)
@@ -38,11 +39,11 @@ def hoy_art():
     return dt.datetime.now(ART).date()
 
 
-def elegir_temas(fecha, n, usados, excluir=()):
+def elegir_temas(fecha, n, usados, excluir=(), con_post=True):
     """Los temas que nunca salieron primero (en orden del banco); después, el que hace más tiempo que no sale (≥ 30 días)."""
     lim = (fecha - dt.timedelta(days=30)).isoformat()
     cand = [t['id'] for t in TEMAS if usados.get(t['id'], '0000') < lim and t['id'] not in excluir]
-    cand.sort(key=lambda i: (usados.get(i, '0000'), [t['id'] for t in TEMAS].index(i)))
+    cand.sort(key=lambda i: (usados.get(i, '0000'), (i in F3.EDUCA) != con_post, [t['id'] for t in TEMAS].index(i)))   # con escena 3D: primero si ese día lleva post educativo; si no, se guardan
     if len(cand) < n:   # banco chico: repetir igual el más viejo
         resto = sorted((t['id'] for t in TEMAS if t['id'] not in cand and t['id'] not in excluir), key=lambda i: usados.get(i, '0000'))
         cand += resto
@@ -54,7 +55,7 @@ def eleccion(fecha, usados, excluir=()):
     n = fecha.toordinal()
     sem = n // 7
     educa_dia = wd in (0, 1, 3, 4, 6)
-    temas = elegir_temas(fecha, 1, usados, excluir)
+    temas = elegir_temas(fecha, 1, usados, excluir, educa_dia)
     tema = temas[0]
     el = {'fecha': fecha.isoformat(), 'dia': DIAS[wd], 'tema': tema}
     if educa_dia:
@@ -70,6 +71,8 @@ def eleccion(fecha, usados, excluir=()):
         el['post2'] = {'tipo': 'comparacion', 'i': sem % len(COMPARACIONES)}
     else:
         el['post2'] = {'tipo': 'destacado', 'k': ORDEN_DESTACADO[(sem * 2 + (wd == 6)) % len(ORDEN_DESTACADO)]}
+    if el['fecha'][5:] in F3.FECHAS:   # Navidad, fin de año y 1° de enero no llevan lo que tocaba
+        el['post2'] = dict(F3.FECHAS[el['fecha'][5:]])
     el['producto_dia'] = ORDEN_PRODUCTO_DIA[n % len(ORDEN_PRODUCTO_DIA)]
     if el['post2'].get('k') == el['producto_dia']:
         el['producto_dia'] = ORDEN_PRODUCTO_DIA[(n + 1) % len(ORDEN_PRODUCTO_DIA)]
@@ -79,6 +82,8 @@ def eleccion(fecha, usados, excluir=()):
 
 def titulo_post2(el):
     p = el['post2']
+    if p['tipo'] == 'fecha':
+        return F3.ESPECIAL[p['id']][2]
     if p['tipo'] == 'mayorista':
         return f"Para {MAYORISTAS[p['i']]['publico']}: [mayoristas]"
     if p['tipo'] == 'combo':
@@ -98,7 +103,7 @@ def visual_post2(el):
     elif p['tipo'] == 'comparacion':
         fotos = list(COMPARACIONES[p['i']])
     else:
-        fotos = [p['k']]
+        fotos = [p.get('k') or el['producto_dia']]
     w = 420 if len(fotos) == 2 else 520
     return P.tiles([(f, '') for f in fotos], 1010, w, 440)
 
@@ -109,23 +114,32 @@ def render_dia(el, out):
     t = TEMA[el['tema']]
     r = {}
     p1 = el['post1']
-    if p1['tipo'] == 'educa':
+    nuevo = F3.render_post(el, 'post1', f'{out}/post1')
+    if nuevo:
+        r['post1'] = nuevo
+    elif p1['tipo'] == 'educa':
         r['post1'] = P.post_educa(TEMA[p1['tema']], f'{out}/post1')
     else:
         r['post1'] = P.post_confianza(next(c for c in CONFIANZA if c['id'] == p1['id']), f'{out}/post1')
     p2 = el['post2']
-    if p2['tipo'] == 'mayorista':
+    nuevo = F3.render_post(el, 'post2', f'{out}/post2')
+    if nuevo:
+        r['post2'] = nuevo
+    elif p2['tipo'] == 'mayorista':
         r['post2'] = P.post_mayorista(MAYORISTAS[p2['i']], f'{out}/post2')
     elif p2['tipo'] == 'combo':
         r['post2'] = P.post_combo(COMBOS[p2['i']], f'{out}/post2')
     elif p2['tipo'] == 'comparacion':
         r['post2'] = P.post_comparacion(*COMPARACIONES[p2['i']], f'{out}/post2')
     else:
-        r['post2'] = P.post_destacado(p2['k'], f'{out}/post2')
+        r['post2'] = P.post_destacado(p2.get('k') or el['producto_dia'], f'{out}/post2')
     cuando = 'a las 13:00 en el post' if p1['tipo'] == 'educa' else 'en el reel de las 20:30'
     r['historia1'] = P.h_pregunta(t, cuando, f'{out}/historia1')
-    r['historia2'] = P.h_producto(el['producto_dia'], f'{out}/historia2')
-    if el['b2b']:
+    r['historia2'] = F3.render_historia_producto(el['producto_dia'], f'{out}/historia2') or P.h_producto(el['producto_dia'], f'{out}/historia2')
+    nuevo = F3.render_historia3(el, f'{out}/historia3')
+    if nuevo:
+        r['historia3'] = nuevo
+    elif el['b2b']:
         r['historia3'] = P.h_b2b(MAYORISTAS[p2['i']], f'{out}/historia3')
     else:
         r['historia3'] = P.h_adelanto(titulo_post2(el), visual_post2(el), f'{out}/historia3')
@@ -146,7 +160,10 @@ def textos(el):
     elif p2['tipo'] == 'comparacion':
         tx['post2'] = P.caption_comparacion(*COMPARACIONES[p2['i']])
     else:
-        tx['post2'] = P.caption_destacado(p2['k'])
+        tx['post2'] = P.caption_destacado(p2.get('k') or el['producto_dia'])
+    for q in ('post1', 'post2'):   # las placas 3D traen su propio texto
+        if F3.paginas(el, q):
+            tx[q] = F3.texto(el, q) or tx[q]
     tx['reel'] = P.caption_reel(t)
     return tx
 
@@ -169,7 +186,7 @@ def historial(el):
     p1, p2 = el['post1'], el['post2']
     d1 = f"[EDUCA] {P.limpio(t['titulo'])}" if p1['tipo'] == 'educa' else f"[CONFIANZA] {P.limpio(next(c for c in CONFIANZA if c['id'] == p1['id'])['titulo'])}"
     d2 = {'mayorista': '[MAYORISTAS]', 'combo': '[PRODUCTOS] combo', 'comparacion': '[PRODUCTOS] comparación',
-          'destacado': '[PRODUCTOS] destacado'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
+          'destacado': '[PRODUCTOS] destacado', 'fecha': '[FECHA]'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
     return (f"- {el['fecha']} (automático, auto/generar.py) · Post 13:00 {d1} · Post 19:30 {d2} · reel con voz «{P.limpio(t['reel']['gancho'])}» · "
             f"historias: pregunta del día, producto del día {PRODUCTOS[el['producto_dia']][1]}, "
             f"{'B2B MAYORISTA' if el['b2b'] else 'adelanto del post 19:30'}, cierre «{t['pregunta_final']}»\n")

@@ -27,7 +27,14 @@ PROHIBIDAS_N = sorted({sin_acentos(p) for p in PROHIBIDAS})
 
 def precios_validos():
     txt = open(os.path.join(KIT, 'README.md'), encoding='utf-8').read()
-    return set(re.findall(r'\$\s?[\d.]+\d', txt))
+    s = set(re.findall(r'\$\s?[\d.]+\d', txt))
+    try:   # precio de lista de la web y cuentas (por toma, por porción) que hace auto/etiquetas.py
+        sys.path.insert(0, os.path.join(RAIZ, 'auto'))
+        from etiquetas import precios_calculados
+        s |= precios_calculados()
+    except Exception as e:
+        print('aviso: sin precios calculados:', e)
+    return s
 
 
 def emoji_cmap():
