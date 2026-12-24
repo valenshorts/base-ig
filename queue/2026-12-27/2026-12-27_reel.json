@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuántos huevos son *25* *g*?",
+    "emoji": "🥚"
+   },
+   "voz": "¿Cuántos huevos son veinticinco gramos de proteína?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuántos huevos son 25 g de proteína?",
+    "opciones": [
+     [
+      "🥚",
+      "2"
+     ],
+     [
+      "🥚",
+      "4"
+     ],
+     [
+      "🥚",
+      "8"
+     ],
+     [
+      "🥚",
+      "12"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2
+   },
+   "voz": "Cuatro."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "≈ 25 g de proteína",
+    "valor": 4,
+    "unidad": "huevos grandes",
+    "emoji": "🥚"
+   },
+   "voz": "Cuatro huevos grandes."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "O *80* *g* de pechuga",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🍗",
+    "extra": "Ya cocida",
+    "extra_emoji": "✅"
+   },
+   "voz": "O unos ochenta gramos de pechuga cocida."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "whey_star_2lb_vainilla",
+    "nombre": "Star Whey",
+    "chip": "$81.900"
+   },
+   "voz": "O un scoop de esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "on_creatine",
+     "ena_truemade_vainilla",
+     "pote300",
+     "whey_star_2lb_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que cuenta proteínas. Pedí la tuya, link en la bio."
+  }
+ ]
+}
