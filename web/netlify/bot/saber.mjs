@@ -34,7 +34,7 @@ export const INSTRUCCIONES = rellenar(texto.instrucciones);
 export const HERRAMIENTAS = [
   {
     name: 'calcular_pedido',
-    description: 'Suma productos del catálogo, aplica el combo que más conviene y arma el link del pedido. Usala siempre que haya que sumar o cuando la persona quiere comprar. Devuelve los totales ya escritos: copialos tal cual.',
+    description: 'Suma productos del catálogo, aplica el combo que más conviene y arma el link del pedido. Usala siempre que haya que sumar o cuando la persona quiere comprar. Devuelve los totales ya escritos: copialos tal cual. No escribas nada antes de tener el resultado.',
     input_schema: {
       type: 'object',
       properties: {
@@ -57,7 +57,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: 'mostrar_productos',
-    description: 'Muestra tarjetas con foto, precio y botón de compra debajo de tu mensaje. Máximo 5.',
+    description: 'Muestra tarjetas con foto, precio y botón de compra debajo de tu mensaje. Máximo 5. En el mismo turno escribí la respuesta completa a lo que te preguntaron.',
     input_schema: {
       type: 'object',
       properties: { ids: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 5, description: 'ids del catálogo, el más recomendado primero' } },
@@ -66,7 +66,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: 'pasar_a_valentin',
-    description: 'Avisa a Valentín que este chat necesita que conteste una persona.',
+    description: 'Avisa a Valentín que este chat necesita que conteste una persona. En el mismo turno escribí la respuesta completa para la persona.',
     input_schema: {
       type: 'object',
       properties: {

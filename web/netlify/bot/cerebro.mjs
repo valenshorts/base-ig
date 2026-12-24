@@ -6,6 +6,7 @@ import { calcularPedido, PRODUCTO, COMBO, ENVIOS, SITIO, WHATSAPP, pesos, nombre
 import { claude, MODELO } from './ia.mjs';
 import { respaldo } from './respaldo.mjs';
 
+const SIN_VUELTA = new Set(['mostrar_productos', 'pasar_a_valentin']); // herramientas que no traen ningún dato para la respuesta
 const MONTO = /\$\s?\d[\d.,]*/g;
 const num = s => Number(String(s).replace(/[^\d]/g, ''));
 const FIJOS = new Set([
@@ -30,6 +31,7 @@ export function controlar(texto, { montos = new Set(), links = new Set(), person
   }
   if (/\b\d+([.,]\d+)?\s?(lucas|luca|k|mil pesos)\b/i.test(t)) f.push('escribí los precios completos, por ejemplo $23.800');
   if (/gracias|excelente elecci|con gusto|estimad[oa]/i.test(t)) f.push('usa una palabra prohibida (gracias, excelente elección, con gusto, estimado)');
+  if (/tarjetas? (est[aá]n?|abajo|debajo|con foto|del producto)|te (dejo|dejé|muestro|paso) las? tarjetas?/i.test(t)) f.push('habla de las tarjetas en vez de contestar: respondé la pregunta con los datos');
   if (/más vendid|en stock|hay stock|tenemos stock|garantiz/i.test(t)) f.push('promete stock, garantía o «más vendido», y no hay datos de eso');
   for (const m of t.matchAll(/(\d+)\s?%\s?(?:off|de descuento|menos|de rebaja)/gi)) if (Number(m[1]) !== 10) f.push(`promete un ${m[1]}% de descuento que no existe`);
   for (const u of t.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+(?:com|ar|app|me|net|org|io)(?:\/[^\s)]*)?/gi) || []) {
@@ -92,26 +94,26 @@ export async function responder({ mensajes, contexto = {}, llm = claude, modelo 
       r.creditos += j.creditos || 0;
       const usos = (j.content || []).filter(b => b.type === 'tool_use');
       const texto = plano((j.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim());
-      if (usos.length) {
+      const resultados = usos.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(usar(u, r, montos, links)) }));
+      // Si contestó en el mismo turno en que mostró tarjetas o avisó a Valentín, esa ya es la respuesta: otra vuelta la perdía
+      // («las tarjetas están abajo») y costaba el doble. Solo hay que seguir si pidió una cuenta o no escribió nada.
+      if (usos.length && (!texto || usos.some(u => !SIN_VUELTA.has(u.name)))) {
         charla.push({ role: 'assistant', content: j.content });
-        charla.push({ role: 'user', content: usos.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(usar(u, r, montos, links)) })) });
-        if (texto) r.borrador = texto; // a veces contesta y usa la herramienta en el mismo turno
+        charla.push({ role: 'user', content: [...resultados, { type: 'text', text: '[Sistema] La persona todavía no vio nada de lo que escribiste en este turno. Mandá ahora el mensaje completo, que conteste todo lo que preguntó.' }] });
         continue;
       }
-      const final = texto || r.borrador || '';
-      const malas = controlar(final, { montos, links, persona });
-      if (!malas.length) { r.texto = presentar(final, contexto); break; }
+      const malas = controlar(texto, { montos, links, persona });
+      if (!malas.length) { r.texto = presentar(texto, contexto); break; }
       r.fallas.push(...malas);
       if (++correcciones > 2) throw new Error('no pasó el control: ' + malas.join('; '));
-      charla.push({ role: 'assistant', content: j.content?.length ? j.content : [{ type: 'text', text: final || '…' }] });
-      charla.push({ role: 'user', content: [{ type: 'text', text: `[Control automático de BASE, no es la persona] Tu respuesta no salió porque ${malas.join('; ')}. Escribila de nuevo, completa y corregida, sin mencionar este control.` }] });
+      charla.push({ role: 'assistant', content: j.content?.length ? j.content : [{ type: 'text', text: texto || '…' }] });
+      charla.push({ role: 'user', content: [...resultados, { type: 'text', text: `[Control automático de BASE, no es la persona] Tu respuesta no salió porque ${malas.join('; ')}. Escribila de nuevo, completa y corregida, sin mencionar este control.` }] });
     }
     if (!r.texto) throw new Error('se quedó sin respuesta');
   } catch (e) {
     const b = respaldo(ultimo, contexto.primero);
     return { ...r, texto: b.texto, tarjetas: b.tarjetas, respaldo: true, error: String(e?.message || e).slice(0, 300) };
   }
-  delete r.borrador;
   return r;
 }
 
@@ -142,6 +144,12 @@ function usar(u, r, montos, links) {
 function presentar(t, c) {
   if (!c.primero || /asistente/i.test(t)) return t;
   return `¡Buenas! Soy el asistente de BASE 🤖 ${t.replace(/^¡?\s*(buenas|hola)[^\w¿¡]*\s*/i, '')}`;
+}
+
+/** El pedido como tarjeta, para Instagram: si el link no quedó escrito en el mensaje, sale como botón. */
+export function tarjetaPedido(p) {
+  const n = p.lineas.reduce((s, l) => s + l.cantidad * (COMBO[l.id]?.productos.length || 1), 0), id = p.lineas[0].id;
+  return { ...tarjeta(id), titulo: n > 1 ? `Tu pedido: ${n} productos` : 'Tu pedido', detalle: 'Elegís sabor y pagás', precio: p.total, link: `https://${p.link}`, boton: 'Ver mi pedido' };
 }
 
 /** Datos de una tarjeta para mostrar en el chat de la web o en Instagram. */

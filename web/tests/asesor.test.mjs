@@ -127,3 +127,21 @@ test('el pedido suma bien, aplica el mejor combo y el link se lee igual en la ti
   assert.equal(r.total_transferencia_o_efectivo, '$99.900'); assert.match(r.combo_aplicado, /Combo Star/);
   assert.deepEqual(decodificar(r.link_pedido.split('/p/')[1]), [{ id: 'combo-star', cantidad: 1, sabores: ['Chocolate', null] }]);
 });
+test('si contesta y muestra tarjetas en el mismo turno, esa es la respuesta y no se pide otra', async () => {
+  estado.msgs = [msj('m1', ANA, 'cual es mejor la ena o la star?', 60)]; let n = 0;
+  const llm = async () => { n++; return { content: [{ type: 'text', text: 'Por porción salen casi lo mismo: la Star $81.900 y la ENA $66.900. ¿Cuántos días entrenás?' }, { type: 'tool_use', id: 't', name: 'mostrar_productos', input: { ids: ['82', '61'] } }] }; };
+  assert.equal(await correr(llm), 'contesto'); assert.equal(n, 1);
+  assert.match(texto(0), /salen casi lo mismo/); assert.equal(estado.mandados[1].message.attachment.payload.elements.length, 2);
+});
+test('si el link del pedido no está en el texto, sale como botón', async () => {
+  estado.msgs = [msj('m1', ANA, 'quiero 2 creatinas star y una whey', 60)]; let n = 0;
+  const llm = async () => n++ ? { content: [{ type: 'text', text: 'Te sale $123.700. ¿Qué sabor querés?' }] } : { content: [{ type: 'tool_use', id: 't', name: 'calcular_pedido', input: { productos: [{ id: '68', cantidad: 2 }, { id: '61', cantidad: 1 }] } }] };
+  assert.equal(await correr(llm), 'contesto');
+  const e = estado.mandados[1].message.attachment.payload.elements[0];
+  assert.equal(e.title, 'Tu pedido: 3 productos'); assert.equal(e.buttons[0].title, 'Ver mi pedido'); assert.match(e.buttons[0].url, /\/p\/cs-68$/);
+});
+test('un mensaje que solo habla de las tarjetas no sale', async () => {
+  const { controlar } = await import('../netlify/bot/cerebro.mjs');
+  assert.ok(controlar('Las tarjetas están abajo con foto y precio.').length); assert.ok(controlar('Te dejo la tarjeta de la Star debajo.').length);
+  assert.deepEqual(controlar('Podés pagar con tarjeta por Mercado Pago. ¿Cuál querés?'), []);
+});

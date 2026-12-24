@@ -1,6 +1,6 @@
 // Decide si un chat de Instagram necesita respuesta y la manda. Lo llaman el aviso al instante (ig-aviso → ig-atender)
 // y la revisión de cada pocos minutos (ig-revisar), que agarra lo que el aviso no trajo.
-import { responder, tarjeta } from './cerebro.mjs';
+import { responder, tarjeta, tarjetaPedido } from './cerebro.mjs';
 import { respaldo } from './respaldo.mjs';
 import { hayIA, claude } from './ia.mjs';
 import { transcribir } from './audio.mjs';
@@ -111,8 +111,10 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
     const j = await IG.escribir(c.clave, persona, parte);
     anotado.enviados.push(j.message_id); anotado.textos.push(huella(parte));
   }
-  if (r.tarjetas?.length) {
-    try { const j = await IG.mandarTarjetas(c.clave, persona, r.tarjetas.map(tarjeta).filter(Boolean)); anotado.enviados.push(j.message_id); }
+  const cartas = (r.tarjetas || []).map(tarjeta).filter(Boolean);
+  if (r.pedido && !r.texto.includes(r.pedido.link)) cartas.unshift(tarjetaPedido(r.pedido));
+  if (cartas.length) {
+    try { const j = await IG.mandarTarjetas(c.clave, persona, cartas); anotado.enviados.push(j.message_id); }
     catch (e) { console.error('tarjetas:', e.message); }
   }
   anotado.enviados = anotado.enviados.filter(Boolean).slice(-40); anotado.textos = anotado.textos.slice(-40);

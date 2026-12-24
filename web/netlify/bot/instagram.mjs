@@ -47,7 +47,7 @@ export const mandarTarjetas = (clave, persona, tarjetas) => api(clave, 'me/messa
     recipient: { id: persona },
     message: { attachment: { type: 'template', payload: { template_type: 'generic', elements: tarjetas.map(t => ({
       title: t.titulo.slice(0, 80), subtitle: `${t.precio} por transferencia o efectivo · ${t.detalle}`.slice(0, 80), image_url: t.foto,
-      default_action: { type: 'web_url', url: t.link }, buttons: [{ type: 'web_url', url: t.link, title: 'Lo quiero' }],
+      default_action: { type: 'web_url', url: t.link }, buttons: [{ type: 'web_url', url: t.link, title: t.boton || 'Lo quiero' }],
     })) } } },
   },
 });
