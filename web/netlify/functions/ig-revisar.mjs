@@ -1,18 +1,17 @@
 // Cada 3 minutos (de 8 a 2, hora argentina) mira si quedó algún mensaje sin contestar.
-import { conexion, conversaciones, renovar } from '../bot/instagram.mjs';
+import { conexion, conversaciones } from '../bot/instagram.mjs';
 import { ajustes, atender, limpiar, recordar } from '../bot/atender.mjs';
 import { avisarCada } from '../bot/avisos.mjs';
 import { revisarComentarios } from '../bot/comentarios.mjs';
 import { tienda } from '../bot/memoria.mjs';
 
 export default async () => {
-  let c = await conexion();
+  const c = await conexion();
   if (!c) return;
   const aj = await ajustes();
   if (aj.instagram === 'apagado' && !['prueba', 'activo'].includes(aj.comentarios)) return;
-  c = await renovar(c).catch(e => (console.error('renovar:', e.message), c));
   let recientes;
-  try { recientes = (await conversaciones(c.clave)).filter(x => Date.now() - Date.parse(x.updated_time) < 23 * 3600e3); }
+  try { recientes = (await conversaciones(c)).filter(x => Date.now() - Date.parse(x.updated_time) < 23 * 3600e3); }
   catch (e) {
     console.error('no pude leer Instagram:', e.message);
     if (e.codigo === 190) await avisarCada(24, 'clave', { titulo: 'El bot se desconectó de Instagram', cuerpo: 'La clave dejó de servir. Decile a Claude que lo vuelva a conectar.', url: '/avisos', marca: 'clave' });

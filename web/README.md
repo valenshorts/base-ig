@@ -21,11 +21,12 @@
 - `netlify/bot/atender.mjs`: cuándo contesta en Instagram. Si Valentín escribe a mano, el bot se calla 20 minutos en ese chat.
   Si la IA falla, prueba dos veces más en los minutos siguientes antes de mandar la respuesta fija (`respaldo.mjs`).
 - `netlify/bot/avisos.mjs` + `/avisos`: notificación al celu de Valentín cuando el bot lo necesita, y un recordatorio a las 2 horas
-  si no contestó. El link privado aparece en `/conectar` después de pegar la clave.
+  si no contestó. Se activa entrando desde el celu por `/conectar`.
 - `netlify/bot/comentarios.mjs`: si alguien comenta preguntando un precio, le escribe por privado. **Apagado** hasta el OK de Valentín.
 - **Prender, apagar o probar sin publicar:** `auto/asesor.json` del repo (`apagado`, `prueba` o `activo`, y los topes).
 - `/api/asesor/resumen`: cuántas consultas por día y de qué tema. Nunca se guarda lo que escribe la gente.
-- La clave de Instagram se carga una sola vez en `/conectar`, vive en Netlify Blobs y se renueva sola.
+- **Conectar Instagram:** `/conectar` → botón → permiso de Meta (app «BASE publicador», configuración 1175780945421624). La clave
+  no vence, vive en Netlify Blobs y nadie la copia ni la ve (`functions/ig-entrar.mjs`). Solo acepta @basesuplementos.ar.
 - Pruebas: `node --test tests/*.test.mjs`.
 
 ## Netlify

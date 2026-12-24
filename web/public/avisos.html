@@ -39,6 +39,7 @@ function pintar(){
   $('lista').replaceChildren(...(d.esperan.length?d.esperan.map(x=>{const a=document.createElement('a');a.className='f';a.href='https://ig.me/m/'+encodeURIComponent(x.usuario);const s=document.createElement('span'),b=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');b.textContent='@'+x.usuario;t.textContent=x.motivo+' · '+hace(x.t);e.textContent='Abrir';s.append(b,t);a.append(s,e);return a}):[Object.assign(document.createElement('p'),{textContent:'Nadie por ahora.'})]));
 }
 async function arrancar(){
+  if(!k){location.replace('/conectar');return}
   try{d=await api()}catch(e){ver('');decir(e.message);return}
   if(ios&&!instalada){ver('instalar');return}
   if(!('serviceWorker'in navigator)||!('PushManager'in window)){ver('');decir('Este navegador no puede recibir avisos. Probá con el celu.');return}

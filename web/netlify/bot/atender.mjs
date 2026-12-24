@@ -25,6 +25,7 @@ export async function ajustes() {
 }
 
 const de = m => String(m.from?.id || '');
+const nuestro = (m, yo) => de(m) === yo || String(m.from?.username || '').toLowerCase() === IG.CUENTA;
 const adjuntos = m => (m.attachments?.data || []);
 const urlDe = a => a.image_data?.url || a.file_url || a.audio_data?.url || a.video_data?.url || '';
 const esImagen = a => !!a.image_data || /^image\//.test(a.mime_type || '');
@@ -41,9 +42,9 @@ async function bajarImagen(url) {
 /** Pasa los mensajes de Instagram a lo que entiende el cerebro. Las fotos y audios, solo los de la última tanda. */
 export async function traducir(msgs, yo) {
   const r = [];
-  let tanda = msgs.length; while (tanda > 0 && de(msgs[tanda - 1]) !== yo) tanda--;
+  let tanda = msgs.length; while (tanda > 0 && !nuestro(msgs[tanda - 1], yo)) tanda--;
   for (const [i, m] of msgs.entries()) {
-    const x = { de: de(m) === yo ? 'base' : 'persona', texto: m.message || '' };
+    const x = { de: nuestro(m, yo) ? 'base' : 'persona', texto: m.message || '' };
     if (x.de === 'persona') for (const a of adjuntos(m)) {
       const nueva = i >= tanda;
       if (esImagen(a)) { if (nueva && !x.imagen) x.imagen = await bajarImagen(urlDe(a)).catch(() => null); x.texto ||= x.imagen ? '(mandó esta foto)' : '(mandó una foto)'; }
@@ -59,7 +60,7 @@ export async function traducir(msgs, yo) {
 }
 
 // Los mensajes de BASE que escribió Valentín con sus manos: los del bot quedan anotados al mandarlos
-const aMano = (msgs, yo, memo) => msgs.filter(m => de(m) === yo && !memo.enviados.includes(m.id) && !memo.textos?.includes(huella(m.message)));
+const aMano = (msgs, yo, memo) => msgs.filter(m => nuestro(m, yo) && !memo.enviados.includes(m.id) && !memo.textos?.includes(huella(m.message)));
 
 /** Chats que esperan a Valentín: { persona: { t, motivo, usuario, conv } }. Se borran cuando él contesta. */
 export const pendientes = async () => (await tienda().get('avisos/pendientes', { type: 'json' }).catch(() => null)) || {};
@@ -74,7 +75,7 @@ export async function recordar(c, { ahora = Date.now(), aviso = avisar } = {}) {
   const hora = new Date(ahora - 3 * HORA).getUTCHours();
   for (const [persona, x] of Object.entries(await pendientes())) {
     const memo = (await tienda().get(`ig/chat/${persona}`, { type: 'json' }).catch(() => null)) || { enviados: [], textos: [] };
-    const msgs = await IG.mensajesDe(c.clave, x.conv).catch(() => []);
+    const msgs = await IG.mensajesDe(c, x.conv).catch(() => []);
     if (aMano(msgs, String(c.id), memo).some(m => Date.parse(m.created_time) > x.t) || ahora - x.t > 48 * HORA) { await esperar(persona, null); continue; }
     if (x.recordado || ahora - x.t < 2 * HORA || hora < 9 || hora >= 23) continue;
     await aviso({ titulo: `@${x.usuario} todavía te espera`, cuerpo: `${TITULOS[x.motivo] || 'Te necesita'}. El bot ya le dijo que le contestás vos.`, url: chatCon(x.usuario), marca: persona });
@@ -86,8 +87,8 @@ const chatCon = usuario => (usuario ? `https://ig.me/m/${usuario}` : 'https://ww
 /** Devuelve qué hizo, en una palabra: sirve para los registros y para las pruebas. */
 export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)), llm = claude } = {}) {
   const yo = String(c.id), s = tienda();
-  let msgs = await IG.mensajesDe(c.clave, conv.id);
-  if (!msgs.length || de(msgs.at(-1)) === yo) return 'al-dia';
+  let msgs = await IG.mensajesDe(c, conv.id);
+  if (!msgs.length || nuestro(msgs.at(-1), yo)) return 'al-dia';
   let ult = msgs.at(-1), t = Date.parse(ult.created_time);
   if (t < c.desde) return 'anterior-a-conectar';
   if (ahora - t > 23 * HORA) return 'fuera-de-24-horas';
@@ -104,8 +105,8 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   // La gente escribe de a pedacitos: espera a que termine
   if (ahora - t < aj.espera_segundos * 1000) {
     await dormir(aj.espera_segundos * 1000 - (ahora - t));
-    msgs = await IG.mensajesDe(c.clave, conv.id);
-    if (de(msgs.at(-1)) === yo) return 'al-dia';
+    msgs = await IG.mensajesDe(c, conv.id);
+    if (nuestro(msgs.at(-1), yo)) return 'al-dia';
     if (msgs.at(-1).id !== ult.id) return 'sigue-escribiendo'; // el aviso de ese mensaje nuevo (o la revisión) lo contesta
   }
   // Un solo proceso contesta cada mensaje
@@ -118,7 +119,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   const pieza = ref ? await buscarPieza(ref.story.reply_to.id).catch(() => null) : null;
   const mensajes = await traducir(msgs, yo);
   const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
-  const primero = !msgs.some(m => de(m) === yo && ahora - Date.parse(m.created_time) < 72 * HORA);
+  const primero = !msgs.some(m => nuestro(m, yo) && ahora - Date.parse(m.created_time) < 72 * HORA);
   const contexto = { canal: 'instagram', primero, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg(), publicaciones: await ultimasPublicaciones().catch(() => []) };
   if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
 
@@ -138,18 +139,18 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   }
 
   // Si mientras pensaba contestó Valentín, no se mete
-  const fin = await IG.mensajesDe(c.clave, conv.id);
-  if (de(fin.at(-1)) === yo) return 'contesto-valentin';
+  const fin = await IG.mensajesDe(c, conv.id);
+  if (nuestro(fin.at(-1), yo)) return 'contesto-valentin';
 
   const anotado = { enviados: memo.enviados, textos: memo.textos || [], hoy: { [dia]: van + 1 }, ...(r.pasar ? { pase: { motivo: r.pasar.motivo, t: ahora } } : memo.pase ? { pase: memo.pase } : {}) };
   for (const parte of IG.partir(r.texto)) {
-    const j = await IG.escribir(c.clave, persona, parte);
+    const j = await IG.escribir(c, persona, parte);
     anotado.enviados.push(j.message_id); anotado.textos.push(huella(parte));
   }
   const cartas = (r.tarjetas || []).map(tarjeta).filter(Boolean);
   if (r.pedido && !r.texto.includes(r.pedido.link)) cartas.unshift(tarjetaPedido(r.pedido));
   if (cartas.length) {
-    try { const j = await IG.mandarTarjetas(c.clave, persona, cartas); anotado.enviados.push(j.message_id); }
+    try { const j = await IG.mandarTarjetas(c, persona, cartas); anotado.enviados.push(j.message_id); }
     catch (e) { console.error('tarjetas:', e.message); }
   }
   anotado.enviados = anotado.enviados.filter(Boolean).slice(-40); anotado.textos = anotado.textos.slice(-40);

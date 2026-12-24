@@ -21,7 +21,7 @@ export const quiereComprar = (texto, palabra = '') => {
 
 export async function atenderComentario(c, id, aj, { ahora = Date.now(), llm = claude } = {}) {
   if (!['prueba', 'activo'].includes(aj.comentarios)) return 'apagado';
-  const s = tienda(), com = await IG.comentario(c.clave, id);
+  const s = tienda(), com = await IG.comentario(c, id);
   const de = com.from || {}, usuario = de.username || com.username || '';
   if (!usuario || usuario === IG.CUENTA || String(de.id) === String(c.id)) return 'propio';
   if (aj.comentarios === 'prueba' && !aj.probar_con.includes(usuario)) return 'apagado';
@@ -36,12 +36,12 @@ export async function atenderComentario(c, id, aj, { ahora = Date.now(), llm = c
   if (r.respaldo) { await s.delete(`ig/turno/com-${id}`); return 'reintentar'; }
   let texto = r.texto;
   if (r.pedido && !texto.includes(r.pedido.link)) texto += `\n\nTu pedido armado: ${r.pedido.link}`;
-  const [parte] = IG.partir(texto), j = await IG.escribirPorComentario(c.clave, id, parte);
+  const [parte] = IG.partir(texto), j = await IG.escribirPorComentario(c, id, parte);
   if (j.recipient_id) {
     const k = `ig/chat/${j.recipient_id}`, memo = (await s.get(k, { type: 'json' }).catch(() => null)) || { enviados: [], textos: [], hoy: {} };
     await s.setJSON(k, { ...memo, enviados: [...memo.enviados, j.message_id].filter(Boolean).slice(-40), textos: [...(memo.textos || []), huella(parte)].slice(-40) });
   }
-  await IG.contestarComentario(c.clave, id, EN_PUBLICO[Number(BigInt(String(id).replace(/\D/g, '') || 0) % 3n)]).catch(e => console.error('respuesta pública:', e.message));
+  await IG.contestarComentario(c, id, EN_PUBLICO[Number(BigInt(String(id).replace(/\D/g, '') || 0) % 3n)]).catch(e => console.error('respuesta pública:', e.message));
   await anotar({ comentarios: 1, ig_ia: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0 }).catch(() => {});
   return 'contesto';
 }
@@ -50,10 +50,10 @@ export async function atenderComentario(c, id, aj, { ahora = Date.now(), llm = c
 export async function revisarComentarios(c, aj, opciones) {
   if (!['prueba', 'activo'].includes(aj.comentarios)) return {};
   const s = tienda(), antes = (await s.get('ig/comentarios', { type: 'json' }).catch(() => null)) || {}, ahora = {}, hecho = {};
-  for (const m of await IG.publicaciones(c.clave)) {
+  for (const m of await IG.publicaciones(c)) {
     ahora[m.id] = m.comments_count || 0;
     if (!m.comments_count || antes[m.id] === m.comments_count) continue;
-    for (const x of await IG.comentariosDe(c.clave, m.id)) {
+    for (const x of await IG.comentariosDe(c, m.id)) {
       const r = await atenderComentario(c, x.id, aj, opciones).catch(e => (console.error('comentario:', e.message), 'error'));
       hecho[r] = (hecho[r] || 0) + 1;
       if (['error', 'reintentar'].includes(r)) delete ahora[m.id];

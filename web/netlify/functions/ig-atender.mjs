@@ -10,7 +10,7 @@ export default async (req) => {
   const aj = await ajustes();
   if (comentario) return void console.log('comentario:', await atenderComentario(c, comentario, aj));
   if (!persona || aj.instagram === 'apagado') return;
-  const conv = await conversacionDe(c.clave, persona);
+  const conv = await conversacionDe(c, persona);
   console.log('asesor:', conv ? await atender(c, conv, aj) : 'sin-chat');
 };
 export const config = { path: '/api/ig/atender', background: true, rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

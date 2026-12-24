@@ -17,12 +17,13 @@ before(async () => {
       if (u.pathname === '/ajustes') return j(estado.ajustes);
       if (u.pathname.startsWith('/piezas/')) return u.pathname.includes('2026-12-2') || true ? j(estado.piezas) : j({}, 404);
       if (u.pathname === '/foto.png') { r.writeHead(200, { 'content-type': 'image/png' }); return r.end(PNG); }
-      if (p === 'me') return j({ user_id: YO, username: q.headers.authorization === 'Bearer ' + 'x'.repeat(80) ? 'otra.cuenta' : 'basesuplementos.ar' });
-      if (p === 'me/conversations') return j({ data: [{ id: 'conv1', updated_time: hace(5) }] });
-      if (p === 'me/subscribed_apps') return j({ success: true });
+      if (p === 'me/assigned_instagram_accounts') return j({ data: [{ id: YO, username: q.headers.authorization === 'Bearer ' + 'x'.repeat(80) ? 'otra.cuenta' : 'basesuplementos.ar' }] });
+      if (p === 'oauth/access_token') return j(u.searchParams.get('code') === 'bueno' && u.searchParams.get('code_verifier')?.length > 40 ? { access_token: 'y'.repeat(80) } : { error: { message: 'código malo' } });
+      if (p === YO + '/conversations') return j({ data: [{ id: 'conv1', updated_time: hace(5) }] });
+      if (p === YO + '/subscribed_apps') return j({ success: true });
       if (/^\d+\/replies$/.test(p)) { estado.publicos.push([p.split('/')[0], JSON.parse(b).message]); return j({ id: 'r1' }); }
       if (p === '700001' || p === '700002') return j(estado.comentarios[p]);
-      if (p === 'me/messages') { const d = JSON.parse(b); estado.mandados.push(d); const id = 'bot' + estado.mandados.length; estado.msgs.push(msj(id, YO, d.message.text || '', 0)); return j({ recipient_id: d.recipient.id, message_id: id }); }
+      if (p === YO + '/messages') { const d = JSON.parse(b); estado.mandados.push(d); const id = 'bot' + estado.mandados.length; estado.msgs.push(msj(id, YO, d.message.text || '', 0)); return j({ recipient_id: d.recipient.id, message_id: id }); }
       if (p === 'conv1') { estado.lecturas++; const m = estado.enLectura?.[estado.lecturas]; if (m) estado.msgs.push(m); return j({ messages: { data: [...estado.msgs].reverse() } }); }
       j({ error: { code: 100, message: 'ruta ' + p } }, 400);
     });
@@ -111,7 +112,7 @@ test('una mención en una historia no se contesta sola', async () => {
 });
 test('la clave de otra cuenta se rechaza y la de BASE se guarda', async () => {
   const { conectar } = await import('../netlify/bot/instagram.mjs');
-  await assert.rejects(conectar('x'.repeat(80)), /no de @basesuplementos\.ar/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), false);
+  await assert.rejects(conectar('x'.repeat(80)), /tiene que ser @basesuplementos\.ar/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), false);
   assert.deepEqual(await conectar('y'.repeat(80)), { usuario: 'basesuplementos.ar', avisos: true });
 });
 test('los textos largos se parten y nunca pasan de 1000 bytes', async () => {
@@ -194,4 +195,14 @@ test('al llegar al tope de créditos del mes contesta con textos fijos y avisa u
   const mes = 'mes/' + new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7); asesorTiendaDePrueba.mapa.set(mes, JSON.stringify({ creditos: 121 }));
   estado.msgs = [msj('m1', ANA, 'precio de la creatina', 60)]; let uso = false;
   assert.equal(await correr(async () => { uso = true; }), 'contesto-sin-ia'); assert.equal(uso, false); assert.ok(asesorTiendaDePrueba.mapa.has('avisos/ultimo/tope'));
+});
+test('conectar con Instagram: va al permiso de Meta con PKCE, guarda la clave y nunca la muestra', async () => {
+  const { default: f } = await import('../netlify/functions/ig-entrar.mjs');
+  const ir = async url => (await f(new Request(url))).headers.get('location');
+  const d = new URL(await ir('https://x/api/ig/entrar')); assert.equal(d.hostname, 'www.facebook.com'); assert.equal(d.searchParams.get('code_challenge_method'), 'S256');
+  const st = d.searchParams.get('state');
+  assert.match(await ir('https://x/api/ig/volver?code=bueno&state=inventado0000000000000000'), /error=/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), false);
+  const fin = await ir(`https://x/api/ig/volver?code=bueno&state=${st}`); assert.match(fin, /^\/avisos\?k=/); assert.doesNotMatch(fin, /yyyy/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), true);
+  assert.match(await ir(`https://x/api/ig/volver?code=bueno&state=${st}`), /error=/, 'cada permiso sirve una sola vez');
+  const st2 = new URL(await ir('https://x/api/ig/entrar?solo')).searchParams.get('state'); assert.equal(await ir(`https://x/api/ig/volver?code=bueno&state=${st2}`), '/conectar?listo');
 });
