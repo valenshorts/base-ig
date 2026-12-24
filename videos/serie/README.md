@@ -18,7 +18,7 @@ Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho, mate
 - **Cierre: 2,5 s justos** (pedido de Valentín, 24/12). En los últimos 0,3 s el cartel sube y aparece el primer cuadro, así el reel vuelve a empezar sin corte. Se calcula solo: no hay que tocar nada.
 - El volumen se ajusta solo a -14,5 LUFS. El pote habla en masculino («nací pelado»), porque la voz es la de Valentín.
 1. `cd videos/serie/motor && npm install` · `python3 videos/serie/hacer.py hoja <id> --fake` y MIRAR la hoja (no gasta voz).
-2. Subirlo a una rama: el workflow genera voz y video (14 capítulos tardan unos 15 minutos). Mirar `listos/<id>_hoja.jpg` y chequear la voz con `oir.py`. Recién ahí, a main con `git merge --squash` (los videos de prueba no quedan en el historial) y borrar la rama.
+2. Subirlo a una rama: el workflow genera voz y video (14 capítulos tardan unos 15 minutos). Mirar `listos/<id>_hoja.jpg` y chequear la voz con `oir.py`. Recién ahí, a main con `git merge --squash` (los videos de prueba no quedan en el historial).
 - Los personajes no cambian de color entre capítulos: copiar `personaje` del último capítulo donde salió (creatina: `unpoquito`; whey: `nochebuena`).
 - El shaker es alto: con frases de 3 renglones usar `cam: medio`, si no el texto pisa la tapa.
 - `extras/`: primeras muestras (22/12).
