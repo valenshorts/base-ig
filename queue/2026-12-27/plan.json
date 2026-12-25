@@ -10,18 +10,12 @@
   },
   {
    "id": "post1",
-   "tipo": "post",
+   "tipo": "reel",
    "hora": "13:00",
-   "imagenes": [
-    "post1_1.jpg",
-    "post1_2.jpg",
-    "post1_3.jpg",
-    "post1_4.jpg",
-    "post1_5.jpg",
-    "post1_6.jpg",
-    "post1_7.jpg"
-   ],
-   "texto": "post1.txt"
+   "video": "post1.mp4",
+   "portada": "post1_1.jpg",
+   "texto": "post1.txt",
+   "corto": "actividad-semana 4db7ffae69973d40"
   },
   {
    "id": "historia2",

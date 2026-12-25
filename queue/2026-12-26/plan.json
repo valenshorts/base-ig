@@ -10,13 +10,12 @@
   },
   {
    "id": "post1",
-   "tipo": "post",
+   "tipo": "reel",
    "hora": "13:00",
-   "imagenes": [
-    "post1_1.jpg"
-   ],
+   "video": "post1.mp4",
+   "portada": "post1_1.jpg",
    "texto": "post1.txt",
-   "serie": "historieta:creatina"
+   "corto": "frutas-dia 6333e3b7d3e07faa"
   },
   {
    "id": "historia2",
