@@ -24,6 +24,11 @@ export async function ajustes() {
   } catch { return (await tienda().get('ig/ajustes', { type: 'json' }).catch(() => null)) || base; }
 }
 
+// Las respuestas automáticas de Meta (auto/respuestas.py). El saludo no contesta nada: el asesor habla igual. Las de palabra
+// clave sí contestan, salvo cuando estamos probando.
+const SALUDO_META = /^¡Buenas! 👋 Esta respuesta es automática/;
+const CLAVE_META = /^(?:Por|Creatinas, por|Proteínas, por|Combos, por) transferencia o efectivo:|^📦 Enviamos a todo el país, a cargo|^Sí, vendemos por mayor a gimnasios/;
+
 const de = m => String(m.from?.id || '');
 const nuestro = (m, yo) => de(m) === yo || String(m.from?.username || '').toLowerCase() === IG.CUENTA;
 const adjuntos = m => (m.attachments?.data || []);
@@ -87,17 +92,22 @@ const chatCon = usuario => (usuario ? `https://ig.me/m/${usuario}` : 'https://ww
 /** Devuelve qué hizo, en una palabra: sirve para los registros y para las pruebas. */
 export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)), llm = claude } = {}) {
   const yo = String(c.id), s = tienda();
-  let msgs = await IG.mensajesDe(c, conv.id);
+  const leer = async () => (await IG.mensajesDe(c, conv.id)).filter((m, _, l) => {
+    if (!nuestro(m, yo) || !m.message) return true;
+    return !SALUDO_META.test(m.message) && !(CLAVE_META.test(m.message) && l.some(x => aj.probar_con.includes(x.from?.username)));
+  });
+  let msgs = await leer();
   if (!msgs.length || nuestro(msgs.at(-1), yo)) return 'al-dia';
   let ult = msgs.at(-1), t = Date.parse(ult.created_time);
   if (t < c.desde) return 'anterior-a-conectar';
   if (ahora - t > 23 * HORA) return 'fuera-de-24-horas';
   const persona = de(ult), usuario = ult.from?.username || '';
-  if (aj.instagram !== 'activo' && !(aj.instagram === 'prueba' && aj.probar_con.includes(usuario))) return 'apagado';
+  const memo = (await s.get(`ig/chat/${persona}`, { type: 'json' })) || { enviados: [], hoy: {} };
+  const deComentario = aj.comentarios === 'activo' && memo.comentario && ahora - memo.comentario < 7 * 24 * HORA; // el bot abrió esta charla: la sigue
+  if (aj.instagram !== 'activo' && !(aj.instagram === 'prueba' && aj.probar_con.includes(usuario)) && !deComentario) return 'apagado';
   if (ult.story?.mention) return 'mencion';
 
   // ¿Escribió Valentín a mano? Lo que mandó el bot está anotado; el resto de los mensajes de BASE son de él.
-  const memo = (await s.get(`ig/chat/${persona}`, { type: 'json' })) || { enviados: [], hoy: {} };
   const suyos = aMano(msgs, yo, memo).filter(m => Date.parse(m.created_time) >= c.desde);
   const humano = suyos.length ? Date.parse(suyos.at(-1).created_time) : 0;
   if (humano && t - humano < 12 * HORA && ahora - t < aj.si_contesto_valentin_minutos * MIN) return 'espera-a-valentin';
@@ -105,7 +115,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   // La gente escribe de a pedacitos: espera a que termine
   if (ahora - t < aj.espera_segundos * 1000) {
     await dormir(aj.espera_segundos * 1000 - (ahora - t));
-    msgs = await IG.mensajesDe(c, conv.id);
+    msgs = await leer();
     if (nuestro(msgs.at(-1), yo)) return 'al-dia';
     if (msgs.at(-1).id !== ult.id) return 'sigue-escribiendo'; // el aviso de ese mensaje nuevo (o la revisión) lo contesta
   }
@@ -139,10 +149,10 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   }
 
   // Si mientras pensaba contestó Valentín, no se mete
-  const fin = await IG.mensajesDe(c, conv.id);
+  const fin = await leer();
   if (nuestro(fin.at(-1), yo)) return 'contesto-valentin';
 
-  const anotado = { enviados: memo.enviados, textos: memo.textos || [], hoy: { [dia]: van + 1 }, ...(r.pasar ? { pase: { motivo: r.pasar.motivo, t: ahora } } : memo.pase ? { pase: memo.pase } : {}) };
+  const anotado = { ...(memo.comentario ? { comentario: memo.comentario } : {}), enviados: memo.enviados, textos: memo.textos || [], hoy: { [dia]: van + 1 }, ...(r.pasar ? { pase: { motivo: r.pasar.motivo, t: ahora } } : memo.pase ? { pase: memo.pase } : {}) };
   for (const parte of IG.partir(r.texto)) {
     const j = await IG.escribir(c, persona, parte);
     anotado.enviados.push(j.message_id); anotado.textos.push(huella(parte));
@@ -172,7 +182,7 @@ export function huella(t) { let h = 5381; for (const ch of String(t || '').trim(
 /** Borra lo que ya no hace falta: turnos de más de 2 días y chats de más de 30. */
 export async function limpiar(ahora = Date.now()) {
   const s = tienda();
-  for (const [prefijo, dias] of [['ig/turno/', 2], ['ig/chat/', 30]]) {
+  for (const [prefijo, dias] of [['ig/turno/', 2], ['ig/com-de/', 2], ['ig/entrada/', 1], ['ig/chat/', 30]]) {
     const { blobs } = await s.list({ prefix: prefijo });
     for (const b of blobs.slice(0, 200)) {
       const x = await s.get(b.key, { type: 'json' }).catch(() => null);

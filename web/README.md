@@ -22,11 +22,18 @@
   Si la IA falla, prueba dos veces más en los minutos siguientes antes de mandar la respuesta fija (`respaldo.mjs`).
 - `netlify/bot/avisos.mjs` + `/avisos`: notificación al celu de Valentín cuando el bot lo necesita, y un recordatorio a las 2 horas
   si no contestó. Se activa entrando desde el celu por `/conectar`.
-- `netlify/bot/comentarios.mjs`: si alguien comenta preguntando un precio, le escribe por privado. **Apagado** hasta el OK de Valentín.
+- `netlify/bot/comentarios.mjs`: si alguien comenta que quiere comprar (precio, «lo quiero», envíos), le escribe por privado y en público le
+  avisa. Prendido con el OK de Valentín (24/12). Un chiste o «¿cuántos gramos tiene?» no se contestan. Hasta dos privados por persona por día y
+  40 en total. Si la persona contesta ese privado, el asesor sigue la charla aunque los demás chats estén en prueba.
+- Mientras sigan prendidas las respuestas automáticas de Meta: el saludo automático no cuenta como respuesta (el asesor habla igual); las de palabra
+  clave sí, salvo con los usuarios de `probar_con`.
 - **Prender, apagar o probar sin publicar:** `auto/asesor.json` del repo (`apagado`, `prueba` o `activo`, y los topes).
 - `/api/asesor/resumen`: cuántas consultas por día y de qué tema. Nunca se guarda lo que escribe la gente.
-- **Conectar Instagram:** `/conectar` → botón → permiso de Meta (app «BASE publicador», configuración 1175780945421624). La clave
-  no vence, vive en Netlify Blobs y nadie la copia ni la ve (`functions/ig-entrar.mjs`). Solo acepta @basesuplementos.ar.
+- **Conectar Instagram:** `/conectar`. La primera vez pide la clave secreta de la app de Meta «BASE publicador» (Meta la exige para dar una conexión
+  que no vence): la pega Valentín, se comprueba con Meta y queda en Netlify Blobs. Después, un botón lleva al permiso (configuración 1175780945421624)
+  y la conexión se guarda sola (`functions/ig-entrar.mjs`). Solo acepta @basesuplementos.ar. Ninguna clave se muestra, ni va al repo ni a un chat.
+  `GET /api/ig/conectar` dice si está la clave, si está conectado y cuántos chats y comentarios deja leer Meta (cantidades, nunca de quién).
+- Los avisos de Meta (`/api/ig`) se atienden solo si traen su firma.
 - Pruebas: `node --test tests/*.test.mjs`.
 
 ## Netlify

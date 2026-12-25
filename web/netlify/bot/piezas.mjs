@@ -10,9 +10,9 @@ export async function piezasDelDia(fecha) {
     if (!r.ok) return [];
     const e = await r.json();
     return Object.entries(e).filter(([, x]) => x?.id && x.muestra).map(([id, x]) => ({
-      clave: `${fecha}/${id}`, ig: String(x.id), tipo: id.startsWith('historia') ? 'historia' : id === 'reel' ? 'reel' : 'post',
+      clave: `${fecha}/${id}`, ig: String(x.id), tipo: x.tipo || (id.startsWith('historia') ? 'historia' : id === 'reel' ? 'reel' : 'post'),
       cuando: `${fecha.slice(8, 10)}/${fecha.slice(5, 7)} a las ${HORA[id] || (x.hora || '').slice(11, 16)}`,
-      muestra: x.muestra, productos: x.productos || [], imagen: `${RAW}/${fecha}/${id.startsWith('post') ? id + '_1' : id}.jpg`,
+      muestra: x.muestra, productos: x.productos || [], ...(x.palabra ? { palabra: x.palabra } : {}), imagen: `${RAW}/${fecha}/${id.startsWith('post') ? id + '_1' : id}.jpg`,
     }));
   } catch { return []; }
 }

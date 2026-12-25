@@ -3,7 +3,7 @@ import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 
-const YO = '17841400000000001', ANA = '990000001', AHORA = Date.parse('2026-12-24T18:00:00-03:00');
+const SECRETO = 'a1'.repeat(16), YO = '17841400000000001', ANA = '990000001', AHORA = Date.parse('2026-12-24T18:00:00-03:00');
 let srv, U, estado;
 const hace = s => new Date(AHORA - s * 1000).toISOString();
 const msj = (id, de, texto, seg, mas = {}) => ({ id, from: { id: de, username: de === YO ? 'basesuplementos.ar' : 'ana' }, to: { data: [] }, message: texto, created_time: hace(seg), ...mas });
@@ -18,11 +18,14 @@ before(async () => {
       if (u.pathname.startsWith('/piezas/')) return u.pathname.includes('2026-12-2') || true ? j(estado.piezas) : j({}, 404);
       if (u.pathname === '/foto.png') { r.writeHead(200, { 'content-type': 'image/png' }); return r.end(PNG); }
       if (p === 'me/assigned_instagram_accounts') return j({ data: [{ id: YO, username: q.headers.authorization === 'Bearer ' + 'x'.repeat(80) ? 'otra.cuenta' : 'basesuplementos.ar' }] });
-      if (p === 'oauth/access_token') return j(u.searchParams.get('code') === 'bueno' && u.searchParams.get('code_verifier')?.length > 40 ? { access_token: 'y'.repeat(80) } : { error: { message: 'código malo' } });
+      if (p === 'oauth/access_token' && u.searchParams.get('grant_type')) return j(u.searchParams.get('client_secret') === SECRETO ? { access_token: 'app|x' } : { error: { message: 'Error validating client secret.' } });
+      if (p === YO + '/media') return j({ data: [{ id: '888', comments_count: 2 }] });
+      if (p === '888/comments') return j({ data: Object.values(estado.comentarios).map(x => ({ id: x.id, text: x.text })) });
+      if (p === 'oauth/access_token') return j(u.searchParams.get('client_secret') === SECRETO && u.searchParams.get('code') === 'bueno' && u.searchParams.get('code_verifier')?.length > 40 ? { access_token: 'y'.repeat(80) } : { error: { message: 'código malo' } });
       if (p === YO + '/conversations') return j({ data: [{ id: 'conv1', updated_time: hace(5) }] });
       if (p === YO + '/subscribed_apps') return j({ success: true });
       if (/^\d+\/replies$/.test(p)) { estado.publicos.push([p.split('/')[0], JSON.parse(b).message]); return j({ id: 'r1' }); }
-      if (p === '700001' || p === '700002') return j(estado.comentarios[p]);
+      if (/^70000\d$/.test(p)) return j(estado.comentarios[p]);
       if (p === YO + '/messages') { const d = JSON.parse(b); estado.mandados.push(d); const id = 'bot' + estado.mandados.length; estado.msgs.push(msj(id, YO, d.message.text || '', 0)); return j({ recipient_id: d.recipient.id, message_id: id }); }
       if (p === 'conv1') { estado.lecturas++; const m = estado.enLectura?.[estado.lecturas]; if (m) estado.msgs.push(m); return j({ messages: { data: [...estado.msgs].reverse() } }); }
       j({ error: { code: 100, message: 'ruta ' + p } }, 400);
@@ -196,13 +199,54 @@ test('al llegar al tope de créditos del mes contesta con textos fijos y avisa u
   estado.msgs = [msj('m1', ANA, 'precio de la creatina', 60)]; let uso = false;
   assert.equal(await correr(async () => { uso = true; }), 'contesto-sin-ia'); assert.equal(uso, false); assert.ok(asesorTiendaDePrueba.mapa.has('avisos/ultimo/tope'));
 });
-test('conectar con Instagram: va al permiso de Meta con PKCE, guarda la clave y nunca la muestra', async () => {
-  const { default: f } = await import('../netlify/functions/ig-entrar.mjs');
-  const ir = async url => (await f(new Request(url))).headers.get('location');
-  const d = new URL(await ir('https://x/api/ig/entrar')); assert.equal(d.hostname, 'www.facebook.com'); assert.equal(d.searchParams.get('code_challenge_method'), 'S256');
+test('conectar con Instagram: primero la clave de la app, después el permiso con PKCE; ninguna clave se muestra', async () => {
+  const { default: f } = await import('../netlify/functions/ig-entrar.mjs'); const { default: estadoDe } = await import('../netlify/functions/ig-conectar.mjs');
+  const ir = async url => (await f(new Request(url))).headers.get('location'), M = asesorTiendaDePrueba.mapa;
+  const pegar = async clave => { const r = await f(new Request('https://x/api/ig/entrar', { method: 'POST', body: JSON.stringify({ clave }) })); return [r.status, await r.text()]; };
+  assert.equal(await ir('https://x/api/ig/entrar'), '/conectar', 'sin la clave no se puede entrar');
+  assert.equal((await pegar('hola'))[0], 400); assert.equal((await pegar('b'.repeat(32)))[0], 400); assert.equal(M.has('ig/app'), false, 'una clave mala no se guarda');
+  const [st0, cuerpo] = await pegar(' ' + SECRETO + '\n'); assert.equal(st0, 200); assert.doesNotMatch(cuerpo, /a1a1/);
+  const d = new URL(await ir('https://x/api/ig/entrar')); assert.equal(d.hostname, 'www.facebook.com'); assert.equal(d.searchParams.get('code_challenge_method'), 'S256'); assert.doesNotMatch(d.href, /a1a1/);
   const st = d.searchParams.get('state');
-  assert.match(await ir('https://x/api/ig/volver?code=bueno&state=inventado0000000000000000'), /error=/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), false);
-  const fin = await ir(`https://x/api/ig/volver?code=bueno&state=${st}`); assert.match(fin, /^\/avisos\?k=/); assert.doesNotMatch(fin, /yyyy/); assert.equal(asesorTiendaDePrueba.mapa.has('ig/conexion'), true);
+  assert.match(await ir('https://x/api/ig/volver?code=bueno&state=inventado0000000000000000'), /error=/); assert.equal(M.has('ig/conexion'), false);
+  estado.msgs = [msj('m1', ANA, 'hola', 90)]; estado.comentarios = { 700001: { id: '700001', text: 'precio?' } };
+  const fin = await ir(`https://x/api/ig/volver?code=bueno&state=${st}`); assert.match(fin, /^\/avisos\?k=/); assert.doesNotMatch(fin, /yyyy/); assert.equal(M.has('ig/conexion'), true);
   assert.match(await ir(`https://x/api/ig/volver?code=bueno&state=${st}`), /error=/, 'cada permiso sirve una sola vez');
   const st2 = new URL(await ir('https://x/api/ig/entrar?solo')).searchParams.get('state'); assert.equal(await ir(`https://x/api/ig/volver?code=bueno&state=${st2}`), '/conectar?listo');
+  const ver = await (await estadoDe()).text(), j = JSON.parse(ver); assert.doesNotMatch(ver, /a1a1|yyyy|precio|hola/);
+  assert.equal(j.conectado, true); assert.equal(j.chequeo.chats_con_texto, 1); assert.equal(j.chequeo.comentarios_con_texto, 1);
+});
+test('con la clave guardada, un aviso sin la firma de Meta no se atiende', async () => {
+  const { createHmac } = await import('node:crypto'); const { default: f } = await import('../netlify/functions/ig-aviso.mjs');
+  asesorTiendaDePrueba.mapa.set('ig/conexion', JSON.stringify(C)); asesorTiendaDePrueba.mapa.set('ig/app', JSON.stringify({ secreto: SECRETO }));
+  const cuerpo = JSON.stringify({ entry: [{ messaging: [{ sender: { id: ANA }, message: { text: 'hola' } }] }] }), real = globalThis.fetch; let llamadas = 0;
+  globalThis.fetch = async () => { llamadas++; return new Response('ok'); };
+  try {
+    await f(new Request('https://x/api/ig', { method: 'POST', body: cuerpo, headers: { 'x-hub-signature-256': 'sha256=' + '0'.repeat(64) } })); assert.equal(llamadas, 0);
+    await f(new Request('https://x/api/ig', { method: 'POST', body: cuerpo, headers: { 'x-hub-signature-256': 'sha256=' + createHmac('sha256', SECRETO).update(cuerpo).digest('hex') } })); assert.equal(llamadas, 1);
+  } finally { globalThis.fetch = real; }
+});
+test('comentarios: distingue el que quiere comprar del que charla', async () => {
+  const { quiereComprar: q } = await import('../netlify/bot/comentarios.mjs');
+  for (const s of ['Precio?', 'PRECIOO precio', 'cuánto sale?', 'cuanto la creatina', 'Cuanto valen los 4 juntos', 'cuánto?', 'a cuanto la whey?', 'a cuánto está', 'info', 'link!', 'lo quiero', 'quiero una', 'donde lo consigo?', 'hacen envíos a Salta?', 'me interesa', 'que sale la de 1kg?', 'tienen stock?', 'como hago para comprarla?', 'pasame info']) assert.equal(q(s), true, s);
+  for (const s of ['jajaja', 'cuántos gramos de proteína tiene?', 'cuanto tomo por dia?', 'sale asado', 'vale la pena la creatina?', 'soy yo 😂', 'cuánta sal al día?', 'la mía tiene arañas', 'yo la tomo hace 3 años', 'que asco', 'gran info', 'te quiero whey', '@juan mirá', 'mandame un abrazo']) assert.equal(q(s), false, s);
+});
+test('comentarios: dos privados por persona por día, no más', async () => {
+  const { atenderComentario } = await import('../netlify/bot/comentarios.mjs'); const { ajustes } = await import('../netlify/bot/atender.mjs');
+  const com = id => ({ id, text: 'precio?', timestamp: hace(60), username: 'ana', from: { id: ANA, username: 'ana' }, media: { id: '888' } });
+  estado.comentarios = { 700001: com('700001'), 700002: com('700002'), 700003: com('700003') }; estado.ajustes.comentarios = 'activo'; const aj = await ajustes(), o = { ahora: AHORA, llm: dice('Sale $81.900. ¿Cuál buscás?') };
+  assert.deepEqual([await atenderComentario(C, '700001', aj, o), await atenderComentario(C, '700002', aj, o), await atenderComentario(C, '700003', aj, o)], ['contesto', 'contesto', 'tope']); assert.equal(estado.mandados.length, 2);
+});
+test('si contesta el privado de un comentario, el asesor sigue la charla aunque lo demás esté en prueba', async () => {
+  estado.ajustes = { instagram: 'prueba', comentarios: 'activo', probar_con: ['valentinwohl'] };
+  estado.msgs = [msj('b1', YO, 'La Star sale $81.900. ¿Qué sabor?', 300), msj('m1', ANA, 'vainilla, y el envio?', 60)];
+  assert.equal(await correr(), 'apagado', 'un chat cualquiera, en prueba, no se toca');
+  asesorTiendaDePrueba.mapa.set('ig/chat/' + ANA, JSON.stringify({ comentario: AHORA - 3600e3, enviados: ['b1'], textos: [], hoy: {} }));
+  assert.equal(await correr(), 'contesto'); assert.equal(JSON.parse(asesorTiendaDePrueba.mapa.get('ig/chat/' + ANA)).comentario, AHORA - 3600e3);
+});
+test('el saludo automático de Meta no cuenta como respuesta; una respuesta por palabra clave, sí', async () => {
+  estado.msgs = [msj('m1', ANA, 'hola, tienen creatina en gomitas?', 60), msj('a1', YO, '¡Buenas! 👋 Esta respuesta es automática, en un rato te escribo yo.', 58)];
+  assert.equal(await correr(), 'contesto');
+  estado.msgs = [msj('m2', ANA, 'creatina', 60), msj('a2', YO, 'Creatinas, por transferencia o efectivo:\n• Gold', 58)]; assert.equal(await correr(), 'al-dia');
+  estado.ajustes.probar_con = ['ana']; assert.equal(await correr(), 'contesto', 'al que prueba le contesta el asesor igual');
 });

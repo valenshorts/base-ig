@@ -1,10 +1,13 @@
 {
- "instagram": "apagado",
- "comentarios": "apagado",
- "probar_con": ["valentinwohl"],
+ "instagram": "prueba",
+ "comentarios": "activo",
+ "probar_con": [
+  "valentinwohl"
+ ],
  "espera_segundos": 8,
  "si_contesto_valentin_minutos": 20,
  "tope_por_chat_por_dia": 15,
  "tope_por_dia": 200,
+ "tope_comentarios_por_dia": 40,
  "tope_creditos_mes": 120
 }

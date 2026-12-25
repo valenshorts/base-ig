@@ -8,15 +8,27 @@
 *{box-sizing:border-box;margin:0}body{background:#0B0B0C;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:24px}
 main{width:100%;max-width:460px}i{display:flex;width:48px;height:48px;background:#C6F432;align-items:flex-end;justify-content:center;padding-bottom:9px}i:after{content:"";width:21px;height:6px;background:#0B0B0C}
 h1{font:400 26px/1.15 "Archivo Black",Montserrat,sans-serif;margin:22px 0 8px}p{color:#b4b4b9;font-size:15.5px}p b{color:#fff}
-label{display:block;font-weight:700;margin:26px 0 8px;font-size:14px}input{width:100%;background:#151517;border:1px solid #2a2a2d;color:#fff;font:inherit;padding:14px}input:focus{outline:none;border-color:#C6F432}
-button,.b{display:block;text-align:center;text-decoration:none;margin-top:26px;width:100%;background:#C6F432;color:#0B0B0C;border:0;font:800 16px Montserrat,sans-serif;padding:15px;cursor:pointer}button:disabled{opacity:.5}
-#r{margin-top:18px;min-height:24px;color:#fff;font-weight:700}[hidden]{display:none!important}#p{margin-top:26px;border-top:1px solid #2a2a2d;padding-top:22px}#p h2{font-size:18px;font-weight:800;margin-bottom:6px}#q{background:#fff;width:210px;margin:18px 0 14px}#q svg{display:block;width:100%;height:auto}#p a{color:#C6F432;font-weight:700}
+label{display:block;font-weight:700;margin:26px 0 8px;font-size:15px}input{width:100%;background:#151517;border:1px solid #2a2a2d;color:#fff;font:inherit;padding:14px;-webkit-text-security:disc}input:focus{outline:none;border-color:#C6F432}
+button,.b{display:block;text-align:center;text-decoration:none;margin-top:14px;width:100%;background:#C6F432;color:#0B0B0C;border:0;font:800 16px Montserrat,sans-serif;padding:15px;cursor:pointer}button:disabled{opacity:.5}.b.dos{background:none;color:#fff;border:1px solid #4a4a4f;margin-top:8px}
+small{display:block;color:#b4b4b9;font-size:14px;line-height:1.45;margin-top:10px}small b{color:#fff}#r{margin-top:18px;min-height:24px;color:#fff;font-weight:700}[hidden]{display:none!important}
 </style>
 </head>
-<body><main><i aria-hidden="true"></i><h1>Conectar el bot</h1><p id="e">Entrá con el Instagram de BASE y elegí la cuenta <b>@basesuplementos.ar</b>. No hace falta copiar ninguna clave.</p>
-<a class="b" id="ir" href="/api/ig/entrar">Conectar con Instagram</a><div id="r" role="status"></div></main>
+<body><main><i aria-hidden="true"></i><h1>Conectar el bot</h1><p id="e">Un segundo…</p>
+<form id="f" hidden><label>1. Copiá la clave</label><a class="b dos" target="_blank" rel="noopener" href="https://developers.facebook.com/apps/1443130477981895/settings/basic/?business_id=1774220560520740">Abrir mi app en Meta</a>
+<small>Entrá con el Facebook <b>Base Suplementos</b>. En «Clave secreta de la aplicación» tocá <b>Mostrar</b>, poné tu contraseña y copiala.</small>
+<label for="k">2. Pegala acá</label><input id="k" name="k" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="r">
+<button id="ok">Conectar</button></form>
+<a class="b" id="ir" href="/api/ig/entrar" hidden>Dar el permiso en Instagram</a><div id="r" role="status"></div></main>
 <script>
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 if(q.get('error'))$('r').textContent=q.get('error');
-fetch('/api/ig/conectar').then(r=>r.json()).then(j=>{if(!j.conectado)return;$('r').textContent='Conectado a @'+j.usuario+'.';$('e').textContent='El bot ya puede leer y contestar los mensajes. Si querés que te avise en este celu cuando te necesita, entrá una vez más desde acá.';$('ir').textContent='Activar avisos en este celu';}).catch(()=>{});
+fetch('/api/ig/conectar').then(r=>r.json()).then(j=>{
+  if(j.conectado){$('e').textContent='Conectado a @'+j.usuario+'. El bot ya puede leer y contestar los mensajes. Si querés que te avise en este celu cuando te necesita, tocá acá.';$('ir').textContent='Activar avisos en este celu';$('ir').hidden=false;return}
+  if(j.clave){$('e').innerHTML='La clave ya está. Falta dar el permiso a <b>@basesuplementos.ar</b>.';$('ir').hidden=false;return}
+  $('e').textContent='Falta un solo dato: la clave secreta de tu app de Meta. Se pega una vez, queda guardada en el servidor de la tienda y no se vuelve a pedir.';$('f').hidden=false;
+}).catch(()=>{$('e').textContent='No pude ver el estado. Recargá la página.'});
+$('f').onsubmit=async e=>{e.preventDefault();const b=$('ok');b.disabled=true;$('r').textContent='Comprobando con Meta…';
+  try{const r=await fetch('/api/ig/entrar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clave:$('k').value})}),j=await r.json();
+    if(!r.ok)throw new Error(j.error||'No se pudo. Probá de nuevo.');$('k').value='';$('r').textContent='Clave correcta. Te llevo a dar el permiso…';location.href='/api/ig/entrar'}
+  catch(x){$('r').textContent=x.message;b.disabled=false}};
 </script></body></html>

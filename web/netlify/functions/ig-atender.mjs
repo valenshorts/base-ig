@@ -9,7 +9,7 @@ export default async (req) => {
   const { persona, comentario } = await req.json().catch(() => ({}));
   const aj = await ajustes();
   if (comentario) return void console.log('comentario:', await atenderComentario(c, comentario, aj));
-  if (!persona || aj.instagram === 'apagado') return;
+  if (!persona || (aj.instagram === 'apagado' && aj.comentarios !== 'activo')) return;
   const conv = await conversacionDe(c, persona);
   console.log('asesor:', conv ? await atender(c, conv, aj) : 'sin-chat');
 };
