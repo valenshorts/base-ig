@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta *sal* por día?",
+    "emoji": "🧂"
+   },
+   "voz": "¿Cuánta sal por día es lo recomendado?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuánta sal por día recomiendan?",
+    "opciones": [
+     [
+      "🧂",
+      "Menos de 5 g"
+     ],
+     [
+      "🧂",
+      "10 g"
+     ],
+     [
+      "🧂",
+      "15 g"
+     ],
+     [
+      "🧂",
+      "20 g"
+     ]
+    ],
+    "correcta": 0,
+    "revelar": 3.2
+   },
+   "voz": "Menos de cinco gramos."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Una cucharadita",
+    "valor": 5,
+    "unidad": "g por día, máximo",
+    "emoji": "🧂"
+   },
+   "voz": "Cinco gramos, como máximo."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Una *cucharadita*",
+    "fuente": "OMS, recomendación de sodio",
+    "emoji": "🥄",
+    "extra": "Ojo con lo procesado",
+    "extra_emoji": "🥫"
+   },
+   "voz": "Más o menos una cucharadita."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_truemade_vainilla",
+     "pote300",
+     "whey_star_2lb_vainilla",
+     "creatina_star_300g"
+    ]
+   },
+   "voz": "Mandáselo al que le pone sal a todo. Link en la bio."
+  }
+ ]
+}
