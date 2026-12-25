@@ -4,5 +4,12 @@
   "hora": "2026-12-25T11:00-03:00",
   "muestra": "un juego con los personajes de la serie: «Hoy desayunaste: 1 Lo de siempre, 2 Pan dulce». Pide que contesten 1 o 2.",
   "productos": []
+ },
+ "post1": {
+  "id": "17998424298076586",
+  "hora": "2026-12-25T13:00-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «¿Cuántos terrones de azúcar hay en una gaseosa? Hasta diez. Y el tope por día es de doce y medio. Una lata, y ya casi estás. Mandáselo al que endulza todo.» La fuente: OMS, alimentación sana.",
+  "productos": [],
+  "tipo": "reel"
  }
 }
