@@ -50,17 +50,22 @@ def colores(fondo):
     return (BLANCO, LIMA, LIMA, NEGRO) if fondo == 'negro' else (NEGRO, NEGRO, NEGRO, LIMA)
 
 
+def aire(tx):
+    """Lugar de más que piden las tildes (arriba) y los signos que bajan del renglón (abajo), en altos de letra."""
+    tx = tx.upper(); return .13 if re.search('[ÁÉÍÓÚÑÜ]', tx) else 0, .08 if re.search('[¿Q,;]', tx) else 0
+
+
 def renglon(tx, s, fondo):
     """«[caja]», «*acento*» o texto común → imagen centrada en su caja."""
     c, ac, ca, tc = colores(fondo); caja = tx.startswith('['); tx = tx.strip('[]').upper()
     if caja:
-        im, an, m, ba = letras(tx, F9, s, tc); px, py = int(s * .17), int(s * .13); al = int(s * .70); o = Image.new('RGBA', (an + 2 * px, al + 2 * py), ca + (255,)); o.alpha_composite(im, (0, 0)) if False else o.paste(im, (px - m, py + al - ba), im); return o
+        im, an, m, ba = letras(tx, F9, s, tc); px = int(s * .17); arr, aba = (int(s * (.13 + q)) for q in aire(tx)); al = int(s * .70); o = Image.new('RGBA', (an + 2 * px, al + arr + aba), ca + (255,)); o.paste(im, (px - m, arr + al - ba), im); return o
     partes = re.split(r'(\*[^*]+\*)', tx); ims = []; x = 0
     for p in partes:
         if not p: continue
         im, an, m, ba = letras(p.strip('*'), F9, s, ac if p[0] == '*' else c); ims.append((im, x - m)); x += an - .035 * s
-    o = Image.new('RGBA', (int(x + .035 * s) + 4, int(s * .98)), c + (0,))
-    for im, q in ims: k = Image.new('RGBA', o.size, c + (0,)); k.paste(im, (int(q) + 2, int(s * .80) - ba)); o = Image.alpha_composite(o, k)
+    o = Image.new('RGBA', (int(x + .035 * s) + 4, int(s * 1.30)), c + (0,))   # alto de sobra: que no se corten las tildes
+    for im, q in ims: k = Image.new('RGBA', o.size, c + (0,)); k.paste(im, (int(q) + 2, int(s * .96) - ba)); o = Image.alpha_composite(o, k)
     return o
 
 
@@ -68,8 +73,8 @@ def titulo(lineas, y, fondo, de, a, max_=150, w=936, entra='golpe', paso=.066, t
     """Renglones centrados, cada uno lo más grande que entra. Con `tiempos`, cada renglón aparece cuando se lo dice."""
     out = []
     for i, l in enumerate(lineas):
-        tx, m = l if isinstance(l, (list, tuple)) else (l, max_); li = tx.strip('[]').replace('*', '').upper(); caja = tx.startswith('['); s = int(min(m, w / (ancho(li, F9, 1) + (.34 if caja else 0)))); im = renglon(tx, s, fondo); alto = s * .70 + (s * .26 if caja else 0)
-        y += (s * .06 if caja and i else 0); out.append(Capa(im, W / 2, y + alto / 2 + (0 if caja else s * -.0), tiempos[i] if tiempos else de + (i * paso if de > 0 else 0), a, entra)); y += alto + s * .235
+        tx, m = l if isinstance(l, (list, tuple)) else (l, max_); li = tx.strip('[]').replace('*', '').upper(); caja = tx.startswith('['); s = int(min(m, w / (ancho(li, F9, 1) + (.34 if caja else 0)))); im = renglon(tx, s, fondo); arr, aba = aire(tx); alto = s * .70 + (s * (.26 + arr + aba) if caja else 0)
+        y += s * (.06 if caja else .6 * arr) if i else 0; out.append(Capa(im, W / 2, y + alto / 2 + (0 if caja else s * -.0), tiempos[i] if tiempos else de + (i * paso if de > 0 else 0), a, entra)); y += alto + s * .235
     return out, y
 
 
@@ -122,7 +127,7 @@ def capas(q, T, J, num=0):
     if num == 0:
         for c in out:
             if c.de <= 0: c.entra = None   # el primer cuadro ya tiene el gancho completo
-    if q.get('fuente'): out.append(nota('Fuente: ' + q['fuente'], W / 2, 226, 0, 1e9, fo, 19, 940, F7, None, 1.2))
+    if q.get('fuente'): out.append(nota('Fuente: ' + q['fuente'], W / 2, 217, 0, 1e9, fo, 19, 940, F7, None, 1.2))   # termina en 236: en la grilla (3:4) la tapa se corta en 240
     return [marca(fo)] + out
 
 
