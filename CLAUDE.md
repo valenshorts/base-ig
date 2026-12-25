@@ -10,6 +10,8 @@
 - **Video de las 13:00 = EL DATO A ESCALA (desde el 25/12, OK de Valentín: «arrancá por el segundo video»).** Todo en `videos/corto/README.md`. Un dato del banco en unos
   11 segundos, con objetos 3D que caen, se cuentan y se pesan, y su voz. Hay uno para cada tema: la vuelta dura 33 días y después se repite sola, sin gastar voz.
   Reemplaza al carrusel, que se sigue armando de respaldo por si un día falta el video. El tema de cada día lo manda `videos/corto/calendario.json`.
+- **TODOS los videos salen con miniatura propia (Valentín, 25/12).** El de las 13:00 trae la suya (`post1_1.jpg`) y el de las 20:30 usa `reel_tapa.jpg`, que se hace con `videos/serie/tapa.py`.
+  Van a Instagram solas (`portada` en `plan.json`). **TikTok:** Valentín sube siempre desde la compu; darle el video CON su tapa para «Editar portada» → «Subir portada». Un formato nuevo de video no se publica sin su tapa.
 - **El posteo de las 19:30 y las historias comunes = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
   «Cómo comprar, envíos y marcas» (CONFIANZA) va los jueves a las 19:30.
   Los 34 temas educativos, los productos, combos, comparaciones, mayoristas y confianza tienen escena propia. Un tema nuevo necesita la suya (si no, sale la plantilla vieja).

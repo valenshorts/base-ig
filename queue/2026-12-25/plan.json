@@ -43,7 +43,8 @@
    "tipo": "reel",
    "hora": "20:30",
    "video": "reel.mp4",
-   "texto": "reel.txt"
+   "texto": "reel.txt",
+   "portada": "reel_tapa.jpg"
   },
   {
    "id": "historia4",

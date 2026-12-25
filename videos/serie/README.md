@@ -14,7 +14,9 @@ Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho, mate
 - `ev`/`ev2`: tapa entra arana mano manoadentro manoafuera luz oscuro golpe tiembla sacude salta trombon agua confeti vela brillo flash visor · `demora`: segundos hasta que salta el flash o el brillo · `pausa` antes de la frase · `quien: 2` = compañero
 - Del capítulo entero: `extras` (gente de fondo: `personaje`, `x` ±1,5 y ±2,4, `z`, `esc`, `giro`, `cara`, `gesto`, `salto`; en el gimnasio `z` no menos de -0,5, atrás está el mancuernero), `vela`, `papelitos`, `ventana: noche` (cocina con compañero), `reloj` (noche), `moscas`, `sinNube` (sin polvo al abrir), `mano: {piel, manga}`
 - Del personaje: `gorro` (fiesta para los potes, corona para el pan dulce), `gafas`, `vincha`, `vacio` (pote sin polvo)
-- **La tapa del reel es el primer cuadro:** ya sale con la cara de la primera frase y, si abre con tapa, mano o agua, con la acción empezada. En la grilla se lee mejor con los ojos abiertos (susto, enojo) que con los párpados bajos.
+- **Tapa (miniatura) propia: OBLIGATORIA en todos (Valentín, 25/12).** Al escribir un capítulo, sumarlo a `motor/tapas.json`: segundo con los ojos abiertos y 2 líneas cortas (la última va en el cartel lima).
+  `python3 videos/serie/tapa.py <id> --fake` y MIRARLA. Queda en `listos/<id>_tapa.jpg` y va sola a la cola como `reel_tapa.jpg`. Si no se escribe, sale automática con la primera frase.
+- El primer cuadro igual importa (es lo que se ve al empezar): ya sale con la cara de la primera frase y, si abre con tapa, mano o agua, con la acción empezada.
 - **Cierre: 2,5 s justos** (pedido de Valentín, 24/12). En los últimos 0,3 s el cartel sube y aparece el primer cuadro, así el reel vuelve a empezar sin corte. Se calcula solo: no hay que tocar nada.
 - El volumen se ajusta solo a -14,5 LUFS. El pote habla en masculino («nací pelado»), porque la voz es la de Valentín.
 1. `cd videos/serie/motor && npm install` · `python3 videos/serie/hacer.py hoja <id> --fake` y MIRAR la hoja (no gasta voz).

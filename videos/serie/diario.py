@@ -50,6 +50,7 @@ def voces():
 def uno(i):
     """Un capítulo entero: video + hoja de cuadros + huella (cada uno corre en su propia máquina)."""
     for o in ('video', 'hoja'): subprocess.run([sys.executable, f'{A}/hacer.py', o, i], check=True)
+    if subprocess.run([sys.executable, f'{A}/tapa.py', i]).returncode: print(f'::warning::{i}: no salió la tapa, el reel usa su primer cuadro')
     open(f'{A}/listos/{i}.huella', 'w').write(huella(i))
 
 
@@ -73,8 +74,20 @@ def poner():
         if not os.path.exists(f'{d}/plan.json') or not h or lee(f'{d}/serie.ok') == f'{i} {h}': continue
         shutil.copy(f'{A}/listos/{i}.mp4', f'{d}/reel.mp4'); shutil.copy(f'{A}/listos/{i}.txt', f'{d}/reel.txt')
         open(f'{d}/voz.ok', 'w').write('serie 3D (ya trae la voz de Valentín)\n'); open(f'{d}/serie.ok', 'w').write(f'{i} {h}\n'); print(f, '←', i)
-    quedan = [f for f in ESCRITOS if f > hoy]; print('Capítulos nuevos por salir:', len(quedan))
+    tapas(); quedan = [f for f in ESCRITOS if f > hoy]; print('Capítulos nuevos por salir:', len(quedan))
     if len(quedan) < 3: print('::warning::Quedan menos de 3 capítulos nuevos de la serie: escribir más en videos/serie/capitulos y sumarlos a calendario.json (mientras tanto se repiten los viejos)')
+
+
+def tapas():
+    """Regla de Valentín (25/12): todos los videos salen con miniatura. Copia listos/<id>_tapa.jpg a la cola y la anota en plan.json."""
+    for f, i in sorted(CAL.items()):
+        d = f'{R}/queue/{f}'; o = f'{A}/listos/{i}_tapa.jpg'
+        if f < hoy or salio(f) or not lee(f'{d}/serie.ok').startswith(i + ' '): continue
+        if not os.path.exists(o): print(f'::warning::{f} {i}: el reel va sin tapa propia (python videos/serie/tapa.py {i})'); continue
+        plan = json.load(open(f'{d}/plan.json', encoding='utf-8')); it = next((x for x in plan['items'] if x['id'] == 'reel'), None)
+        if not it: continue
+        shutil.copy(o, f'{d}/reel_tapa.jpg')
+        if it.get('portada') != 'reel_tapa.jpg': it['portada'] = 'reel_tapa.jpg'; json.dump(plan, open(f'{d}/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(f, 'tapa ←', i)
 
 
 PIE = """\n\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿A quién etiquetás? 👇\n\n#humorgym #gymargentina #gymbro #suplementos #basesuplementos"""
