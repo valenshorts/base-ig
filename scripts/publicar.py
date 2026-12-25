@@ -119,15 +119,21 @@ def calentar(u, intentos=6, pausa=20):
         time.sleep(pausa)
 
 
-def publicar_reel(carpeta, video, texto, intentos=3):
+def publicar_reel(carpeta, video, texto, intentos=3, portada=None):
+    # portada: la imagen que se ve en la grilla. Si Instagram no la acepta, el video sale igual con su primer cuadro.
     # Los videos tardan más en procesarse: hasta ~6 minutos. Si Instagram no pudo procesarlo, se reintenta.
     u = url(carpeta, video)
     for i in range(intentos):
         calentar(u)
         try:
-            cid = crear(intentos=60, pausa=6, media_type='REELS', video_url=u, caption=texto, share_to_feed='true')
+            tapa = {'cover_url': url(carpeta, portada)} if portada else {}
+            cid = crear(intentos=60, pausa=6, media_type='REELS', video_url=u, caption=texto, share_to_feed='true', **tapa)
             return publicar_contenedor(cid)
         except RuntimeError as e:
+            if portada and i < intentos - 1:
+                print(f'  {e} Se prueba sin la tapa.')
+                portada = None
+                continue
             if i == intentos - 1 or 'no pudo procesar' not in str(e):
                 raise
             print(f'  {e} Reintento en 60 s.')
@@ -183,7 +189,7 @@ def dia_con_plan(carpeta, d, fecha, hoy, ahora, estado):
             elif tipo == 'post':
                 pid = publicar_post(carpeta, it['imagenes'], leer(d, it['texto']))
             elif tipo == 'reel':
-                pid = publicar_reel(carpeta, it['video'], leer(d, it['texto']))
+                pid = publicar_reel(carpeta, it['video'], leer(d, it['texto']), portada=it.get('portada'))
             else:
                 raise RuntimeError(f'tipo desconocido {tipo}')
             estado[iid] = {'id': pid, 'hora': ahora.isoformat(timespec='minutes'), **que_muestra(d, it)}

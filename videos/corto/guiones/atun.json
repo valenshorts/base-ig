@@ -1,0 +1,127 @@
+{
+ "id": "atun",
+ "tapa": 1.0,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.5,
+   "fuente": "USDA FoodData Central. Whey: etiqueta de Star Whey (25 g).",
+   "frases": [
+    {
+     "voz": "¿Cuánta proteína tiene el atún?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Entre veinte y veinticinco gramos: como un scoop.",
+     "pausa": 0.3
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta proteína",
+      "[tiene el atún?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[20 a 25 gramos]",
+       130
+      ],
+      [
+       "como un scoop",
+       120
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.5"
+     ]
+    },
+    {
+     "dato": "100 g",
+     "ancla": "a",
+     "det": "escurridos",
+     "y": 20,
+     "s": 60,
+     "en": "f1"
+    },
+    {
+     "dato": "1 medida",
+     "ancla": "s",
+     "det": "de whey",
+     "y": 20,
+     "s": 60,
+     "en": "p1.6"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.65,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "Pero escurrilo antes de pesarlo.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Escurrilo antes",
+       122
+      ],
+      [
+       "[de pesarlo]",
+       150
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "magnesio",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al fan de las latas.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al fan",
+       112
+      ],
+      [
+       "[de las latas]",
+       135
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

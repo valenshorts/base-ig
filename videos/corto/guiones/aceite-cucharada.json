@@ -1,0 +1,131 @@
+{
+ "id": "aceite-cucharada",
+ "tapa": 1.3,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.5,
+   "fuente": "USDA FoodData Central. Banana de 118 g, cucharada de 13,5 g.",
+   "frases": [
+    {
+     "voz": "¿Qué suma más: una banana o una cucharada de aceite?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "El aceite.",
+     "pausa": 0.45
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Qué suma más?",
+      "[banana]",
+      [
+       "o una cucharada de aceite",
+       80
+      ]
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[El aceite]",
+       190
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "dato": "105",
+     "det": "kcal",
+     "ancla": "b",
+     "s": 92,
+     "en": "f1",
+     "color": "blanco"
+    },
+    {
+     "dato": "120",
+     "det": "kcal",
+     "ancla": "a",
+     "s": 92,
+     "en": "f1+.1",
+     "color": "lima"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.45,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "Y a ojo es fácil servirse el doble.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "A ojo es fácil",
+       124
+      ],
+      [
+       "[servirse el doble]",
+       120
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    },
+    {
+     "dato": "240 kcal",
+     "det": "dos cucharadas",
+     "ancla": "dos",
+     "s": 84,
+     "en": "p0.6",
+     "color": "lima"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "pre-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que lo sirve sin mirar.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[sirve sin mirar]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

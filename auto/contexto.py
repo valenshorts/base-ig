@@ -22,6 +22,7 @@ from etiquetas import WEB_ID, WEB_COMBO  # noqa: E402
 
 TEMA = {t['id']: t for t in TEMAS}
 SERIE = os.path.join(RAIZ, 'videos', 'serie')
+CORTO = os.path.join(RAIZ, 'videos', 'corto', 'guiones')
 OTRAS = {'on_gold_standard': 'on_gs_choc'}   # misma foto con otro nombre
 PROTA = {'PRE': 'el pre-entreno', 'PRE-ENTRENO': 'el pre-entreno'}
 
@@ -67,8 +68,20 @@ def de_la_serie(z):
     return f"una historieta de la serie: «{limpio(x['t'])}». Termina: «{x['pie']}».", []
 
 
+def del_corto(z):
+    """El video de las 13:00 (videos/corto)."""
+    i = z.split()[0]
+    g = json.load(open(os.path.join(CORTO, f'{i}.json'), encoding='utf-8'))
+    dice = ' '.join(re.sub(r'\{[^|}]*\|([^}]*)\}', r'\1', f['voz']).replace('*', '') for q in g['tomas'] for f in q['frases'])
+    t = TEMA.get(g.get('tema', i), {})
+    return f"un video corto en 3D con un dato. Dice: «{dice}» La fuente: {t.get('fuente', '')}.", web([t['producto']]) if t.get('producto') else []
+
+
 def post2(el):
     p = el['post2']
+    if p['tipo'] == 'confianza':
+        c = next(x for x in CONFIANZA if x['id'] == p['id'])
+        return f"{limpio(c['titulo'])}. " + ' '.join(f'{f[1]}: {f[2]}' for f in c.get('filas', [])), web(c.get('tiles', []))
     if p['tipo'] == 'mayorista':
         m = MAYORISTAS[p['i']]
         return f"venta por mayor para {m['publico']}. En el estante se ven: {nombres(m['estante'])}. No tiene precios.", web(m['estante'])
@@ -85,6 +98,8 @@ def post2(el):
 
 def describir(d, item):
     """(qué muestra, ids de la tienda) de una pieza de plan.json. Si no se puede saber, devuelve None."""
+    if item.get('corto'):
+        return del_corto(item['corto'])
     if item.get('serie'):
         return de_la_serie(item['serie'])
     iid = item['id']
@@ -118,7 +133,7 @@ def para_estado(d, item):
     """Lo que se guarda en estado.json. Nunca puede frenar una publicación."""
     try:
         r = describir(d, item)
-        return {'muestra': r[0], 'productos': r[1]} if r else {}
+        return {'muestra': r[0], 'productos': r[1], **({'tipo': 'reel'} if item.get('corto') else {})} if r else {}
     except Exception as e:  # noqa: BLE001
         print(f'  (no se pudo describir {item.get("id")} para el asesor: {e})')
         return {}

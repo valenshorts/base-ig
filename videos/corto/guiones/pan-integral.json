@@ -1,0 +1,135 @@
+{
+ "id": "pan-integral",
+ "tapa": 1.9,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 1.0,
+   "fuente": "USDA FoodData Central. Cada 100 g de pan.",
+   "frases": [
+    {
+     "voz": "¿El pan integral tiene menos calorías?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Casi igual.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿El integral tiene",
+      "[menos calorías?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 125
+    },
+    {
+     "tit": [
+      [
+       "[Casi igual]",
+       165
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "dato": "265",
+     "ancla": "b",
+     "det": "kcal, blanco",
+     "s": 60,
+     "color": "lima",
+     "en": "f1+.1"
+    },
+    {
+     "dato": "250",
+     "ancla": "i",
+     "det": "kcal, integral",
+     "s": 60,
+     "color": "lima",
+     "en": "f1+.2"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.65,
+   "fuente": "USDA FoodData Central. Una espiga = 1 g de fibra, cada 100 g de pan.",
+   "frases": [
+    {
+     "voz": "Lo que cambia es la fibra: más del doble.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Lo que cambia",
+       118
+      ],
+      [
+       "[es la fibra]",
+       145
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    },
+    {
+     "dato": "2,4 g",
+     "ancla": "b",
+     "det": "blanco",
+     "y": 45,
+     "s": 62,
+     "en": 0.55
+    },
+    {
+     "dato": "6 g",
+     "ancla": "i",
+     "det": "integral",
+     "y": 45,
+     "s": 62,
+     "en": "p0.6"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "magnesio",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que se pasó al integral.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[se pasó al integral]",
+       105
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

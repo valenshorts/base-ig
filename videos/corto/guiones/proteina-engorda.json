@@ -1,0 +1,110 @@
+{
+ "id": "proteina-engorda",
+ "tapa": 1.5,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.5,
+   "frases": [
+    {
+     "voz": "¿La proteína en polvo engorda?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Ningún alimento engorda solo.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿La proteína",
+      "en polvo",
+      "[engorda?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 140
+    },
+    {
+     "tit": [
+      [
+       "Ningún alimento",
+       116
+      ],
+      [
+       "[engorda solo]",
+       130
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cola": 0.6,
+   "frases": [
+    {
+     "voz": "Lo que cuenta es el total del día.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Lo que cuenta es",
+       114
+      ],
+      [
+       "[el total del día]",
+       118
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "proteina-negro",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que le tiene miedo al batido.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[le tiene miedo]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

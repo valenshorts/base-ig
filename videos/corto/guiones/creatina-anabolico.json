@@ -1,0 +1,117 @@
+{
+ "id": "creatina-anabolico",
+ "tapa": 1.2,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.6,
+   "fuente": "Antonio y col., JISSN (2021).",
+   "frases": [
+    {
+     "voz": "¿La creatina es un anabólico?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "No. Ni hormona, ni anabólico.",
+     "pausa": 0.45
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿La creatina es",
+      "[un anabólico?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 140
+    },
+    {
+     "tit": [
+      [
+       "[No]",
+       200
+      ],
+      [
+       "ni hormona ni anabólico",
+       82
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cola": 0.6,
+   "fuente": "Antonio y col., JISSN (2021).",
+   "frases": [
+    {
+     "voz": "Está en la carne, en el pescado, y tu cuerpo la fabrica.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Está en la carne",
+       118
+      ],
+      [
+       "[y en el pescado]",
+       122
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.6"
+     ]
+    },
+    {
+     "nota": "Y tu cuerpo también la fabrica.",
+     "en": "p0.8",
+     "s": 40,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "proteina-negro",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que todavía lo cree.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[todavía lo cree]",
+       125
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

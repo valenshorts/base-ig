@@ -1,0 +1,111 @@
+{
+ "id": "creatina-comida",
+ "tapa": 1.9,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.55,
+   "fuente": "ISSN (2017): 1 a 2 g cada 450 g de carne cruda.",
+   "frases": [
+    {
+     "voz": "¿Cuánta carne hay que comer para llegar a cinco gramos de creatina?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Más de un kilo por día.",
+     "pausa": 0.3
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta carne son",
+      "[5 g de creatina?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Más de 1 kilo]",
+       135
+      ],
+      [
+       "de carne cruda, por día",
+       84
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "O una sola medida de cinco gramos.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "O una medida",
+       130
+      ],
+      [
+       "[de 5 gramos]",
+       140
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "magnesio",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al carnívoro del grupo.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al",
+       120
+      ],
+      [
+       "[carnívoro del grupo]",
+       100
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

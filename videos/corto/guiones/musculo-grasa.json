@@ -1,0 +1,126 @@
+{
+ "id": "musculo-grasa",
+ "tapa": 1.6,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "frases": [
+    {
+     "voz": "¿Un kilo de músculo pesa más que uno de grasa?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "No: un kilo es un kilo.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿El músculo",
+      "[pesa más que la grasa?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 98
+    },
+    {
+     "tit": [
+      [
+       "[Pesan igual]",
+       150
+      ],
+      [
+       "un kilo es un kilo",
+       104
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.8,
+   "fuente": "Cuenta propia. Densidad: músculo 1,06 y grasa 0,9 g/ml. Cubos a escala.",
+   "frases": [
+    {
+     "voz": "Pero el músculo ocupa menos lugar.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "El músculo ocupa",
+       112
+      ],
+      [
+       "[menos lugar]",
+       148
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    },
+    {
+     "dato": "943 ml",
+     "ancla": "m",
+     "det": "1 kg de músculo",
+     "y": 70,
+     "s": 56,
+     "en": 0.45
+    },
+    {
+     "dato": "1.111 ml",
+     "ancla": "g",
+     "det": "1 kg de grasa",
+     "y": 70,
+     "s": 56,
+     "en": 0.85
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "shaker",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que vive arriba de la balanza.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[vive en la balanza]",
+       110
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

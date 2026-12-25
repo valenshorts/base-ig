@@ -1,0 +1,117 @@
+{
+ "id": "bebida-vegetal",
+ "tapa": 1.2,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.9,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "¿Qué bebida vegetal tiene más proteína?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "La de soja.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Qué bebida vegetal",
+      "[tiene más proteína?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 116
+    },
+    {
+     "tit": [
+      [
+       "[La de soja]",
+       165
+      ]
+     ],
+     "en": "f1"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central. Un bloque = 1 g. Cambia según la marca.",
+   "frases": [
+    {
+     "voz": "Tres gramos cada cien mililitros. Las otras, uno o menos.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "3 g cada 100 ml",
+       118
+      ],
+      [
+       "[las otras, 1 o menos]",
+       98
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    },
+    {
+     "dato": "3 g",
+     "ancla": "v0",
+     "y": 70,
+     "s": 62,
+     "en": 0.6
+    },
+    {
+     "dato": "1 g o menos",
+     "ancla": "v2",
+     "y": 70,
+     "s": 52,
+     "en": "p0.5"
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "proteina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que toma leche vegetal.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[toma leche vegetal]",
+       108
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

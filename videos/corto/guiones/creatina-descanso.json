@@ -1,0 +1,111 @@
+{
+ "id": "creatina-descanso",
+ "tapa": 1.4,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.55,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "¿Creatina los días que no entrenás?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Sí, todos los días.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Creatina los días",
+      "[que no entrenás?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Sí]",
+       210
+      ],
+      [
+       "todos los días",
+       120
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.55,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "Suma la constancia, no el horario.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Suma la constancia",
+       100
+      ],
+      [
+       "[no el horario]",
+       130
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "proteina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que la toma solo cuando entrena.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[la toma solo si entrena]",
+       90
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

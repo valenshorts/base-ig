@@ -1,0 +1,109 @@
+{
+ "id": "creatina-con-que",
+ "tapa": 1.4,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.75,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "¿La creatina se toma solo con agua?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "No: con lo que quieras.",
+     "pausa": 0.45
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿La creatina se toma",
+      "[solo con agua?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Con lo que quieras]",
+       112
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "nota": "Agua, jugo, leche o tu batido.",
+     "en": "f1+.45",
+     "s": 40,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "Lo que cuenta es tomarla todos los días.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Lo que cuenta:",
+       124
+      ],
+      [
+       "[todos los días]",
+       135
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.6"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "magnesio",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que siempre se la olvida.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[siempre se la olvida]",
+       100
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -96,7 +96,7 @@ def historias():
         est = json.load(open(f'{d}/estado.json', encoding='utf-8')) if os.path.exists(f'{d}/estado.json') else {}; cambio = False
         for it in plan['items']:
             z = q.get(it['id'])
-            if not z or it['id'] in est or it.get('serie') == z: continue
+            if not z or it['id'] in est or it.get('serie') == z or it.get('corto'): continue   # el video de las 13:00 manda sobre la historieta
             tipo, k = z.split(':'); ext = 'mp4' if tipo == 'captura' else 'jpg'; o = f'{H}/listas/{tipo}_{k}.{ext}'
             if not os.path.exists(o): print(f'::warning::{f} {it["id"]}: falta {o}, queda la pieza automática'); continue
             if tipo == 'historieta':

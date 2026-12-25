@@ -1,0 +1,111 @@
+{
+ "id": "scoops-2lb",
+ "tapa": 2.2,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.8,
+   "fuente": "Cuenta propia: 2 lb = 907 g, en porciones de 30 g. Mirá la de tu etiqueta.",
+   "frases": [
+    {
+     "voz": "¿Cuántos scoops trae una proteína de dos libras?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Unos treinta.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos scoops",
+      "[trae una de 2 lb?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Unos 30]",
+       185
+      ],
+      [
+       "de 30 gramos cada uno",
+       86
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "f1+.35"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.65,
+   "fuente": "Cuenta propia, con porciones de 30 g.",
+   "frases": [
+    {
+     "voz": "Son novecientos siete gramos: a uno por día, un mes.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "907 gramos:",
+       130
+      ],
+      [
+       "[un mes, a 1 por día]",
+       105
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "proteina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que nunca sabe cuánto le queda.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[nunca sabe cuánto queda]",
+       88
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

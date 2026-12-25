@@ -1,0 +1,137 @@
+{
+ "id": "magnesio-para-que",
+ "tapa": 1.2,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.5,
+   "fuente": "EFSA, declaraciones de propiedades saludables.",
+   "frases": [
+    {
+     "voz": "¿Para qué sirve el magnesio?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Contribuye al funcionamiento normal de los músculos.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Para qué sirve",
+      "[el magnesio?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 140
+    },
+    {
+     "tit": [
+      [
+       "Contribuye al",
+       100
+      ],
+      [
+       "funcionamiento normal",
+       92
+      ],
+      [
+       "[de los músculos]",
+       118
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2",
+      "p1.4"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.75,
+   "fuente": "NIH, Office of Dietary Supplements.",
+   "frases": [
+    {
+     "voz": "Está en las semillas, las almendras y los porotos.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Está en",
+       112
+      ],
+      [
+       "[la comida]",
+       138
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "f0+.2"
+     ]
+    },
+    {
+     "dato": "156 mg",
+     "ancla": "m0",
+     "det": "semillas de zapallo, 28 g",
+     "s": 54,
+     "en": "p0.3"
+    },
+    {
+     "dato": "80 mg",
+     "ancla": "m1",
+     "det": "almendras, 28 g",
+     "s": 54,
+     "en": "p0.5"
+    },
+    {
+     "dato": "60 mg",
+     "ancla": "m2",
+     "det": "porotos negros, ½ taza",
+     "s": 54,
+     "en": "p0.8"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "magnesio-negro",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que toma magnesio.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[toma magnesio]",
+       130
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "pescado-graso",
+ "tapa": 1.2,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.55,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "Caballa o merluza: ¿cuál es el pescado graso?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "La caballa. La merluza es magra.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuál es el",
+      "[pescado graso?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 135
+    },
+    {
+     "tit": [
+      [
+       "[La caballa]",
+       150
+      ],
+      [
+       "la merluza es magra",
+       94
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    },
+    {
+     "dato": "Caballa",
+     "ancla": "c",
+     "y": 42,
+     "s": 44,
+     "en": 0.35
+    },
+    {
+     "dato": "Merluza",
+     "ancla": "m",
+     "y": 64,
+     "s": 44,
+     "en": 0.55,
+     "hasta": "f1"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.65,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "Los grasos son los que traen omega tres.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Los grasos traen",
+       118
+      ],
+      [
+       "[omega 3]",
+       185
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.6"
+     ]
+    },
+    {
+     "nota": "EPA y DHA: caballa, salmón, sardina.",
+     "en": "p0.6",
+     "s": 38,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "proteina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que nunca come pescado.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[nunca come pescado]",
+       105
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

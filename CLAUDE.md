@@ -7,12 +7,16 @@
   Desde el 24/12 el cierre dura 2,5 s y engancha con el principio (OK de Valentín), y cada capítulo se renderiza en su propia máquina.
   Lo primero de cada chat de BASE: mirar cuántos capítulos quedan en `videos/serie/calendario.json` y escribir la tanda que sigue si quedan menos de 3.
   Si se terminan, la serie se repite sola cada 17 días: el reel animado viejo no vuelve (solo sale si falla el render).
-- **Los dos posteos y las historias comunes = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
+- **Video de las 13:00 = EL DATO A ESCALA (desde el 25/12, OK de Valentín: «arrancá por el segundo video»).** Todo en `videos/corto/README.md`. Un dato del banco en unos
+  11 segundos, con objetos 3D que caen, se cuentan y se pesan, y su voz. Hay uno para cada tema: la vuelta dura 33 días y después se repite sola, sin gastar voz.
+  Reemplaza al carrusel, que se sigue armando de respaldo por si un día falta el video. El tema de cada día lo manda `videos/corto/calendario.json`.
+- **El posteo de las 19:30 y las historias comunes = FEED 3D (activo desde el 24/12, OK de Valentín: «dale, hacé todo»).** Todo en `kit/estudio/README.md`.
+  «Cómo comprar, envíos y marcas» (CONFIANZA) va los jueves a las 19:30.
   Los 34 temas educativos, los productos, combos, comparaciones, mayoristas y confianza tienen escena propia. Un tema nuevo necesita la suya (si no, sale la plantilla vieja).
   Historias de 11:00 y 21:30: hasta el 31/12 van los duelos y capturas de la serie; desde el 01/01 se alternan con la pregunta del día y el cierre en 3D (eran 11 piezas y se repetían cada 5 días).
   Reglas que cambió en el manual: fondos enteros en lima y en hueso, sin emojis en las placas, margen de 72 px. Las plantillas viejas (`auto/piezas.py`) quedan solo de respaldo.
 - `docs/tarea_diaria.md` es SOLO respaldo manual. El sorteo de creatinas (14 al 28/11) ya terminó: ignorar esa sección.
-- **Banco de temas:** `auto/banco.py` tiene 34. Con 31 o más no se repite ninguno antes de un mes: si se sacan temas, no bajar de ahí.
+- **Banco de temas:** `auto/banco.py` tiene 34. Con 31 o más no se repite ninguno antes de un mes: si se sacan temas, no bajar de ahí. Un tema nuevo necesita también su video (`videos/corto`).
 - **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
   (`python videos/hacer_reel.py guion.json --preview carpeta`): `revisar.py` mide los posts pero no ve textos pisados en el reel.
   La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
@@ -40,7 +44,7 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## Bot de respuestas de Instagram (24/12)
-Hay DOS cosas distintas. Hoy contesta la 1; la 2 está hecha, probada y sin conectar todavía.
+Hay DOS cosas distintas. Hoy contesta la 1; la 2 está hecha y probada, y le falta la clave de la app para conectarse.
 
 **1. Respuestas automáticas de Meta (PRENDIDAS desde el 24/12 con el OK de Valentín).** Saludo al primer mensaje, 4 preguntas frecuentes y
 7 respuestas por palabra clave (9 automatizaciones en Business Suite → Bandeja de entrada → Automatizaciones, cuenta de BASE).
@@ -58,11 +62,13 @@ valen los 4?» de una historia, mira cuál era), arma el link del pedido y le pa
 - **Probarlo sin Instagram:** basesuplementos.netlify.app/asesor?prueba · tests: `node --test web/tests/*.test.mjs` (25).
 - **Prender o apagar:** `auto/asesor.json` (`apagado`, `prueba` = le contesta solo a `probar_con`, `activo`). Se lee de `main` al momento, sin publicar la
   tienda. Pasarlo a `activo` necesita el OK de Valentín, y ese mismo día se apagan las 9 automatizaciones de Meta para que no contesten las dos.
-- **Conexión con Instagram:** basesuplementos.netlify.app/conectar (un botón, sin copiar claves). `GET /api/ig/conectar` dice si está conectado.
+- **Conexión con Instagram:** basesuplementos.netlify.app/conectar. `GET /api/ig/conectar` dice si está conectado.
   App de Meta «BASE publicador», panel developers.facebook.com, con el perfil de Facebook «Base Suplementos». Ya está cargado: configuración de inicio
   «BASE asesor de mensajes» (solo Instagram; perfil, mensajes y comentarios), dirección de vuelta, avisos de mensajes nuevos, privacidad y categoría.
-  **Falta:** que Valentín acepte los permisos y publicar la app. Después, ver si llegan los mensajes de clientes que no tienen un rol en la app: si no
-  llegan, Meta pide revisión de la app y verificar el negocio.
+  El 24/12 a las 23:24, con el OK de Valentín en el chat, se aceptaron los permisos y la app quedó PUBLICADA. Los comentarios que preguntan algo se contestan por privado (`auto/asesor.json`: comentarios `activo`).
+  **Falta una sola cosa, y es de él:** pegar la clave secreta de la app en basesuplementos.netlify.app/conectar (una vez; por chat no). Cuando `GET /api/ig/conectar` diga
+  `clave: true`, entrar en el navegador de la nube a `/api/ig/entrar?solo`, aceptar los mismos permisos y mirar que diga `conectado: true`. Después, ver si llegan los mensajes de
+  clientes que no tienen un rol en la app: si no llegan, Meta pide revisión de la app y verificar el negocio.
 - La clave secreta de la app no se copia ni se escribe en ningún lado.
 
 **Publicar la tienda (`web/`) cuesta unos 15 créditos de Netlify de los 300 por mes, y si se acaban la tienda se pausa.** Juntar los cambios de `web/` en una

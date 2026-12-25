@@ -1,0 +1,116 @@
+{
+ "id": "whey-hombres",
+ "tapa": 1.2,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.7,
+   "fuente": "EFSA, declaraciones de propiedades saludables.",
+   "frases": [
+    {
+     "voz": "¿La proteína en polvo es solo para hombres?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "No. Le sirve a cualquiera.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿La proteína es",
+      "[solo para hombres?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 125
+    },
+    {
+     "tit": [
+      [
+       "[No]",
+       200
+      ],
+      [
+       "le sirve a cualquiera",
+       94
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.6,
+   "fuente": "EFSA, declaraciones de propiedades saludables.",
+   "frases": [
+    {
+     "voz": "Contribuye a aumentar y mantener la masa muscular.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Contribuye a aumentar",
+       94
+      ],
+      [
+       "y mantener",
+       94
+      ],
+      [
+       "[la masa muscular]",
+       118
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.3",
+      "p0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo a tu amiga que entrena.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo a tu amiga",
+       100
+      ],
+      [
+       "[que entrena]",
+       155
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

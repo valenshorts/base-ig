@@ -94,14 +94,24 @@ def hojas(pos, n=7, largo=.9, color='#3E8E2F', padre=None, abre=1.0):
     return g
 
 
-def pechuga(pos, giro=0, esc=1, padre=None, marcas=True, color='#E8B77C'):
-    """Pechuga a la plancha de unos 80 g (9 × 6 × 2 cm)."""
-    g = G(pos, giro, esc, padre, nombre='pechuga'); m = mat(color, .42, coat=.35, sss=.15, bump=.3, bump_esc=24, var=.25, var_esc=2.2); nt = m.node_tree; b = nt.nodes['Principled BSDF']
-    if marcas:   # marcas finas de plancha, en diagonal
-        tc = nt.nodes.new('ShaderNodeTexCoord'); w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'; w.inputs['Scale'].default_value = 1.25; w.inputs['Distortion'].default_value = .5; w.inputs['Detail'].default_value = 2
-        mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, .55, 0); r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .86; r.color_ramp.elements[0].color = (0, 0, 0, 1); r.color_ramp.elements[1].position = 1.0; r.color_ramp.elements[1].color = (.78, .78, .78, 1)
-        ant = b.inputs['Base Color'].links[0].from_socket; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], w.inputs['Vector']); nt.links.new(w.outputs['Fac'], r.inputs[0]); nt.links.new(r.outputs[0], mx.inputs['Factor']); nt.links.new(ant, mx.inputs[6]); mx.inputs[7].default_value = lin('#7A421D'); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
-    o = metabola([(-.30, .20, .02, .66, .24, .62), (.12, .20, .0, .62, .22, .56), (.55, .17, .05, .42, .17, .36, 0, 0, -.25), (.88, .13, .14, .24, .11, .18)], m, g, .045); rugoso(o, .05, .35); return g
+def pechuga(pos, giro=0, esc=1, padre=None, marcas=True, color='#EDC48F'):
+    """Pechuga a la plancha de unos 80 g (9 × 6 × 2 cm): dorada despareja y con las marcas de la parrilla solo arriba."""
+    g = G(pos, giro, esc, padre, nombre='pechuga'); m = mat_piel(color, '#DDA562', '#B9763A', .30, 1.5, .46); nt = m.node_tree; b = nt.nodes['Principled BSDF']; N = lambda q, **k: (lambda n: ([setattr(n, a, v) for a, v in k.items()], n)[1])(nt.nodes.new('ShaderNode' + q)); L = nt.links.new
+    if marcas:
+        tc = N('TexCoord'); arr = N('SeparateXYZ'); L(tc.outputs['Normal'], arr.inputs[0]); tapa = N('MapRange'); tapa.inputs[1].default_value = .35; tapa.inputs[2].default_value = .80; L(arr.outputs[1], tapa.inputs[0]); rui = N('TexNoise'); rui.inputs['Scale'].default_value = 7; rui.inputs['Detail'].default_value = 5; L(tc.outputs['Object'], rui.inputs['Vector'])
+        def barras(ang, paso, ancho, fuerza):
+            mp = N('Mapping'); mp.inputs['Rotation'].default_value = (0, ang, 0); L(tc.outputs['Object'], mp.inputs[0]); sx = N('SeparateXYZ'); L(mp.outputs[0], sx.inputs[0]); k = None
+            for op, v in (('ADD', None), ('DIVIDE', paso), ('FRACT', None), ('SUBTRACT', .5), ('ABSOLUTE', None)):
+                n = N('Math', operation=op)
+                if op == 'ADD': t_ = N('Math', operation='MULTIPLY'); t_.inputs[1].default_value = .05; L(rui.outputs['Fac'], t_.inputs[0]); L(sx.outputs[0], n.inputs[0]); L(t_.outputs[0], n.inputs[1])
+                else:
+                    L(k, n.inputs[0])
+                    if v is not None: n.inputs[1].default_value = v
+                k = n.outputs[0]
+            r = N('MapRange'); r.inputs[1].default_value = ancho / paso / 2 + .06; r.inputs[2].default_value = ancho / paso / 2 - .05; r.inputs[4].default_value = fuerza; L(k, r.inputs[0]); return r.outputs[0]
+        su = N('Math', operation='MAXIMUM'); L(barras(.62, .27, .085, .92), su.inputs[0]); L(barras(-.55, .30, .07, .38), su.inputs[1]); mu = N('Math', operation='MULTIPLY'); L(su.outputs[0], mu.inputs[0]); L(tapa.outputs[0], mu.inputs[1]); ro = N('Math', operation='MULTIPLY'); q = N('MapRange'); q.inputs[1].default_value = .30; q.inputs[2].default_value = .52; q.inputs[3].default_value = .55; L(rui.outputs['Fac'], q.inputs[0]); L(mu.outputs[0], ro.inputs[0]); L(q.outputs[0], ro.inputs[1])
+        ant = b.inputs['Base Color'].links[0].from_socket; mx = N('Mix', data_type='RGBA'); L(ro.outputs[0], mx.inputs['Factor']); L(ant, mx.inputs[6]); mx.inputs[7].default_value = lin('#4A2410'); L(mx.outputs[2], b.inputs['Base Color'])
+    o = metabola([(-.34, .17, .04, .68, .20, .62), (.02, .20, -.04, .60, .21, .54), (-.10, .24, .02, .40, .16, .34), (.48, .16, .05, .46, .16, .37, 0, 0, -.25), (.86, .12, .16, .27, .10, .19)], m, g, .04); rugoso(o, .07, .28); return g
 
 
 def lentejas(pos, r=1.22, alto=.8, n=900, padre=None, color='#A5662F'):

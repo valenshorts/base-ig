@@ -1,0 +1,127 @@
+{
+ "id": "deshidratacion",
+ "tapa": 1.4,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.5,
+   "fuente": "ACSM, ejercicio y reposición de líquidos (2007).",
+   "frases": [
+    {
+     "voz": "¿Cuánta agua podés perder antes de rendir menos?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Con setenta kilos, casi un litro y medio.",
+     "pausa": 0.25
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta agua",
+      "podés perder",
+      [
+       "[antes de rendir menos?]",
+       92
+      ]
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 135
+    },
+    {
+     "tit": [
+      [
+       "[1,4 litros]",
+       175
+      ],
+      [
+       "si pesás 70 kilos",
+       102
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "f1"
+     ]
+    },
+    {
+     "nota": "Es el 2 % de tu peso, en sudor.",
+     "en": "p1.4",
+     "s": 36,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.55,
+   "fuente": "ACSM (2007).",
+   "frases": [
+    {
+     "voz": "Pesate antes y después: la diferencia es agua.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Pesate antes",
+       125
+      ],
+      [
+       "[y después]",
+       150
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "nota": "Lo que bajaste es casi todo agua.",
+     "en": "p0.5",
+     "s": 38,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que entrena sin botella.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[entrena sin botella]",
+       105
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

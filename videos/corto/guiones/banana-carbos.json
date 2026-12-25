@@ -1,0 +1,138 @@
+{
+ "id": "banana-carbos",
+ "tapa": 1.3,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central. Mediana: 118 g sin cáscara.",
+   "frases": [
+    {
+     "voz": "¿Cuántos carbohidratos tiene una banana?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Veintisiete gramos, la mediana.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos carbos",
+      "[tiene una banana?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 128
+    },
+    {
+     "tit": [
+      [
+       "[27 gramos]",
+       150
+      ],
+      [
+       "de carbohidratos",
+       110
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "f1+.25"
+     ]
+    },
+    {
+     "nota": "Una banana mediana. Cada cubo es 1 gramo.",
+     "en": "p1.2",
+     "s": 38,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cola": 0.65,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "La chica tiene veintitrés; la grande, treinta y uno.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "El tamaño",
+       130
+      ],
+      [
+       "[cambia la cuenta]",
+       115
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "dato": "23 g",
+     "ancla": "b0",
+     "det": "chica",
+     "s": 66,
+     "en": "p0.3"
+    },
+    {
+     "dato": "27 g",
+     "ancla": "b1",
+     "det": "mediana",
+     "s": 66,
+     "en": 0.8
+    },
+    {
+     "dato": "31 g",
+     "ancla": "b2",
+     "det": "grande",
+     "s": 66,
+     "en": "p0.6"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "shaker-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que come una antes de entrenar.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[come una y entrena]",
+       105
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

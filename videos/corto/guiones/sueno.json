@@ -1,0 +1,125 @@
+{
+ "id": "sueno",
+ "tapa": 1.6,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.5,
+   "fuente": "AASM y SRS, recomendación para adultos (2015).",
+   "frases": [
+    {
+     "voz": "¿Cuántas horas hay que dormir?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Siete o más, todas las noches.",
+     "pausa": 0.6
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántas horas",
+      "[hay que dormir?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[7 o más]",
+       180
+      ],
+      [
+       "todas las noches",
+       112
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cola": 0.65,
+   "fuente": "AASM y SRS (2015).",
+   "frases": [
+    {
+     "voz": "Y siempre a la misma hora.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Y siempre",
+       130
+      ],
+      [
+       "[a la misma hora]",
+       115
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "dato": "23:30",
+     "ancla": "a",
+     "y": 95,
+     "s": 76,
+     "en": 0.35
+    },
+    {
+     "dato": "6:30",
+     "ancla": "b",
+     "y": 95,
+     "s": 76,
+     "en": "p0.4"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "shaker-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que duerme cinco horas.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[duerme 5 horas]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

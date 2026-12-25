@@ -1,0 +1,132 @@
+{
+ "id": "fibra-dia",
+ "tapa": 1.7,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.8,
+   "fuente": "EFSA, valores de referencia (2010).",
+   "frases": [
+    {
+     "voz": "¿Cuánta fibra hay que comer por día?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Veinticinco gramos.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta fibra",
+      "[por día?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 135
+    },
+    {
+     "tit": [
+      [
+       "[25 gramos]",
+       165
+      ],
+      [
+       "por día, en adultos",
+       96
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "f1+.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.95,
+   "fuente": "USDA FoodData Central. Valores aproximados.",
+   "frases": [
+    {
+     "voz": "Está en las frutas, las legumbres y los integrales.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Frutas, legumbres",
+       112
+      ],
+      [
+       "[e integrales]",
+       140
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "f0+.25"
+     ]
+    },
+    {
+     "dato": "4,4 g",
+     "ancla": "f0",
+     "det": "1 manzana con cáscara",
+     "s": 56,
+     "en": "p0.3+.2"
+    },
+    {
+     "dato": "16 g",
+     "ancla": "f1",
+     "det": "200 g de lentejas cocidas",
+     "s": 56,
+     "en": "p0.5+.2"
+    },
+    {
+     "dato": "2 g",
+     "ancla": "f2",
+     "det": "1 rodaja de pan integral",
+     "s": 56,
+     "en": "p0.8+.2"
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "shaker",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que no come verdura.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[no come verdura]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

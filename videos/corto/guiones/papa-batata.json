@@ -1,0 +1,144 @@
+{
+ "id": "papa-batata",
+ "tapa": 1.9,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central. Hervidas, sin cáscara, cada 100 g.",
+   "frases": [
+    {
+     "voz": "Papa o batata: ¿cuál tiene menos calorías?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Casi igual: es un empate.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "Papa o batata:",
+      [
+       "[¿cuál tiene menos kcal?]",
+       92
+      ]
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 120
+    },
+    {
+     "tit": [
+      [
+       "[Casi igual]",
+       155
+      ],
+      [
+       "es un empate",
+       110
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    },
+    {
+     "dato": "86 kcal",
+     "ancla": "p",
+     "det": "papa",
+     "s": 52,
+     "en": "f1+.1"
+    },
+    {
+     "dato": "76 kcal",
+     "ancla": "b",
+     "det": "batata",
+     "s": 52,
+     "en": "f1+.2"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.75,
+   "fuente": "USDA FoodData Central. Cada 100 g.",
+   "frases": [
+    {
+     "voz": "Lo que cambia todo es comerla frita.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Lo que cambia es",
+       116
+      ],
+      [
+       "[cómo la cocinás]",
+       118
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    },
+    {
+     "dato": "86 kcal",
+     "ancla": "h",
+     "det": "hervida",
+     "y": 40,
+     "s": 60,
+     "en": 0.5
+    },
+    {
+     "dato": "312 kcal",
+     "ancla": "f",
+     "det": "frita",
+     "y": 40,
+     "s": 60,
+     "en": "p0.6"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "pre-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que cambió la papa por batata.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[la cambió por batata]",
+       95
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

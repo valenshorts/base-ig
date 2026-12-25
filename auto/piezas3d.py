@@ -321,6 +321,9 @@ def h_producto(k):
 def h_adelanto(post2, hora='19:30'):
     """Historia de las 18:00: avisa el posteo de la noche con su propia escena."""
     tp = post2['tipo']; from catalogo import COMPARACIONES
+    if tp == 'confianza':
+        fr = {'envios': 'Te lo mandamos<br>*a todo el país*', 'marcas': 'Cinco marcas,<br>*un solo lugar*', 'diez-off': 'La misma,<br>*10 % menos*', 'pedido-mensaje': 'Tu pedido en<br>*un mensaje*'}.get(post2['id'], 'Comprás<br>*como quieras*')
+        return [placa('negro', t(f'Hoy {hora}', 66, 352, 172, w=940) + t(fr, 72, 522, 92, w=936) + '<div class="ch l" style="left:72px;top:1530px;font-size:44px;padding:24px 30px 26px">Miralo en el feed</div>', {'marcas': 'marcas_5'}.get(post2['id'], 'solo_creatina_star'), story=True, marco=True)]
     esc = 'p_' + post2['k'] if tp == 'destacado' else COMBO3D[COMBOS[post2['i']]['nombre']][0] if tp == 'combo' else ('vs_whey' if post2['i'] == 0 else 'vs_{}__{}'.format(*COMPARACIONES[post2['i']]))
     pie = '<div class="ch l" style="left:72px;top:1530px;font-size:44px;padding:24px 30px 26px">Miralo en el feed</div>'
     if tp == 'comparacion':

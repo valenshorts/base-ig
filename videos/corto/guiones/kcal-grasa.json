@@ -1,0 +1,128 @@
+{
+ "id": "kcal-grasa",
+ "tapa": 2.0,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.45,
+   "fuente": "FAO, factores de Atwater. Un bloque = 1 kcal.",
+   "frases": [
+    {
+     "voz": "¿Cuántas calorías tiene un gramo de grasa?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Nueve. Más del doble que la proteína.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántas kcal",
+      "tiene 1 gramo",
+      "[de grasa?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Nueve]",
+       190
+      ],
+      [
+       "más del doble",
+       110
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    },
+    {
+     "dato": "4",
+     "ancla": "k4",
+     "det": "proteína",
+     "y": 70,
+     "s": 84,
+     "en": "f1"
+    },
+    {
+     "dato": "9",
+     "ancla": "k9",
+     "det": "grasa",
+     "y": 70,
+     "s": 84,
+     "en": "f1"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.55,
+   "fuente": "FAO, factores de Atwater.",
+   "frases": [
+    {
+     "voz": "No es mala: es energía concentrada.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "No es mala: es",
+       118
+      ],
+      [
+       "[energía concentrada]",
+       100
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "pre-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que cuenta calorías.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[cuenta calorías]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+name: corto
+# EL VIDEO DE LAS 13:00 (videos/corto): voz de Valentín + objetos 3D con física + cola, sin Claude.
+# Cuatro pasos: 1) qué tema va cada día y qué falta, 2) cada pedazo de video se renderiza en su propia máquina,
+# 3) se juntan con los rótulos y el sonido, 4) en main, quedan como publicación de las 13:00.
+# Rama corto/<tema>: produce solo ese tema, para mirarlo. Los videos quedan en Releases → «cortos» (no engordan el repo).
+on:
+  push:
+    paths: ['videos/corto/**', '!videos/corto/README.md', '.github/workflows/corto.yml']
+  schedule:
+    - cron: '13 10 * * *'   # 07:13 hora Argentina
+    - cron: '13 18 * * *'   # 15:13
+    - cron: '43 2 * * *'    # 23:43
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: corto-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      partes: ${{ steps.p.outputs.partes }}
+      armar: ${{ steps.p.outputs.armar }}
+      fallas: ${{ steps.p.outputs.fallas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            videos/corto
+            videos/serie/hacer.py
+            videos/serie/motor/sfx
+            videos/locucion.py
+            videos/marca.json
+            auto
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q numpy scipy
+      - id: p
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python videos/corto/diario.py plan
+      - name: Guardar las voces (se pagan una sola vez) y el calendario
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add -A videos/corto/voces videos/corto/calendario.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Cortos: voces y calendario"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
+          exit 1
+  render:
+    needs: plan
+    if: needs.plan.outputs.partes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 13   # la cuenta tiene 20 máquinas a la vez: quedan libres para publicar y para Boludatos
+      matrix:
+        parte: ${{ fromJSON(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            videos/corto
+            videos/fonts
+            kit/estudio
+            kit/assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxfixes3 libxxf86vm1
+          pip install -q bpy==5.3.1 pillow numpy
+      - run: python videos/corto/diario.py parte "${{ matrix.parte }}" | grep -v "Saved:"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ strategy.job-index }}
+          path: salida
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  juntar:
+    needs: [plan, render]
+    if: always() && !cancelled() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            videos/corto
+            videos/fonts
+            videos/serie/hacer.py
+            videos/serie/motor/sfx
+            auto
+            kit
+            queue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0
+          pip install -q numpy scipy pillow opencv-python-headless
+      - uses: actions/download-artifact@v4
+        if: needs.render.result != 'skipped'
+        continue-on-error: true
+        with:
+          pattern: parte-*
+          merge-multiple: true
+          path: out/corto/cuadros
+      - name: Armar los videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARMAR: ${{ needs.plan.outputs.armar }}
+        run: python videos/corto/diario.py juntar
+      - name: Poner en la cola de las 13:00
+        if: always() && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python videos/corto/diario.py poner
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "base-bot"
+          git config user.email "base-bot@users.noreply.github.com"
+          git add -A videos/corto/listos videos/corto/calendario.json 2>/dev/null || true
+          [ "${{ github.ref_name }}" = main ] && git add -A queue auto/usados.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Cortos de las 13:00 listos"
+          for i in 1 2 3 4; do git push && exit 0; git pull --rebase origin "${{ github.ref_name }}"; done
+          exit 1
+      - name: Avisar si algo falló
+        if: always() && (needs.plan.outputs.fallas != '0' || needs.render.result == 'failure')
+        run: echo "::error::Algún corto no se pudo hacer. Ese día sale el carrusel de siempre." && exit 1

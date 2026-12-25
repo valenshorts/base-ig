@@ -1,0 +1,132 @@
+{
+ "id": "monohidrato",
+ "tapa": 1.6,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.55,
+   "fuente": "ISSN (2017). Las pilas son ilustrativas.",
+   "frases": [
+    {
+     "voz": "¿Cuál es la creatina más estudiada?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "El monohidrato. Y por lejos.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuál es la creatina",
+      "[más estudiada?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Monohidrato]",
+       130
+      ],
+      [
+       "y por lejos",
+       125
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    },
+    {
+     "dato": "Monohidrato",
+     "ancla": "p0",
+     "y": 60,
+     "s": 40,
+     "en": 0.35
+    },
+    {
+     "dato": "Las demás",
+     "det": "HCL, etil éster, alcalina",
+     "ancla": "p1",
+     "y": 72,
+     "s": 40,
+     "en": 0.5
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.95,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "Fijate que el envase lo diga.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Que el envase",
+       125
+      ],
+      [
+       "[lo diga]",
+       175
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    },
+    {
+     "nota": "«Creatina monohidrato» o «creatine monohydrate».",
+     "en": "fin0-.1",
+     "s": 34,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "proteina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que duda cuál comprar.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[duda cuál comprar]",
+       108
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

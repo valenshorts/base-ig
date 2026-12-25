@@ -1,0 +1,130 @@
+{
+ "id": "frutas-dia",
+ "tapa": 1.9,
+ "base": 1,
+ "tomas": [
+  {
+   "fondo": "hueso",
+   "cola": 0.4,
+   "fuente": "OMS, alimentación sana. Porciones de 80 g y congeladas: NHS.",
+   "frases": [
+    {
+     "voz": "¿Cuánta fruta y verdura hay que comer por día?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Cuatrocientos gramos: cinco porciones.",
+     "pausa": 0.25
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta fruta",
+      "y verdura",
+      "[por día?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 140
+    },
+    {
+     "tit": [
+      [
+       "[400 gramos]",
+       150
+      ],
+      [
+       "son 5 porciones",
+       110
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    },
+    {
+     "nota": "Como mínimo. Congeladas también valen.",
+     "en": "p1.3",
+     "s": 36,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cola": 0.75,
+   "fuente": "OMS, alimentación sana.",
+   "frases": [
+    {
+     "voz": "¿Y la papa?",
+     "pausa": 0.15
+    },
+    {
+     "voz": "No cuenta.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "¿Y la papa?",
+       170
+      ]
+     ],
+     "en": "f0",
+     "hasta": "f1"
+    },
+    {
+     "tit": [
+      [
+       "[No cuenta]",
+       165
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "nota": "Es almidón: va con el pan y el arroz.",
+     "en": "f1+.25",
+     "s": 38,
+     "w": 860
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "proteina-negro",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que come todo beige.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[come todo beige]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

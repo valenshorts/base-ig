@@ -17,6 +17,8 @@ Nunca pisa un día que ya tiene plan.json (contenido hecho a mano o ya generado)
 Calendario semanal (estrategia aprobada 17/11):
   lun EDUCA + PRODUCTOS (combo) · mar EDUCA + MAYORISTAS · mié CONFIANZA + PRODUCTOS (comparación)
   jue EDUCA + PRODUCTOS (destacado) · vie EDUCA + MAYORISTAS · sáb CONFIANZA + PRODUCTOS (combo) · dom EDUCA + PRODUCTOS (destacado)
+  Desde el 25/12: los días con tema en videos/corto/calendario.json, a las 13:00 va el VIDEO de ese tema (lo pone el workflow «corto»;
+  el carrusel que se arma acá queda de respaldo por si el video no está) y CONFIANZA pasa a los jueves a las 19:30.
 """
 import argparse, datetime as dt, json, os, shutil, subprocess, sys
 
@@ -50,14 +52,23 @@ def elegir_temas(fecha, n, usados, excluir=(), con_post=True):
     return cand[:n]
 
 
+def corto_del_dia(fecha):
+    """Tema del video de las 13:00 (videos/corto/calendario.json), si ya está decidido."""
+    f = os.path.join(RAIZ, 'videos', 'corto', 'calendario.json')
+    return json.load(open(f, encoding='utf-8')).get(fecha.isoformat()) if os.path.exists(f) else None
+
+
 def eleccion(fecha, usados, excluir=()):
     wd = fecha.weekday()
     n = fecha.toordinal()
     sem = n // 7
     educa_dia = wd in (0, 1, 3, 4, 6)
-    temas = elegir_temas(fecha, 1, usados, excluir, educa_dia)
-    tema = temas[0]
-    el = {'fecha': fecha.isoformat(), 'dia': DIAS[wd], 'tema': tema}
+    corto = corto_del_dia(fecha)
+    if corto in TEMA and corto not in excluir:
+        educa_dia, tema = True, corto
+    else:
+        corto, tema = None, elegir_temas(fecha, 1, usados, excluir, educa_dia)[0]
+    el = {'fecha': fecha.isoformat(), 'dia': DIAS[wd], 'tema': tema, **({'corto': True} if corto else {})}
     if educa_dia:
         el['post1'] = {'tipo': 'educa', 'tema': tema}
     else:
@@ -69,6 +80,8 @@ def eleccion(fecha, usados, excluir=()):
         el['post2'] = {'tipo': 'combo', 'i': (sem * 2 + (wd == 5)) % len(COMBOS)}
     elif wd == 2:
         el['post2'] = {'tipo': 'comparacion', 'i': sem % len(COMPARACIONES)}
+    elif wd == 3 and corto:
+        el['post2'] = {'tipo': 'confianza', 'id': CONFIANZA[sem % len(CONFIANZA)]['id']}
     else:
         el['post2'] = {'tipo': 'destacado', 'k': ORDEN_DESTACADO[(sem * 2 + (wd == 6)) % len(ORDEN_DESTACADO)]}
     if el['fecha'][5:] in F3.FECHAS:   # Navidad, fin de año y 1° de enero no llevan lo que tocaba
@@ -86,6 +99,8 @@ def titulo_post2(el):
         return F3.ESPECIAL[p['id']][2]
     if p['tipo'] == 'mayorista':
         return f"Para {MAYORISTAS[p['i']]['publico']}: [mayoristas]"
+    if p['tipo'] == 'confianza':
+        return next(c for c in CONFIANZA if c['id'] == p['id'])['titulo']
     if p['tipo'] == 'combo':
         return f"{COMBOS[p['i']]['nombre']}: [combo de la semana]"
     if p['tipo'] == 'comparacion':
@@ -110,6 +125,8 @@ def visual_post2(el):
 
 def cuando(el):
     """Dónde sale la respuesta de la pregunta del día."""
+    if el.get('corto'):
+        return 'a las 13:00 en el video'
     return 'a las 13:00 en el post' if el['post1']['tipo'] == 'educa' else 'en el reel de las 20:30'
 
 
@@ -136,6 +153,8 @@ def render_dia(el, out):
         r['post2'] = P.post_combo(COMBOS[p2['i']], f'{out}/post2')
     elif p2['tipo'] == 'comparacion':
         r['post2'] = P.post_comparacion(*COMPARACIONES[p2['i']], f'{out}/post2')
+    elif p2['tipo'] == 'confianza':
+        r['post2'] = P.post_confianza(next(c for c in CONFIANZA if c['id'] == p2['id']), f'{out}/post2')
     else:
         r['post2'] = P.post_destacado(p2.get('k') or el['producto_dia'], f'{out}/post2')
     sale = cuando(el)
@@ -164,6 +183,8 @@ def textos(el):
         tx['post2'] = P.caption_combo(COMBOS[p2['i']])
     elif p2['tipo'] == 'comparacion':
         tx['post2'] = P.caption_comparacion(*COMPARACIONES[p2['i']])
+    elif p2['tipo'] == 'confianza':
+        tx['post2'] = P.caption_confianza(next(c for c in CONFIANZA if c['id'] == p2['id']))
     else:
         tx['post2'] = P.caption_destacado(p2.get('k') or el['producto_dia'])
     for q in ('post1', 'post2'):   # las placas 3D traen su propio texto
@@ -191,7 +212,7 @@ def historial(el):
     p1, p2 = el['post1'], el['post2']
     d1 = f"[EDUCA] {P.limpio(t['titulo'])}" if p1['tipo'] == 'educa' else f"[CONFIANZA] {P.limpio(next(c for c in CONFIANZA if c['id'] == p1['id'])['titulo'])}"
     d2 = {'mayorista': '[MAYORISTAS]', 'combo': '[PRODUCTOS] combo', 'comparacion': '[PRODUCTOS] comparación',
-          'destacado': '[PRODUCTOS] destacado', 'fecha': '[FECHA]'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
+          'destacado': '[PRODUCTOS] destacado', 'fecha': '[FECHA]', 'confianza': '[CONFIANZA]'}[p2['tipo']] + ' ' + P.limpio(titulo_post2(el))
     return (f"- {el['fecha']} (automático, auto/generar.py) · Post 13:00 {d1} · Post 19:30 {d2} · reel con voz «{P.limpio(t['reel']['gancho'])}» · "
             f"historias: pregunta del día, producto del día {PRODUCTOS[el['producto_dia']][1]}, "
             f"{'B2B MAYORISTA' if el['b2b'] else 'adelanto del post 19:30'}, cierre «{t['pregunta_final']}»\n")

@@ -1,0 +1,126 @@
+{
+ "id": "carga-creatina",
+ "tapa": 1.3,
+ "base": 2,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.85,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "¿Hay que hacer carga de creatina?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "No hace falta.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Hay que hacer",
+      "[la carga]",
+      "de creatina?"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 150
+    },
+    {
+     "tit": [
+      [
+       "[No hace falta]",
+       150
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "nota": "Con una toma de 3 a 5 g por día alcanza.",
+     "en": "f1+.4",
+     "s": 36,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.55,
+   "fuente": "ISSN, posición sobre creatina (2017).",
+   "frases": [
+    {
+     "voz": "Las reservas se llenan igual, solo que más lento.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Se llenan igual",
+       130
+      ],
+      [
+       "[pero más lento]",
+       122
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    },
+    {
+     "dato": "Con carga",
+     "ancla": "con",
+     "det": "5 a 7 días",
+     "y": 95,
+     "s": 52,
+     "en": 0.3
+    },
+    {
+     "dato": "Sin carga",
+     "ancla": "sin",
+     "det": "unas 4 semanas",
+     "y": 95,
+     "s": 52,
+     "en": 0.4
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "creatina-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que arranca con creatina.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[arranca con creatina]",
+       100
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

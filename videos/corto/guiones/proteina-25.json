@@ -1,0 +1,111 @@
+{
+ "id": "proteina-25",
+ "tapa": 1.9,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central. 6,3 g cada huevo grande.",
+   "frases": [
+    {
+     "voz": "¿Cuántos huevos son veinticinco gramos de proteína?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Cuatro huevos grandes.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos huevos son",
+      "[25 g de proteína?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 122
+    },
+    {
+     "tit": [
+      [
+       "[4 huevos]",
+       170
+      ],
+      [
+       "grandes",
+       120
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central.",
+   "frases": [
+    {
+     "voz": "También son ochenta gramos de pechuga cocida.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "También son 80 g",
+       112
+      ],
+      [
+       "[de pechuga cocida]",
+       110
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cierre": "pre-hueso",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que cuenta proteínas.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[cuenta proteínas]",
+       115
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

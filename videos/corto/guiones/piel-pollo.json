@@ -1,0 +1,127 @@
+{
+ "id": "piel-pollo",
+ "tapa": 1.2,
+ "base": 0,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.6,
+   "fuente": "USDA FoodData Central. Pechuga asada: 165 kcal sin piel, 197 con piel.",
+   "frases": [
+    {
+     "voz": "¿Cuántas calorías suma la piel del pollo?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Unas treinta, cada cien gramos.",
+     "pausa": 0.4
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánto suma",
+      "[la piel del pollo?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 125
+    },
+    {
+     "tit": [
+      [
+       "[Unas 30 kcal]",
+       140
+      ],
+      [
+       "cada 100 gramos",
+       108
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.95,
+   "fuente": "USDA FoodData Central. Cada 100 g de pechuga asada.",
+   "frases": [
+    {
+     "voz": "Pero la grasa se duplica.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Pero la grasa",
+       130
+      ],
+      [
+       "[se duplica]",
+       160
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    },
+    {
+     "dato": "3,6 g",
+     "ancla": "s",
+     "det": "sin piel",
+     "y": 70,
+     "s": 62,
+     "en": 0.35
+    },
+    {
+     "dato": "7,8 g",
+     "ancla": "c",
+     "det": "con piel",
+     "y": 70,
+     "s": 62,
+     "en": "p0.4"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que se come la piel.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[se come la piel]",
+       130
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

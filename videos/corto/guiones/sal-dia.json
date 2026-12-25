@@ -1,0 +1,121 @@
+{
+ "id": "sal-dia",
+ "tapa": 1.5,
+ "base": 3,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.4,
+   "fuente": "OMS, reducción de la ingesta de sodio.",
+   "frases": [
+    {
+     "voz": "¿Cuánta sal podés comer por día?",
+     "pausa": 0.18
+    },
+    {
+     "voz": "Menos de una cucharadita.",
+     "pausa": 0.7
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta sal",
+      [
+       "podés comer",
+       118
+      ],
+      "[por día?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 150
+    },
+    {
+     "tit": [
+      [
+       "Menos de",
+       110
+      ],
+      [
+       "[una cucharadita]",
+       120
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    },
+    {
+     "nota": "Menos de 5 g en todo el día, la de la comida incluida.",
+     "en": "p1.3",
+     "s": 36,
+     "w": 820
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.5,
+   "fuente": "OPS/OMS (2025). Pasa en muchos países.",
+   "frases": [
+    {
+     "voz": "Y tres de cada cuatro gramos ya vienen en la comida.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "3 de cada 4 g",
+       140
+      ],
+      [
+       "[ya vienen en la comida]",
+       90
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.6"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "pre",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que le pone sal a todo.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[le pone sal a todo]",
+       110
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}
