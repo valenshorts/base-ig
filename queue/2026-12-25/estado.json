@@ -31,5 +31,15 @@
   "hora": "2026-12-25T19:30-03:00",
   "muestra": "un saludo por las fiestas, sin productos.",
   "productos": []
+ },
+ "reel": {
+  "id": "18176754766461307",
+  "hora": "2026-12-25T20:30-03:00",
+  "muestra": "un capítulo de la serie de humor «El magnesio», con magnesio de protagonista. Al final se ven con precio: Magnesio citrato Star 60 caps, Magnesio citrato ENA 60 caps, Magnesio glicinato Gold 60 caps. Texto: Lo compraste porque te lo dijo uno del gimnasio. Y ahí está, al lado de los fideos. 🍝 💊 El magnesio contribuye al funcionamiento normal de los músculos y a disminuir el cansancio y la fatiga. Fuente: EFSA, declaraciones ",
+  "productos": [
+   "9",
+   "24",
+   "40"
+  ]
  }
 }
