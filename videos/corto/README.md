@@ -33,7 +33,7 @@ Un dato de `auto/banco.py` contado en 10 a 12 segundos con objetos 3D que pesan,
 1. Que esté en `auto/banco.py` con su fuente. Copiar un guion y dos tomas que se parezcan.
 2. Mirarlo gratis (sin voz): `python videos/corto/motor.py <id> 1 --sal /tmp/x --pct 28 --muestras 4 --hoja 7` y lo mismo con la toma 2; después
    `python videos/corto/hacer.py hoja <id> --cuadros /tmp/x --sal /tmp/hoja.jpg` y MIRAR la hoja (pide `pip install bpy==5.3.1` con Python 3.13).
-3. Subirlo a la rama `corto/<id>` (o `corto/<a>+<b>`, o `corto/todos`): produce solo eso y no publica nada. Mirar el mp4 en Releases.
+3. Subirlo a la rama `corto/<id>` (o `corto/<a>+<b>`, `corto/faltan` = los que nunca se hicieron, `corto/todos`): produce solo eso y no publica nada. Mirar el mp4 en Releases.
 4. Pasar a main también `voces/` y `listos/` de la rama, así no se renderiza ni se paga dos veces.
 
 Tiempos en el guion: `ya`, un número, `f1` (empieza la frase 1), `fin0` (termina la 0), `p1.3` (palabra 3 de la frase 1), con `+.2` o `-.1`.

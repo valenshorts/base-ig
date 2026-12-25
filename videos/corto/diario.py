@@ -48,8 +48,9 @@ def calendario(dias=5):
 
 
 def quiere():
-    """Temas que tienen que estar listos: los de los próximos días. En una rama corto/<tema>, solo ese (para mirarlo antes); corto/todos, todos."""
+    """Temas que tienen que estar listos: los de los próximos días. En una rama corto/<tema>, solo ese (para mirarlo antes); corto/faltan, los que nunca se hicieron; corto/todos, todos."""
     rama = os.environ.get('GITHUB_REF_NAME', '')
+    if rama == 'corto/faltan': return [i for i in temas() if not os.path.exists(f'{L}/{i}.json')]
     if rama.startswith('corto/'): return temas() if rama == 'corto/todos' else [i for i in rama[6:].split('+') if i in temas()]
     return list(dict.fromkeys(i for f, i in sorted(calendario().items()) if hoy.isoformat() <= f <= (hoy + dt.timedelta(days=6)).isoformat() and i in temas()))
 
