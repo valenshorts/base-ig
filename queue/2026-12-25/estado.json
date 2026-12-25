@@ -11,5 +11,13 @@
   "muestra": "un video corto en 3D con un dato. Dice: «¿Cuántos terrones de azúcar hay en una gaseosa? Hasta diez. Y el tope por día es de doce y medio. Una lata, y ya casi estás. Mandáselo al que endulza todo.» La fuente: OMS, alimentación sana.",
   "productos": [],
   "tipo": "reel"
+ },
+ "historia2": {
+  "id": "18015901820775918",
+  "hora": "2026-12-25T15:00-03:00",
+  "muestra": "producto del día: Creatina Gold 1 kg, $57.900 por transferencia o efectivo.",
+  "productos": [
+   "35"
+  ]
  }
 }
