@@ -1,0 +1,128 @@
+{
+ "id": "azucar-dia",
+ "tapa": 1.75,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.4,
+   "fuente": "OMS (2015). Lata de 354 ml, terrones de 4 g.",
+   "frases": [
+    {
+     "voz": "¿Cuántos terrones de azúcar hay en una gaseosa?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Hasta diez.",
+     "pausa": 0.8
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos terrones",
+      "de azúcar hay",
+      "[en esta lata?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 118
+    },
+    {
+     "tit": [
+      [
+       "Hasta 10",
+       190
+      ],
+      [
+       "son 40 g de azúcar",
+       90
+      ]
+     ],
+     "en": "f1"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.4,
+   "fuente": "OMS, alimentación sana. En una dieta de 2000 kcal.",
+   "frases": [
+    {
+     "voz": "Y el tope por día es de doce y medio.",
+     "pausa": 0.12
+    },
+    {
+     "voz": "Una lata, y ya casi estás.",
+     "pausa": 0.3
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "El tope por día",
+       118
+      ],
+      [
+       "[12 y medio]",
+       140
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.7"
+     ]
+    },
+    {
+     "dato": "10",
+     "det": "de la lata",
+     "ancla": "lata",
+     "x": -215,
+     "s": 104,
+     "en": 1.15
+    },
+    {
+     "dato": "+2 y medio",
+     "ancla": "tope",
+     "x": -190,
+     "s": 54,
+     "en": "f1",
+     "color": "lima"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que endulza todo.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[endulza todo]",
+       130
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ],
+ "respuesta": "Hasta 10: una lata común de 354 ml trae hasta 40 g de azúcar, y cada terrón son 4 g."
+}

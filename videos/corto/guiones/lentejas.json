@@ -1,0 +1,121 @@
+{
+ "id": "lentejas",
+ "tapa": 1.6,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.45,
+   "fuente": "USDA FoodData Central. Cada 100 g.",
+   "frases": [
+    {
+     "voz": "¿Las lentejas tienen veinticinco gramos de proteína?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Sí, pero crudas.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Las lentejas tienen",
+      "25 g de proteína",
+      "[cada 100?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 112
+    },
+    {
+     "tit": [
+      [
+       "Sí, pero",
+       130
+      ],
+      [
+       "[crudas]",
+       190
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.5,
+   "fuente": "USDA FoodData Central. Rinde aproximado.",
+   "frases": [
+    {
+     "voz": "Cocidas son nueve.",
+     "pausa": 0.12
+    },
+    {
+     "voz": "El resto es agua.",
+     "pausa": 0.3
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Cocidas son",
+       120
+      ],
+      [
+       "[9 gramos]",
+       170
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "nota": "100 g secas rinden unos 270 g cocidas.",
+     "en": "f1",
+     "s": 38,
+     "w": 860
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que hace guiso los domingos.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[hace guiso]",
+       140
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

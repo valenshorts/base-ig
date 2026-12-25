@@ -1,0 +1,117 @@
+{
+ "id": "agua-dia",
+ "tapa": 1.9,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.4,
+   "fuente": "EFSA (2010). Vasos de 250 ml, contando toda el agua del día.",
+   "frases": [
+    {
+     "voz": "¿Cuántos vasos de agua necesitás por día?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Diez los hombres, ocho las mujeres.",
+     "pausa": 0.35
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos vasos",
+      "de agua",
+      "[por día?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "10 ellos",
+       165
+      ],
+      [
+       "[8 ellas]",
+       165
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "EFSA, valores de referencia para el agua (2010).",
+   "frases": [
+    {
+     "voz": "Pero ojo: dos o tres los comés.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "2 o 3 de esos",
+       130
+      ],
+      [
+       "[los comés]",
+       150
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.5"
+     ]
+    },
+    {
+     "nota": "Del 20 al 30 % llega con la comida.",
+     "en": "fin0-.1",
+     "s": 36,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que nunca toma agua.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[nunca toma agua]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

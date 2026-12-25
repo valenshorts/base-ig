@@ -1,0 +1,136 @@
+{
+ "id": "actividad-semana",
+ "tapa": 2.4,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.55,
+   "fuente": "OMS, guías de actividad física (2020). Un bloque = 1 hora.",
+   "frases": [
+    {
+     "voz": "Tu semana tiene ciento sesenta y ocho horas.",
+     "pausa": 0.1
+    },
+    {
+     "voz": "¿Cuántas hay que moverse?",
+     "pausa": 0.2
+    },
+    {
+     "voz": "Dos y media.",
+     "pausa": 0.25
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Tu semana tiene",
+       112
+      ],
+      [
+       "[168 horas]",
+       160
+      ]
+     ],
+     "en": "ya",
+     "hasta": "f1"
+    },
+    {
+     "tit": [
+      [
+       "¿Cuántas hay",
+       124
+      ],
+      [
+       "que moverse?",
+       124
+      ]
+     ],
+     "en": "f1",
+     "hasta": "f2"
+    },
+    {
+     "tit": [
+      [
+       "[2 y media]",
+       185
+      ]
+     ],
+     "en": "f2"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.45,
+   "fuente": "OMS, guías de actividad física (2020). Mínimo para adultos.",
+   "frases": [
+    {
+     "voz": "Media hora, cinco días.",
+     "pausa": 0.12
+    },
+    {
+     "voz": "Caminar rápido ya cuenta.",
+     "pausa": 0.25
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "30 minutos",
+       150
+      ],
+      [
+       "[5 días]",
+       165
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "nota": "Caminar rápido ya cuenta.",
+     "en": "f1",
+     "y": 1470,
+     "s": 44,
+     "w": 940
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "shaker",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que no tiene tiempo.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[no tiene tiempo]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

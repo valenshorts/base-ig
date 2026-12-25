@@ -1,0 +1,113 @@
+{
+ "id": "fuerza-semana",
+ "tapa": 0.9,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.65,
+   "fuente": "OMS, guías de actividad física (2020). Adultos.",
+   "frases": [
+    {
+     "voz": "¿Cuántos días de fuerza por semana?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Dos, como mínimo.",
+     "pausa": 0.45
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántos días",
+      "de fuerza",
+      "[por semana?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 140
+    },
+    {
+     "tit": [
+      [
+       "[Dos]",
+       230
+      ],
+      [
+       "como mínimo",
+       120
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.6,
+   "fuente": "OMS, guías de actividad física (2020).",
+   "frases": [
+    {
+     "voz": "Con pesas, bandas o tu propio peso.",
+     "pausa": 0.15
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Con lo que",
+       130
+      ],
+      [
+       "[tengas]",
+       190
+      ]
+     ],
+     "en": "ya"
+    },
+    {
+     "nota": "Pesas, bandas o tu propio peso.",
+     "en": "p0.4",
+     "s": 40,
+     "w": 900
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que solo hace cardio.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[solo hace cardio]",
+       120
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

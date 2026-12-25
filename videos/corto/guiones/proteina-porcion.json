@@ -1,0 +1,128 @@
+{
+ "id": "proteina-porcion",
+ "tapa": 1.5,
+ "tomas": [
+  {
+   "fondo": "negro",
+   "cola": 0.45,
+   "fuente": "ISSN (2017), para quienes entrenan. Pechuga cocida: USDA.",
+   "frases": [
+    {
+     "voz": "Si entrenás, ¿cuánta proteína va por comida?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Entre veinte y cuarenta gramos.",
+     "pausa": 0.25
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuánta proteína",
+      [
+       "por comida,",
+       120
+      ],
+      "[si entrenás?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[20 a 40 gramos]",
+       150
+      ]
+     ],
+     "en": "f1"
+    },
+    {
+     "dato": "20 g",
+     "det": "65 g de|pechuga",
+     "ancla": "a",
+     "s": 88,
+     "en": "p1.1",
+     "color": "lima"
+    },
+    {
+     "dato": "40 g",
+     "det": "130 g de|pechuga",
+     "ancla": "b",
+     "s": 88,
+     "en": "p1.3",
+     "color": "lima"
+    }
+   ]
+  },
+  {
+   "fondo": "hueso",
+   "cola": 0.5,
+   "fuente": "ISSN, posición sobre proteína (2017).",
+   "frases": [
+    {
+     "voz": "Mejor repartida en el día que toda a la noche.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mejor repartida",
+       112
+      ],
+      [
+       "[en el día]",
+       160
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.2"
+     ]
+    },
+    {
+     "nota": "Una toma cada 3 o 4 horas.",
+     "en": "p0.5",
+     "s": 38,
+     "w": 860
+    }
+   ]
+  },
+  {
+   "fondo": "lima",
+   "cierre": "shaker",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que cena un pollo entero.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[cena un pollo entero]",
+       100
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    }
+   ]
+  }
+ ]
+}

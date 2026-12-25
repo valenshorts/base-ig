@@ -1,0 +1,163 @@
+{
+ "id": "kcal-alcohol",
+ "tapa": 2.0,
+ "tomas": [
+  {
+   "fondo": "lima",
+   "cola": 0.5,
+   "fuente": "FAO, factores de Atwater. Un bloque = 1 kcal.",
+   "frases": [
+    {
+     "voz": "¿Cuántas calorías tiene un gramo de alcohol?",
+     "pausa": 0.1
+    },
+    {
+     "voz": "Siete. Casi como la grasa.",
+     "pausa": 0.45
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      "¿Cuántas kcal",
+      "tiene 1 gramo",
+      "[de alcohol?]"
+     ],
+     "en": "ya",
+     "hasta": "f1",
+     "max": 130
+    },
+    {
+     "tit": [
+      [
+       "[Siete]",
+       200
+      ],
+      [
+       "casi como la grasa",
+       100
+      ]
+     ],
+     "en": "f1",
+     "sinc": [
+      "f1",
+      "p1.1"
+     ]
+    },
+    {
+     "dato": "4",
+     "det": "proteína",
+     "ancla": "k0",
+     "y": 62,
+     "s": 66,
+     "en": 0.5
+    },
+    {
+     "dato": "4",
+     "det": "carbos",
+     "ancla": "k1",
+     "y": 62,
+     "s": 66,
+     "en": 0.5
+    },
+    {
+     "dato": "7",
+     "det": "alcohol",
+     "ancla": "k2",
+     "y": 62,
+     "s": 66,
+     "en": "f1"
+    },
+    {
+     "dato": "9",
+     "det": "grasa",
+     "ancla": "k3",
+     "y": 62,
+     "s": 66,
+     "en": 0.5
+    },
+    {
+     "nota": "Beber con moderación. Prohibida su venta a menores de 18 años.",
+     "y": 1560,
+     "s": 23,
+     "w": 900,
+     "en": "ya"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cola": 0.45,
+   "frases": [
+    {
+     "voz": "Y la gaseosa se suma aparte.",
+     "pausa": 0.12
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Y la gaseosa",
+       130
+      ],
+      [
+       "[se suma aparte]",
+       130
+      ]
+     ],
+     "en": 0.05,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    },
+    {
+     "nota": "Beber con moderación. Prohibida su venta a menores de 18 años.",
+     "y": 1560,
+     "s": 23,
+     "w": 900,
+     "en": "ya"
+    }
+   ]
+  },
+  {
+   "fondo": "negro",
+   "cierre": "creatina",
+   "tapa_desde": 7,
+   "frases": [
+    {
+     "voz": "Mandáselo al que no cuenta la birra.",
+     "pausa": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "tit": [
+      [
+       "Mandáselo al que",
+       110
+      ],
+      [
+       "[no cuenta la birra]",
+       110
+      ]
+     ],
+     "en": "ya",
+     "hasta": 2.2,
+     "sinc": [
+      "f0",
+      "p0.3"
+     ]
+    },
+    {
+     "nota": "Beber con moderación. Prohibida su venta a menores de 18 años.",
+     "y": 1560,
+     "s": 23,
+     "w": 900,
+     "en": "ya"
+    }
+   ]
+  }
+ ]
+}
