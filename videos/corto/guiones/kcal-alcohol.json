@@ -9,7 +9,7 @@
    "frases": [
     {
      "voz": "¿Cuántas calorías tiene un gramo de alcohol?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "Siete. Casi como la grasa.",
@@ -123,7 +123,7 @@
   },
   {
    "fondo": "negro",
-   "cierre": "creatina",
+   "cierre": "pre",
    "tapa_desde": 7,
    "frases": [
     {

@@ -9,7 +9,7 @@
    "frases": [
     {
      "voz": "¿Cuánta sal podés comer por día?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "Menos de una cucharadita.",
@@ -87,7 +87,7 @@
   },
   {
    "fondo": "negro",
-   "cierre": "creatina",
+   "cierre": "pre",
    "tapa_desde": 7,
    "frases": [
     {

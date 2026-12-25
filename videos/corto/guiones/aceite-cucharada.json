@@ -9,7 +9,7 @@
    "frases": [
     {
      "voz": "¿Qué suma más: una banana o una cucharada de aceite?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "El aceite.",
@@ -97,7 +97,7 @@
   },
   {
    "fondo": "negro",
-   "cierre": "creatina",
+   "cierre": "pre",
    "tapa_desde": 7,
    "frases": [
     {

@@ -7,8 +7,8 @@ from motor import toma
 @toma('azucar-dia', 1)
 def _(t):
     """La lata cae, llueven 10 terrones de 4 g (hasta 40 g). A escala: lata de 12,2 cm, terrón de 1,6 cm."""
-    L = lata_bebida((-1.30, .3, 0), giro=.20, esc=2.0); t.cae(L, .12, 11, giro=.16, sfx='lata'); k = .66
-    C = [terron((0, 0, 0), k) for _ in range(10)]; a, b = .95, t.f[1]['s'] - .30; en = [a + (b - a) * (i / 9) ** .92 for i in range(10)]
+    L = lata_bebida((-1.30, .3, 0), giro=.20, esc=2.0); t.cae(L, .05, 11, giro=.16, sfx='lata'); k = .66
+    C = [terron((0, 0, 0), k) for _ in range(10)]; [brilla(c, .14) for c in C]; a, b = .95, t.f[1]['s'] - .30; en = [a + (b - a) * (i / 9) ** .92 for i in range(10)]
     t.lluvia(C, en, lambda i: (1.35 + .55 * math.sin(i * 2.4), -1.25 + .55 * math.cos(i * 1.7), 9.6), quietos=[L], giro=7, vel=6, corral=(-2.35, 2.4, -2.7, .6), pica=.2)
     N = t.cuenta(range(1, 11), [e + .24 for e in en], pos=(1.62, 1.3, 1.66), tam=4.0, ancho=2.72); t.salta(L, t.f[1]['s'], .42, .05); t.salta(N[-1], t.f[1]['s'], .55)
     t.claro(LIMA); t.cam((-.15, -17, 5.4), (0, 0, 3.05), (.1, -15.6, 4.8), (.05, 0, 2.85), 53)

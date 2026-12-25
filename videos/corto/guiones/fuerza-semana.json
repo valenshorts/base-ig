@@ -9,7 +9,7 @@
    "frases": [
     {
      "voz": "¿Cuántos días de fuerza por semana?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "Dos, como mínimo.",
@@ -79,8 +79,8 @@
    ]
   },
   {
-   "fondo": "negro",
-   "cierre": "creatina",
+   "fondo": "hueso",
+   "cierre": "magnesio",
    "tapa_desde": 7,
    "frases": [
     {

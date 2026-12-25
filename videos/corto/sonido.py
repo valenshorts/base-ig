@@ -58,33 +58,37 @@ class Efectos:
     def candado(s, f): return norma(np.concatenate([s.metal(1)[:int(.08 * SR)], s.metal(1)])) * f
 
 
-def base(dur, bpm=100, tono=0, semilla=3):
-    """Compás suave: piano eléctrico, bajo y un bombo corto. Va de fondo."""
-    r = np.random.default_rng(semilla); n = int(dur * SR) + 2 * SR; y = np.zeros(n); d = np.zeros(n); b = 60 / bpm
-    def put(z, x, t, g): a = int(t * SR); j = min(n, a + len(x)); z[a:j] += x[:j - a] * g
-    def ep(m, l): t = T(l); f = hz(m + tono); return np.sin(2 * np.pi * f * t + 1.1 * np.exp(-t * 6) * np.sin(2 * np.pi * f * 2 * t) + .25 * np.exp(-t * 18) * np.sin(2 * np.pi * f * 7 * t)) * np.exp(-t * 2.4) * np.minimum(1, t / .004)
-    def sub(m, l): t = T(l); return np.tanh(1.6 * np.sin(2 * np.pi * hz(m + tono) * t)) * np.minimum(1, t / .008) * np.exp(-t * 2.2)
-    ac = [([57, 60, 64, 67, 71], 33), ([55, 59, 62, 66, 69], 40), ([53, 57, 60, 64, 67], 29), ([55, 59, 62, 64, 69], 31)]; t = 0; k = 0
-    while t < dur + .5:
-        no, ra = ac[k // 4 % 4]; q = k % 4
-        if q in (0,): [put(y, ep(m, b * 3.2), t + .008 * j, .16) for j, m in enumerate(no)]
-        if q == 2: [put(y, ep(m, b * 1.4), t + b * .5 + .006 * j, .10) for j, m in enumerate(no[1:4])]
-        if q in (0, 2): put(y, sub(ra, b * .9), t + (b * .5 if q == 2 else 0), .42)
-        x = T(.22); bo = np.sin(2 * np.pi * (50 * x + 6 * (1 - np.exp(-x * 45)))) * np.exp(-x / .07); put(d, bo, t, .55 if q in (0, 2) else .0)
-        if q in (1, 3): z = r.normal(size=int(.09 * SR)); z = banda(z, 1400, 6500) * np.exp(-T(.09) / .02); put(d, norma(z), t, .16)
-        for j in (0, .5): z = r.normal(size=int(.04 * SR)); z = banda(z, 6000, 14000) * np.exp(-T(.04) / .009); put(d, norma(z), t + b * j + (.018 if j else 0), .05 if j else .03)
-        t += b; k += 1
-    return (bajos(y, 3800) + d)[:int(dur * SR)]
+def base(dur, bpm=108, tono=0, semilla=3):
+    """Compás de fondo: bajo pulsado, acordes cortos y chasquidos, los mismos timbres de la serie de las 20:30. Va muy por debajo de la voz."""
+    r = np.random.default_rng(semilla); n = int(dur * SR) + 2 * SR; y = np.zeros(n); b = 60 / bpm
+    def put(x, t, g): a = int(t * SR); j = min(n, a + len(x)); y[a:j] += x[:j - a] * g
+    def cuerda(m, l=.6, br=5): f = hz(m + tono); k = int(l * SR); p = int(SR / f); z = np.convolve(r.uniform(-1, 1, p), np.ones(br) / br, 'same'); x = np.zeros(k); x[:p] = z; a = np.zeros(p + 2); a[0] = 1; a[p] = a[p + 1] = -.498; return lfilter([1], a, x) * np.exp(-np.arange(k) / SR * 5)
+    def marimba(m, l=.4): t = T(l); f = hz(m + tono); return (np.sin(2 * np.pi * f * t) + .3 * np.sin(2 * np.pi * f * 3.9 * t) * np.exp(-t * 30)) * np.exp(-t * 11)
+    def bombo(): t = T(.26); return np.sin(2 * np.pi * (46 * t + 8 * (1 - np.exp(-t * 30)))) * np.exp(-t * 12)
+    def plato(l=.05): x = r.normal(size=int(l * SR)); return norma(banda(x, 6500, 15000)) * np.exp(-T(l) / .010)
+    def chas(): x = r.normal(size=int(.10 * SR)); return norma(banda(x, 1300, 5200)) * np.exp(-T(.10) / .018)
+    BA = [(43, None, 50, None, 43, None, 47, 50), (40, None, 47, None, 40, None, 43, 47), (48, None, 43, None, 48, None, 47, 45), (38, None, 45, None, 38, None, 42, 45)]; AC = [(67, 71, 74), (67, 71, 76), (67, 72, 76), (66, 69, 74)]; k = 0; t = 0
+    while t < dur + .3:
+        c, q = k // 8 % 4, k % 8
+        if BA[c][q]: put(cuerda(BA[c][q], .7), t, .60)
+        if q in (2, 5): [put(marimba(m), t + .004 * j, .085) for j, m in enumerate(AC[c])]
+        if q in (0, 4): put(bombo(), t, .42)
+        if q in (2, 6): put(chas(), t, .10)
+        put(plato(), t + (.012 if q % 2 else 0), .045 if q % 2 else .022); t += b / 2; k += 1
+    return y[:int(dur * SR)]
 
 
-def mezclar(dur, vz, golpes, sal, bpm=100, tono=0):
+def mezclar(dur, vz, golpes, sal, bpm=108, tono=0, frases=()):
     """vz: voz ya ubicada. golpes: [(segundo, efecto, fuerza[, extra])]"""
     n = int(dur * SR); E = Efectos(); fx = np.zeros(n + 3 * SR); vz = np.pad(vz, (0, max(0, n - len(vz))))[:n]
     VOL = dict(tic=.30, terron=.42, lata=.62, golpe=.75, carne=.62, madera=.5, plastico=.5, vidrio=.30, huevo=.45, papel=.35, grano=.25, metal=.6, pop=.34, bien=.28, mal=.30, zas=.42, avion=.55, agua=.36, gota=.3, riser=.25, candado=.5)
     for g in golpes:
         t, q, f = g[:3]; x = getattr(E, q)(f, **(g[3] if len(g) > 3 else {})) * VOL[q]; a = int(max(t, 0) * SR); j = min(len(fx), a + len(x)); fx[a:j] += x[:j - a]
     fx = fx[:n]; mu = base(dur, bpm, tono); mu = mu / np.sqrt((mu ** 2).mean()); ev = np.clip(lfilter([.0006], [1, -.9994], abs(vz)) / .03, 0, 1); hay = np.sqrt((vz[abs(vz) > .02] ** 2).mean()) if (abs(vz) > .02).any() else .1
-    x = vz + mu * hay * .115 * (1 - .55 * ev) + fx * (1 - .35 * ev); f = int(.02 * SR); x[-f:] *= np.linspace(1, 0, f)
+    x = vz + mu * hay * .135 * (1 - .6 * ev) + fx * (1 - .52 * ev); r = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
+    for p0, p1 in frases:   # la voz siempre tiene que quedar clara
+        q = slice(int(p0 * SR), int(p1 * SR)); d = r(vz[q]) - r((x - vz)[q]); print(f'  voz {d:.0f} dB arriba de {p0:.1f} a {p1:.1f} s' + ('  ← OJO, POCO' if d < 6 else ''))
+    f = int(.02 * SR); x[-f:] *= np.linspace(1, 0, f)
     crudo = sal + '.crudo.wav'; w = wave.open(crudo, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x / max(1, abs(x).max()), -1, 1) * 32767).astype('<i2').tobytes()); w.close()
     def lufs(a): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', a, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
     g = -14.5 - lufs(crudo)

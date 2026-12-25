@@ -110,7 +110,7 @@ def seg(q, fr, dur):
     m = re.match(r'(fin|f|p)(\d+)(?:\.(\d+))?([+-][\d.]+)?$', q); k = fr[int(m[2])]; b = k['w'][int(m[3])] if m[1] == 'p' else k['e'] if m[1] == 'fin' else k['s']; return b + float(m[4] or 0)
 
 
-def capas(q, T, J, k=0):
+def capas(q, T, J, num=0):
     """Los rótulos de una toma (q = su parte del guion, T = sus tiempos, J = datos de Blender)."""
     fo = q.get('fondo', 'lima'); out = []; fr = T['frases']; y = 310
     for r in q.get('rotulos', []):
@@ -119,7 +119,7 @@ def capas(q, T, J, k=0):
             ti = [seg(z, fr, 0) for z in r['sinc']] if r.get('sinc') else None; c, y = titulo(r['tit'], r.get('y', 310), k, de, a, r.get('max', 150), tiempos=ti); out += c
         elif 'nota' in r: out.append(nota(r['nota'], r.get('x', W / 2), r.get('y', y + 8), de, a, k, r.get('s', 36), r.get('w', 900)))
         elif 'dato' in r: out.append(rotulo(r['dato'], r.get('det'), r.get('x', 0), r.get('y', 0), de, a, k, r.get('s', 64), {'lima': LIMA, 'negro': NEGRO, 'blanco': BLANCO}.get(r.get('color')), r.get('ancla'), r.get('entra', 'pop'), {'lima': LIMA, 'negro': NEGRO}.get(r.get('caja'))))
-    if k == 0:
+    if num == 0:
         for c in out:
             if c.de <= 0: c.entra = None   # el primer cuadro ya tiene el gancho completo
     if q.get('fuente'): out.append(nota('Fuente: ' + q['fuente'], W / 2, 226, 0, 1e9, fo, 19, 940, F7, None, 1.2))
@@ -158,7 +158,7 @@ def montar(i, cuadros, fake=False, sal=None, hoja=False):
     for k, (q, T) in enumerate(zip(g['tomas'], D['tomas'])):
         assert J[k]['n'] == round(T['dur'] * FPS), (i, 'la toma', k + 1, 'se renderizó con otra duración'); gol += [[round(e[0] + T['ini'], 3)] + e[1:] for e in J[k]['ev']]
         gol += [[round(seg(z[0], T['frases'], T['dur']) + T['ini'], 3)] + z[1:] for z in q.get('sonidos', [])]
-    vol = sonido.mezclar(D['dur'], vz, gol, f'{tmp}/son.wav', g.get('bpm', 100), g.get('tono', 0)); mp4 = f'{sal}/{i}.mp4'
+    vol = sonido.mezclar(D['dur'], vz, gol, f'{tmp}/son.wav', g.get('bpm', 108), g.get('tono', 0), [(T['ini'] + f['s'], T['ini'] + f['e']) for T in D['tomas'] for f in T['frases']]); mp4 = f'{sal}/{i}.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{tmp}/son.wav', '-c:v', 'libx264', '-crf', '18', '-maxrate', '9000k', '-bufsize', '16000k', '-preset', 'slow' if not hoja else 'veryfast', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
     tapa = g.get('tapa', 1.0); hechos = []
     for k, (q, T) in enumerate(zip(g['tomas'], D['tomas'])):

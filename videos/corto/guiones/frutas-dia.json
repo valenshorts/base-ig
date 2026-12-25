@@ -5,11 +5,11 @@
   {
    "fondo": "hueso",
    "cola": 0.4,
-   "fuente": "OMS, alimentación sana. Porciones de 80 g: NHS.",
+   "fuente": "OMS, alimentación sana. Porciones de 80 g y congeladas: NHS.",
    "frases": [
     {
      "voz": "¿Cuánta fruta y verdura hay que comer por día?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "Cuatrocientos gramos: cinco porciones.",
@@ -43,6 +43,12 @@
       "f1",
       "p1.2"
      ]
+    },
+    {
+     "nota": "Como mínimo. Congeladas también valen.",
+     "en": "p1.3",
+     "s": 36,
+     "w": 940
     }
    ]
   },

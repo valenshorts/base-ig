@@ -9,7 +9,7 @@
    "frases": [
     {
      "voz": "¿Las lentejas tienen veinticinco gramos de proteína?",
-     "pausa": 0.1
+     "pausa": 0.18
     },
     {
      "voz": "Sí, pero crudas.",
@@ -56,7 +56,7 @@
      "pausa": 0.12
     },
     {
-     "voz": "El resto es agua.",
+     "voz": "Es que se llenan de agua.",
      "pausa": 0.3
     }
    ],
@@ -87,8 +87,8 @@
    ]
   },
   {
-   "fondo": "negro",
-   "cierre": "creatina",
+   "fondo": "hueso",
+   "cierre": "magnesio",
    "tapa_desde": 7,
    "frases": [
     {
