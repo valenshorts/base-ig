@@ -44,7 +44,7 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## Bot de respuestas de Instagram (24/12)
-Hay DOS cosas distintas. Hoy contesta la 1; la 2 está hecha y probada, y le falta la clave de la app para conectarse.
+Hay DOS cosas distintas. Hoy contesta la 1; la 2 está conectada desde el 25/12, en modo prueba.
 
 **1. Respuestas automáticas de Meta (PRENDIDAS desde el 24/12 con el OK de Valentín).** Saludo al primer mensaje, 4 preguntas frecuentes y
 7 respuestas por palabra clave (9 automatizaciones en Business Suite → Bandeja de entrada → Automatizaciones, cuenta de BASE).
@@ -66,9 +66,11 @@ valen los 4?» de una historia, mira cuál era), arma el link del pedido y le pa
   App de Meta «BASE publicador», panel developers.facebook.com, con el perfil de Facebook «Base Suplementos». Ya está cargado: configuración de inicio
   «BASE asesor de mensajes» (solo Instagram; perfil, mensajes y comentarios), dirección de vuelta, avisos de mensajes nuevos, privacidad y categoría.
   El 24/12 a las 23:24, con el OK de Valentín en el chat, se aceptaron los permisos y la app quedó PUBLICADA. Los comentarios que preguntan algo se contestan por privado (`auto/asesor.json`: comentarios `activo`).
-  **Falta una sola cosa, y es de él:** pegar la clave secreta de la app en basesuplementos.netlify.app/conectar (una vez; por chat no). Cuando `GET /api/ig/conectar` diga
-  `clave: true`, entrar en el navegador de la nube a `/api/ig/entrar?solo`, aceptar los mismos permisos y mirar que diga `conectado: true`. Después, ver si llegan los mensajes de
-  clientes que no tienen un rol en la app: si no llegan, Meta pide revisión de la app y verificar el negocio.
+  **CONECTADO el 25/12 a las 14:43** (`GET /api/ig/conectar` dice `conectado: true`). Valentín pegó la clave y Claude aceptó los permisos desde el navegador de la nube.
+  Si hay que repetirlo: `/api/ig/entrar?solo`, y si la ventana de Meta sale oscura, agregarle `&display=popup` a la dirección. En la compu de Valentín Meta
+  mostró «Feature Unavailable»; en la nube, con el Facebook «Base Suplementos», anda.
+  **Falta comprobar los chats de clientes:** apenas conectado, Meta dejó leer 0 chats y 0 comentarios. Si sigue así, hay que pedir la revisión de la app (acceso avanzado)
+  y verificar el negocio. Hasta entonces, `instagram` queda en `prueba` y siguen las respuestas automáticas de Meta.
 - La clave secreta de la app no se copia ni se escribe en ningún lado.
 
 **Publicar la tienda (`web/`) cuesta unos 15 créditos de Netlify de los 300 por mes, y si se acaban la tienda se pausa.** Juntar los cambios de `web/` en una
