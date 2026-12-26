@@ -46,7 +46,9 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## PENDIENTE para el próximo chat (26/12)
-1. **Pedido de revisión a Meta: EN BORRADOR, SIN ENVIAR (26/12).** App «BASE publicador» (1443130477981895), navegador de la nube con el Facebook «Base Suplementos».
+1. **EN PAUSA (26/12): la verificación del negocio no se puede hacer por ahora. No volver a pedírsela ni insistir; retomar solo si Valentín lo pide.** Alternativa que se le propuso (esperar su OK):
+   sumar el link basesuplementos.netlify.app/asesor al saludo y a las respuestas automáticas de Meta. Tope de esa página: 150 respuestas por día y 60 créditos por mes.
+   Lo que quedó armado del pedido de revisión a Meta (BORRADOR, SIN ENVIAR): App «BASE publicador» (1443130477981895), navegador de la nube con el Facebook «Base Suplementos».
    Borrador: developers.facebook.com/apps/1443130477981895/app-review/submissions/?submission_id=1488910603403882 (permisos `instagram_manage_messages`, `instagram_manage_comments`, `instagram_basic`).
    Textos, respuestas, instrucciones para el revisor y guion del video: https://claude.ai/artifact/GdBuLwdqerVMNSHL9WHvJf. Una vez enviado no se puede editar ni cancelar.
    Por qué hace falta aunque el panel diga que se puede omitir: en la bandeja hay 6 chats y la API muestra 1 (el del evaluador); antes de cargarlo mostraba 0.
