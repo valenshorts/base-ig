@@ -48,6 +48,9 @@ código se hacen y después se cuentan. Se sigue preguntando antes de: gastar pl
 ## PENDIENTE para el próximo chat (26/12)
 1. **EN PAUSA (26/12): la verificación del negocio no se puede hacer por ahora. No volver a pedírsela ni insistir; retomar solo si Valentín lo pide.** Alternativa que se le propuso (esperar su OK):
    sumar el link basesuplementos.netlify.app/asesor al saludo y a las respuestas automáticas de Meta. Tope de esa página: 150 respuestas por día y 60 créditos por mes.
+   **26/12, 16:06: Valentín quiere que conteste DENTRO de Instagram y con un plan gratis.** Averiguado: ningún plan gratis de ManyChat ni SendPulse deja conectar un bot propio
+   (en ManyChat hace falta Pro, US$39 por mes; en SendPulse el elemento «API Request» pide plan pago, desde US$12 por mes, con prueba de 7 días). InstantDM: los webhooks también son pagos.
+   Sus planes gratis solo dan respuestas fijas, que BASE ya tiene con Meta: no crear cuentas ahí para eso. Si elige pagar SendPulse, conectar su «API Request» a `/api/asesor`. Nada creado ni contratado.
    Lo que quedó armado del pedido de revisión a Meta (BORRADOR, SIN ENVIAR): App «BASE publicador» (1443130477981895), navegador de la nube con el Facebook «Base Suplementos».
    Borrador: developers.facebook.com/apps/1443130477981895/app-review/submissions/?submission_id=1488910603403882 (permisos `instagram_manage_messages`, `instagram_manage_comments`, `instagram_basic`).
    Textos, respuestas, instrucciones para el revisor y guion del video: https://claude.ai/artifact/GdBuLwdqerVMNSHL9WHvJf. Una vez enviado no se puede editar ni cancelar.
