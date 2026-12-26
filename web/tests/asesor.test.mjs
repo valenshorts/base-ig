@@ -284,3 +284,8 @@ test('sin tope por chat; una historia que no se reconoce se pregunta, no se adiv
   assert.equal(await correr(async q => { vio = q; return { content: [{ type: 'text', text: '¿Qué producto era?' }] }; }), 'contesto');
   assert.match(vio.system[1].text, /NO supongas/);
 });
+test('el nombre de una herramienta escrito en el texto no le llega a la persona', async () => {
+  estado.msgs = [msj('m1', ANA, 'precio de la star', 60)];
+  assert.equal(await correr(dice('Sale $23.800. ¿Neutra o frutos rojos?\n\n[mostrar_productos: 68]')), 'contesto');
+  assert.doesNotMatch(texto(0), /mostrar_productos|\[/); assert.match(texto(0), /rojos\?$/);
+});

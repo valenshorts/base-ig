@@ -43,7 +43,8 @@ export function controlar(texto, { montos = new Set(), links = new Set(), person
   return f;
 }
 
-const plano = t => String(t).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').replace(/\s*—\s*/g, ', ').replace(/\n{3,}/g, '\n\n').trim();
+// A veces escribe el nombre de la herramienta en vez de usarla: eso nunca le llega a la persona
+const plano = t => String(t).replace(/\[\s*(?:mostrar_productos|calcular_pedido|pasar_a_valentin|Sistema)[^\]]*\]:?/gi, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').replace(/\s*—\s*/g, ', ').replace(/\n{3,}/g, '\n\n').trim();
 
 /** Junta mensajes seguidos de la misma persona (la API pide que se alternen) y arranca siempre con la persona. */
 export function armarCharla(mensajes) {
