@@ -51,6 +51,8 @@ código se hacen y después se cuentan. Se sigue preguntando antes de: gastar pl
    y **mostrárselo antes de mandarlo**. Datos, papeles y claves los carga él. Nunca abrir Configuración → Información básica sin avisar: ahí se puede ver la clave secreta.
 2. Cuando `chequeo.chats` de `/api/ig/conectar` pase de 1: probar, pedirle el OK, poner `instagram: activo` en `auto/asesor.json` y apagar ese mismo día las 9 automatizaciones de Meta.
 3. Corregir lo que Valentín marque de sus pruebas del bot (`web/netlify/bot/instrucciones.md`, gratis).
+   **26/12, 15:40:** sin tope de respuestas por chat ni por día (Valentín: «que no tenga un tope»); queda solo el tope mensual de créditos (120), para que no se pause la tienda. Audio e historias
+   corregidos y probados en `/api/asesor` (`prueba` + `audio`, `foto` o `pieza`). **Falta que él lo confirme por Instagram.** En `/api/asesor/resumen`, los `ig_audio_*` y `ig_historia_*` dicen qué pasó con cada uno.
 4. **Mirar los 23 videos de las 13:00 del 4 al 26/1** (están hechos y con la voz paga, pero nadie los revisó). Rehacer una voz gasta ElevenLabs: preguntarle antes.
 5. Avisarle que «cómo comprar y envíos» sale los jueves 19:30, y recordarle el TikTok de BASE.
 
