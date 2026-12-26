@@ -48,15 +48,15 @@
      "dato": "100 g",
      "ancla": "a",
      "det": "escurridos",
-     "y": 20,
+     "y": 44,
      "s": 60,
-     "en": "f1"
+     "en": "p1.5"
     },
     {
      "dato": "1 medida",
      "ancla": "s",
      "det": "de whey",
-     "y": 20,
+     "y": 75,
      "s": 60,
      "en": "p1.6"
     }
