@@ -11,5 +11,13 @@
   "muestra": "un video corto en 3D con un dato. Dice: «¿Cuánta fruta y verdura hay que comer por día? Cuatrocientos gramos: cinco porciones. ¿Y la papa? No cuenta. Mandáselo al que come todo beige.» La fuente: OMS, alimentación sana.",
   "productos": [],
   "tipo": "reel"
+ },
+ "historia2": {
+  "id": "18085747091383067",
+  "hora": "2026-12-26T15:00-03:00",
+  "muestra": "producto del día: ENA Creatina + electrolitos 300 g, $28.900 por transferencia o efectivo.",
+  "productos": [
+   "84"
+  ]
  }
 }
