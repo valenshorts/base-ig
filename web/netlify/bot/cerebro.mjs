@@ -93,6 +93,8 @@ export async function responder({ mensajes, contexto = {}, llm = claude, modelo 
     { type: 'text', text: describirContexto(contexto) },
   ];
   const charla = armarCharla(mensajes);
+  // Al lado del mensaje, no solo en el contexto: si no, le ganaba lo que venían hablando («cuánto sale?» sobre otra historia)
+  if (contexto.pieza && !contexto.pieza.antes && charla.at(-1)?.role === 'user') charla.at(-1).content.push({ type: 'text', text: `[Sistema] Ese último mensaje contesta ${contexto.pieza.tipo === 'historia' ? 'una historia' : 'una publicación'} de BASE: ${contexto.pieza.muestra}\nHabla de ESO, no de lo que venían charlando antes.` });
   const r = { texto: '', tarjetas: [], pedido: null, pasar: null, creditos: 0, vueltas: 0, modelo, fallas: [] };
   try {
     let correcciones = 0;

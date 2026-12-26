@@ -12,7 +12,7 @@ export async function transcribir(url) {
   const base = dato('GOOGLE_GEMINI_BASE_URL') || 'https://generativelanguage.googleapis.com';
   const x = await fetch(`${base}/v1beta/models/${MODELO}:generateContent`, {
     method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'content-type': 'application/json', 'x-goog-api-key': dato('GEMINI_API_KEY') },
-    body: JSON.stringify({ contents: [{ parts: [
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [
       { inline_data: { mime_type: /^(audio|video)\//.test(tipo) ? tipo.replace('video/', 'audio/') : 'audio/mp4', data: b.toString('base64') } },
       { text: 'Transcribí este audio en español rioplatense, tal cual, sin comentarios. Es de un cliente de una tienda de suplementos (marcas: ENA, Star Nutrition, Gold, ON, MyProtein). Si no se entiende nada, respondé solo: (no se entiende).' }] }],
       generationConfig: { maxOutputTokens: 500 } }),
