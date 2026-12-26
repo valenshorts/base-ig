@@ -1,0 +1,80 @@
+diff --git a/web/netlify/bot/extra.mjs b/web/netlify/bot/extra.mjs
+index 9b6b62a..625442b 100644
+--- a/web/netlify/bot/extra.mjs
++++ b/web/netlify/bot/extra.mjs
+@@ -11,6 +11,16 @@ export async function guardarExtra(m) {
+   await tienda().setJSON(`ig/extra/${m.sender.id}/${Number(m.timestamp) || Date.now()}`, { t: Date.now(), mid: m.message.mid || '', ts: Number(m.timestamp) || 0, ...(h ? { historia: { id: String(h.id || ''), link: link(h.url) } } : {}), ...(a.length ? { adjuntos: a } : {}) });
+ }
+ 
++/** La persona borró un mensaje: se borra lo que se había guardado de él. Lo exige Meta. */
++export async function borrarExtra(m) {
++  const persona = String(m.sender?.id || ''), mid = String(m.message?.mid || '');
++  if (!/^\d{5,25}$/.test(persona) || !mid) return 0;
++  const s = tienda(), { blobs } = await s.list({ prefix: `ig/extra/${persona}/` });
++  let n = 0;
++  for (const { key } of blobs) if ((await s.get(key, { type: 'json' }).catch(() => null))?.mid === mid) { await s.delete(key); n++; }
++  return n;
++}
++
+ /** Completa los mensajes leídos con lo que había traído el aviso. Se unen por el número del mensaje o, si cambia, por la hora. */
+ export async function completar(msgs, yo) {
+   const persona = msgs.map(m => String(m.from?.id || '')).find(x => x && x !== yo);
+diff --git a/web/netlify/functions/ig-aviso.mjs b/web/netlify/functions/ig-aviso.mjs
+index c6cc77b..759197a 100644
+--- a/web/netlify/functions/ig-aviso.mjs
++++ b/web/netlify/functions/ig-aviso.mjs
+@@ -1,7 +1,7 @@
+ // Aviso al instante de Instagram (/api/ig): dice que alguien escribió. No se confía en lo que trae: solo se toma quién
+ // escribió y ig-atender lee el chat de verdad por la API, así un aviso falso no puede hacer que el bot mande nada.
+ import { conexion, firmaBuena, sena } from '../bot/instagram.mjs';
+-import { guardarExtra } from '../bot/extra.mjs';
++import { borrarExtra, guardarExtra } from '../bot/extra.mjs';
+ 
+ export default async (req) => {
+   const u = new URL(req.url);
+@@ -19,6 +19,7 @@ export default async (req) => {
+   const tareas = [...[...personas].map(persona => ({ persona })), ...[...comentarios].map(comentario => ({ comentario }))].slice(0, 6);
+   // El audio y la historia que contesta vienen en el aviso; al releer el chat a veces Meta no los manda. Solo con la firma de Meta.
+   if (firma) for (const e of d.entry || []) for (const m of e.messaging || []) if (personas.has(m.sender?.id)) await guardarExtra(m).catch(x => console.error('extra:', String(x)));
++  if (firma) for (const e of d.entry || []) for (const m of e.messaging || []) if (m.message?.is_deleted) await borrarExtra(m).catch(x => console.error('borrar extra:', String(x)));
+   const c = tareas.length ? await conexion() : null;
+   if (c) await Promise.all(tareas.map(t => fetch(`${u.origin}/api/ig/atender`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-base': sena(c) }, body: JSON.stringify(t) }).catch(e => console.error('aviso:', String(e)))));
+   return new Response('EVENT_RECEIVED');
+diff --git a/web/public/privacidad.html b/web/public/privacidad.html
+index 26c5ccd..8c93a7d 100644
+--- a/web/public/privacidad.html
++++ b/web/public/privacidad.html
+@@ -12,14 +12,14 @@ h1{font:400 34px/1.1 "Archivo Black",Montserrat,sans-serif;color:#fff;margin-bot
+ </style>
+ </head>
+ <body><main><header><a href="/"><i aria-hidden="true"></i>BASE</a></header>
+-<h1>Privacidad</h1><small>Última actualización: 24 de diciembre de 2026</small>
++<h1>Privacidad</h1><small>Última actualización: 26 de diciembre de 2026</small>
+ <h2>Quiénes somos</h2><p>BASE Suplementos es una tienda online argentina de suplementos deportivos (<a href="https://www.instagram.com/basesuplementos.ar/">@basesuplementos.ar</a>). Para cualquier consulta sobre tus datos, escribinos por <a href="https://wa.me/5491121789431">WhatsApp al 11 2178-9431</a> o por mensaje de Instagram.</p>
+ <h2>Qué datos usamos y para qué</h2><ul>
+ <li><b>Si comprás en la web:</b> nombre, WhatsApp, localidad, email (si lo dejás) y aclaraciones del pedido, para preparar y coordinar la entrega. El pago lo procesa Mercado Pago: nosotros no vemos los datos de tu tarjeta.</li>
+ <li><b>Si pedís por WhatsApp:</b> lo que nos escribís, para atender el pedido.</li>
+ <li><b>Si nos escribís por Instagram o por el chat de la web:</b> el mensaje, para contestarte.</li>
+ <li><b>Visitas:</b> contamos cuántas veces se abre el link de nuestra bio y cuántos pedidos se arman, sin identificar a nadie. La web recuerda en tu propio navegador desde dónde llegaste.</li></ul>
+-<h2>El asistente con IA</h2><p>Algunos mensajes los contesta un asistente automático con inteligencia artificial, y siempre lo avisa. Para escribir la respuesta, el texto del mensaje (y la foto o el audio, si mandás uno) pasa por los servicios de Netlify, Anthropic y Google. No guardamos una copia de la conversación: queda en Instagram o en tu navegador. Sí guardamos números internos del chat, hasta 30 días, para no contestarte dos veces, y estadísticas sin nombres. Si hace falta que te conteste una persona, guardamos tu usuario hasta 48 horas para avisarle a Valentín.</p><p>Si preferís hablar con una persona, decilo en el chat y te contesta Valentín.</p>
++<h2>El asistente con IA</h2><p>Algunos mensajes los contesta un asistente automático con inteligencia artificial, y siempre lo avisa. Para escribir la respuesta, el texto del mensaje (y la foto o el audio, si mandás uno) pasa por los servicios de Netlify, Anthropic y Google. No guardamos una copia de la conversación: queda en Instagram o en tu navegador. Sí guardamos números internos del chat, hasta 30 días, para no contestarte dos veces, y estadísticas sin nombres. Si mandás un audio o una foto, o contestás una historia, guardamos el link hasta 2 días para poder leerlo; si borrás el mensaje, lo borramos. Si hace falta que te conteste una persona, guardamos tu usuario hasta 48 horas para avisarle a Valentín.</p><p>Si preferís hablar con una persona, decilo en el chat y te contesta Valentín.</p>
+ <h2>Con quién se comparten</h2><p>Con los servicios que hacen funcionar la tienda (Netlify, Mercado Pago, Meta y los de IA nombrados arriba) y con el correo o transporte que lleva tu pedido. No vendemos tus datos.</p>
+ <h2 id="borrar">Cómo pedir que borremos tus datos</h2><p>Escribinos por <a href="https://wa.me/5491121789431?text=Hola!%20Quiero%20que%20borren%20mis%20datos">WhatsApp</a> o por Instagram con la frase «quiero que borren mis datos». Los borramos y te avisamos cuando esté hecho. También podés pedir verlos o corregirlos.</p>
+ <p><small>La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende denuncias y reclamos sobre protección de datos personales.</small></p>
+diff --git a/web/tests/asesor.test.mjs b/web/tests/asesor.test.mjs
+index c6575b0..1ee8961 100644
+--- a/web/tests/asesor.test.mjs
++++ b/web/tests/asesor.test.mjs
+@@ -289,3 +289,12 @@ test('el nombre de una herramienta escrito en el texto no le llega a la persona'
+   assert.equal(await correr(dice('Sale $23.800. ¿Neutra o frutos rojos?\n\n[mostrar_productos: 68]')), 'contesto');
+   assert.doesNotMatch(texto(0), /mostrar_productos|\[/); assert.match(texto(0), /rojos\?$/);
+ });
++
++test('si la persona borra un mensaje, se borra lo que se había guardado de él y nada más', async () => {
++  const { guardarExtra, borrarExtra } = await import('../netlify/bot/extra.mjs'), M = asesorTiendaDePrueba.mapa;
++  const audio = (mid, timestamp) => ({ sender: { id: '123456789' }, timestamp, message: { mid, attachments: [{ type: 'audio', payload: { url: 'https://lookaside.fbsbx.com/a' } }] } });
++  await guardarExtra(audio('mA', 1000)); await guardarExtra(audio('mB', 2000));
++  const n = await borrarExtra({ sender: { id: '123456789' }, message: { mid: 'mA', is_deleted: true } });
++  const quedan = [...M].filter(([k]) => k.startsWith('ig/extra/123456789/')).map(([, v]) => JSON.parse(v).mid);
++  assert.equal(n, 1); assert.deepEqual(quedan, ['mB']);
++});

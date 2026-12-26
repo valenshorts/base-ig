@@ -46,13 +46,18 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## PENDIENTE para el próximo chat (26/12)
-1. **Pedido de revisión a Meta** (Valentín, 26/12: «quiero que el bot atienda a los clientes, obvio»). App «BASE publicador» (1443130477981895), panel en el navegador de la nube con el
-   Facebook «Base Suplementos». Pedir acceso avanzado a `instagram_manage_messages`, `instagram_manage_comments` e `instagram_basic`, más verificar el negocio. Preparar textos y video de demostración
-   y **mostrárselo antes de mandarlo**. Datos, papeles y claves los carga él. Nunca abrir Configuración → Información básica sin avisar: ahí se puede ver la clave secreta.
+1. **Pedido de revisión a Meta: EN BORRADOR, SIN ENVIAR (26/12).** App «BASE publicador» (1443130477981895), navegador de la nube con el Facebook «Base Suplementos».
+   Borrador: developers.facebook.com/apps/1443130477981895/app-review/submissions/?submission_id=1488910603403882 (permisos `instagram_manage_messages`, `instagram_manage_comments`, `instagram_basic`).
+   Textos, respuestas, instrucciones para el revisor y guion del video: https://claude.ai/artifact/GdBuLwdqerVMNSHL9WHvJf. Una vez enviado no se puede editar ni cancelar.
+   Por qué hace falta aunque el panel diga que se puede omitir: en la bandeja hay 6 chats y la API muestra 1 (el del evaluador); antes de cargarlo mostraba 0.
+   Orden: (a) Valentín verifica el negocio (Centro de seguridad de Business Suite; papel a nombre del titular, dato sensible: lo carga él); (b) graba el video; (c) con su OK, aplicar
+   `docs/meta/mensajes-borrados.patch` (`git apply`; borra lo guardado de un mensaje anulado y lo cuenta en la privacidad; 36 pruebas bien; publica la tienda, 15 créditos);
+   (d) ícono `docs/meta/icono-app-1024.png` y plataforma «Sitio web» en Información básica (avisarle antes: ahí se puede ver la clave secreta); (e) pegar los textos;
+   (f) con su OK, `instagram: activo` antes de enviar, o el revisor no recibe respuesta del asesor; (g) mostrarle todo y enviar solo con su OK final.
 2. Cuando `chequeo.chats` de `/api/ig/conectar` pase de 1: probar, pedirle el OK, poner `instagram: activo` en `auto/asesor.json` y apagar ese mismo día las 9 automatizaciones de Meta.
 3. Corregir lo que Valentín marque de sus pruebas del bot (`web/netlify/bot/instrucciones.md`, gratis).
    **26/12, 15:40:** sin tope de respuestas por chat ni por día (Valentín: «que no tenga un tope»); queda solo el tope mensual de créditos (120), para que no se pause la tienda. Audio e historias
-   corregidos y probados en `/api/asesor` (`prueba` + `audio`, `foto` o `pieza`). **Falta que él lo confirme por Instagram.** En `/api/asesor/resumen`, los `ig_audio_*` y `ig_historia_*` dicen qué pasó con cada uno.
+   corregidos y probados en `/api/asesor` (`prueba` + `audio`, `foto` o `pieza`). **Confirmado por Valentín por Instagram el 26/12.** En `/api/asesor/resumen`, los `ig_audio_*` y `ig_historia_*` dicen qué pasó con cada uno.
 4. **Mirar los 23 videos de las 13:00 del 4 al 26/1** (están hechos y con la voz paga, pero nadie los revisó). Rehacer una voz gasta ElevenLabs: preguntarle antes.
 5. Avisarle que «cómo comprar y envíos» sale los jueves 19:30, y recordarle el TikTok de BASE.
 
