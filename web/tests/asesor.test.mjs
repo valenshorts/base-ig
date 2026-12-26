@@ -264,3 +264,23 @@ test('las instrucciones se leen de main; si vienen rotas, usa las que ya tenía'
     globalThis.fetch = async () => new Response('{{99999}} # Seguridad # Salud {{catalogo}}'); assert.match(await instrucciones(Date.now() + 3e9), /^NUEVAS/);
   } finally { globalThis.fetch = real; }
 });
+test('el audio y la historia que solo vienen en el aviso llegan igual al asesor, sin guardar lo que escribió', async () => {
+  const { guardarExtra } = await import('../netlify/bot/extra.mjs'); const t = AHORA - 60e3; let vio;
+  await guardarExtra({ sender: { id: ANA }, timestamp: t, message: { mid: 'otro-numero', text: 'cuanto sale?', reply_to: { story: { id: '555', url: 'https://malo.com/x.jpg' } } } });
+  assert.doesNotMatch(JSON.stringify([...asesorTiendaDePrueba.mapa]), /cuanto sale|malo/);
+  estado.msgs = [msj('m0', ANA, 'quiero el combo star', 600), msj('b0', YO, 'Sale $99.900', 590), msj('m1', ANA, 'cuanto sale?', 60)];
+  asesorTiendaDePrueba.mapa.set('ig/chat/' + ANA, JSON.stringify({ enviados: ['b0'], textos: [], hoy: {} }));
+  assert.equal(await correr(async q => { vio = q; return { content: [{ type: 'text', text: 'Sale $23.800. ¿Querés que te la separe?' }] }; }), 'contesto');
+  assert.match(vio.system[1].text, /contesta esta historia/);
+  await guardarExtra({ sender: { id: ANA }, timestamp: AHORA + 60e3, message: { mid: 'a1', attachments: [{ type: 'audio', payload: { url: 'https://lookaside.fbsbx.com/x' } }] } });
+  estado.msgs.push(msj('a1', ANA, '', -60)); const real = globalThis.fetch; process.env.GEMINI_API_KEY = 'x';
+  globalThis.fetch = async (u, o) => /fbsbx/.test(u) ? new Response('ruido', { headers: { 'content-type': 'video/mp4' } }) : /generateContent/.test(u) ? Response.json({ candidates: [{ content: { parts: [{ text: 'cuánto vale el pre entreno' }] } }] }) : real(u, o);
+  try { assert.equal(await correr(async q => { vio = q; return { content: [{ type: 'text', text: 'Sale $24.900. ¿Entrenás de noche?' }] }; }, { ahora: AHORA + 120e3 }), 'contesto'); } finally { globalThis.fetch = real; delete process.env.GEMINI_API_KEY; }
+  assert.match(JSON.stringify(vio.messages.at(-1)), /\(audio\) cuánto vale el pre entreno/); assert.match(vio.system[1].text, /Más temprano/);
+});
+test('sin tope por chat; una historia que no se reconoce se pregunta, no se adivina', async () => {
+  asesorTiendaDePrueba.mapa.set('ig/chat/' + ANA, JSON.stringify({ enviados: [], textos: [], hoy: { '2026-12-24': 60 } })); let vio;
+  estado.msgs = [msj('m1', ANA, 'cuanto sale?', 60, { story: { reply_to: { id: '99999' } } })];
+  assert.equal(await correr(async q => { vio = q; return { content: [{ type: 'text', text: '¿Qué producto era?' }] }; }), 'contesto');
+  assert.match(vio.system[1].text, /NO supongas/);
+});

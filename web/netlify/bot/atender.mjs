@@ -5,8 +5,9 @@ import { respaldo } from './respaldo.mjs';
 import { esperarIA, claude } from './ia.mjs';
 import { transcribir } from './audio.mjs';
 import { tienda, anotar, creditosDelMes, deHoy, temaDe, horaArg } from './memoria.mjs';
-import { buscarPieza, ultimasPublicaciones } from './piezas.mjs';
+import { buscarPieza, historiaSinNumero, ultimasPublicaciones } from './piezas.mjs';
 import { avisar, avisarCada, TITULOS } from './avisos.mjs';
+import { completar } from './extra.mjs';
 import * as IG from './instagram.mjs';
 
 const AJUSTES = 'https://raw.githubusercontent.com/valenshorts/base-ig/main/auto/asesor.json';
@@ -14,7 +15,7 @@ const MIN = 60e3, HORA = 3600e3;
 
 /** auto/asesor.json del repo: prende, apaga o deja en prueba el bot sin volver a publicar la web. */
 export async function ajustes() {
-  const base = { instagram: 'apagado', comentarios: 'apagado', probar_con: [], espera_segundos: 8, si_contesto_valentin_minutos: 20, tope_por_chat_por_dia: 15, tope_por_dia: 200, tope_creditos_mes: 120 };
+  const base = { instagram: 'apagado', comentarios: 'apagado', probar_con: [], espera_segundos: 8, si_contesto_valentin_minutos: 20, tope_por_chat_por_dia: 1e5, tope_por_dia: 1e5, tope_creditos_mes: 120 };
   try {
     const r = await fetch(process.env.BOT_AJUSTES || AJUSTES, { signal: AbortSignal.timeout(5000) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -36,7 +37,7 @@ const urlDe = a => a.image_data?.url || a.file_url || a.audio_data?.url || a.vid
 const esImagen = a => !!a.image_data || /^image\//.test(a.mime_type || '');
 const esAudio = a => !!a.audio_data || /^audio\//.test(a.mime_type || '') || /\.(m4a|aac|ogg|mp3|wav)(\?|$)/i.test(urlDe(a));
 
-async function bajarImagen(url) {
+export async function bajarImagen(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
   const tipo = (r.headers.get('content-type') || '').split(';')[0];
   const b = Buffer.from(await r.arrayBuffer());
@@ -44,20 +45,32 @@ async function bajarImagen(url) {
   return { type: 'base64', media_type: tipo, data: b.toString('base64') };
 }
 
+async function escuchar(url, nueva, nota) {
+  if (!nueva) return '(mandó un audio)';
+  const t = await transcribir(url).catch(e => (console.error('audio:', e.message), nota('audio_error'), null));
+  if (t !== null) nota(t ? 'audio_ok' : url ? 'audio_no_se_entiende' : 'audio_sin_link');
+  return t ? `(audio) ${t}` : '(mandó un audio que no se pudo escuchar: pedile que te lo escriba)';
+}
+
 /** Pasa los mensajes de Instagram a lo que entiende el cerebro. Las fotos y audios, solo los de la última tanda. */
-export async function traducir(msgs, yo) {
+export async function traducir(msgs, yo, nota = () => {}) {
   const r = [];
   let tanda = msgs.length; while (tanda > 0 && !nuestro(msgs[tanda - 1], yo)) tanda--;
   for (const [i, m] of msgs.entries()) {
     const x = { de: nuestro(m, yo) ? 'base' : 'persona', texto: m.message || '' };
-    if (x.de === 'persona') for (const a of adjuntos(m)) {
-      const nueva = i >= tanda;
+    const nueva = i >= tanda;
+    // Primero, lo que trajo el aviso instantáneo: ahí el tipo y el link vienen siempre
+    if (x.de === 'persona' && !m.message) for (const a of m.extra || []) {
+      if (a.tipo === 'audio') x.texto ||= await escuchar(a.url, nueva, nota);
+      else if (a.tipo === 'image') { if (nueva && !x.imagen) x.imagen = await bajarImagen(a.url).catch(() => null); x.texto ||= x.imagen ? '(mandó esta foto)' : '(mandó una foto)'; }
+    }
+    if (x.de === 'persona' && !x.texto) for (const a of adjuntos(m)) {
       if (esImagen(a)) { if (nueva && !x.imagen) x.imagen = await bajarImagen(urlDe(a)).catch(() => null); x.texto ||= x.imagen ? '(mandó esta foto)' : '(mandó una foto)'; }
-      else if (esAudio(a)) { const t = nueva ? await transcribir(urlDe(a)).catch(e => (console.error('audio:', e.message), '')) : ''; x.texto ||= t ? `(audio) ${t}` : '(mandó un audio que no se pudo escuchar: pedile que lo escriba)'; }
-      else x.texto ||= '(mandó un archivo que no podés ver)';
+      else if (esAudio(a)) x.texto ||= await escuchar(urlDe(a), nueva, nota);
+      else { x.texto ||= '(mandó un archivo que no podés ver)'; if (nueva) nota('archivo_sin_ver'); }
     }
     if (x.de === 'persona' && m.shares?.data?.length) x.texto ||= '(compartió un posteo)';
-    if (x.de === 'persona' && m.is_unsupported) x.texto ||= '(mandó algo que no se puede ver por acá)';
+    if (x.de === 'persona' && !x.texto && (m.is_unsupported || nueva)) { x.texto = '(mandó algo que no llegó, puede ser un audio: pedile que te lo escriba en una línea, sin mandarlo a WhatsApp)'; if (nueva) nota('mensaje_vacio'); }
     if (m.story?.mention) x.texto ||= '(nombró a BASE en su historia)';
     if (x.texto || x.imagen) r.push(x);
   }
@@ -92,7 +105,7 @@ const chatCon = usuario => (usuario ? `https://ig.me/m/${usuario}` : 'https://ww
 /** Devuelve qué hizo, en una palabra: sirve para los registros y para las pruebas. */
 export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => new Promise(r => setTimeout(r, ms)), llm = claude } = {}) {
   const yo = String(c.id), s = tienda();
-  const leer = async () => (await IG.mensajesDe(c, conv.id)).filter((m, _, l) => {
+  const leer = async () => (await completar(await IG.mensajesDe(c, conv.id), yo)).filter((m, _, l) => {
     if (!nuestro(m, yo) || !m.message) return true;
     return !SALUDO_META.test(m.message) && !(CLAVE_META.test(m.message) && l.some(x => aj.probar_con.includes(x.from?.username)));
   });
@@ -126,15 +139,23 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   const dia = new Date(ahora - 3 * HORA).toISOString().slice(0, 10), van = memo.hoy?.[dia] || 0;
   if (van >= aj.tope_por_chat_por_dia) return 'tope-del-chat';
   const ref = [...msgs].reverse().find(m => de(m) === persona && m.story?.reply_to && ahora - Date.parse(m.created_time) < 24 * HORA);
-  const pieza = ref ? await buscarPieza(ref.story.reply_to.id).catch(() => null) : null;
+  const suHistoria = ref?.story.reply_to, notas = [], nota = x => notas.push(x);
+  let pieza = ref ? (await buscarPieza(suHistoria.id).catch(() => null)) || (await buscarPieza(suHistoria.otro).catch(() => null)) : null;
+  if (ref) nota(pieza ? 'historia_por_numero' : 'historia_sin_numero');
+  // Una historia que contestó antes en la charla no es de lo que habla ahora, salvo que lo diga
+  if (pieza && msgs.some(m => nuestro(m, yo) && Date.parse(m.created_time) > Date.parse(ref.created_time))) pieza = { ...pieza, antes: true };
   // Lo de otro día va aparte: si no, contestaba de nuevo preguntas viejas junto con la de ahora
   const corte = inicioDeHoy(msgs);
-  const mensajes = await traducir(msgs.slice(corte), yo);
+  const mensajes = await traducir(msgs.slice(corte), yo, nota);
   const antes = msgs.slice(0, corte).filter(m => m.message).slice(-6).map(m => ({ de: nuestro(m, yo) ? 'base' : 'persona', texto: m.message.slice(0, 200).replace(/\s+/g, ' ') }));
   const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
   const primero = !msgs.some(m => nuestro(m, yo) && ahora - Date.parse(m.created_time) < 72 * HORA);
   const contexto = { canal: 'instagram', primero, antes, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg(), publicaciones: await ultimasPublicaciones().catch(() => []) };
-  if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
+  if (ref && !pieza) {
+    const f = suHistoria.link ? await bajarImagen(suHistoria.link).catch(() => null) : null;
+    if (f) { mensajes.filter(x => x.de === 'persona').at(-1).imagen ||= f; contexto.piezaDesconocida = false; nota('historia_por_foto'); }
+    Object.assign(contexto, await historiaSinNumero(!!f));
+  }
 
   const gasto = await deHoy().catch(() => ({}));
   const tope = (gasto.ig_ia || 0) >= aj.tope_por_dia || (await creditosDelMes()) >= aj.tope_creditos_mes;
@@ -175,7 +196,7 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
     await avisar({ titulo: `Pedido armado de ${r.pedido.total} · @${usuario}`, cuerpo: 'Le pasé el link para elegir sabor y pagar.', url: chatCon(usuario), marca: persona }).catch(e => console.error('aviso:', e.message));
   }
   if (r.respaldo) await avisarCada(12, 'ia', { titulo: 'La IA del bot no respondió', cuerpo: 'Contesté con los precios fijos. Si se repite, decíselo a Claude.', url: '/avisos', marca: 'ia' }).catch(() => {});
-  await anotar({ ig: 1, [r.respaldo ? 'ig_respaldo' : 'ig_ia']: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0, pases: r.pasar ? 1 : 0, a_historias: ref ? 1 : 0, temas: temaDe(ultimos), ...(r.pasar ? { motivos: r.pasar.motivo } : {}) }).catch(() => {});
+  await anotar({ ig: 1, [r.respaldo ? 'ig_respaldo' : 'ig_ia']: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0, pases: r.pasar ? 1 : 0, a_historias: ref ? 1 : 0, temas: temaDe(ultimos), ...(r.pasar ? { motivos: r.pasar.motivo } : {}), ...Object.fromEntries(notas.map(x => [`ig_${x}`, 1])) }).catch(() => {});
   return r.respaldo ? 'contesto-sin-ia' : 'contesto';
 }
 
@@ -191,7 +212,7 @@ export function huella(t) { let h = 5381; for (const ch of String(t || '').trim(
 /** Borra lo que ya no hace falta: turnos de más de 2 días y chats de más de 30. */
 export async function limpiar(ahora = Date.now()) {
   const s = tienda();
-  for (const [prefijo, dias] of [['ig/turno/', 2], ['ig/com-de/', 2], ['ig/entrada/', 1], ['ig/chat/', 30]]) {
+  for (const [prefijo, dias] of [['ig/turno/', 2], ['ig/extra/', 2], ['ig/com-de/', 2], ['ig/entrada/', 1], ['ig/chat/', 30]]) {
     const { blobs } = await s.list({ prefix: prefijo });
     for (const b of blobs.slice(0, 200)) {
       const x = await s.get(b.key, { type: 'json' }).catch(() => null);

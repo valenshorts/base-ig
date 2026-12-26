@@ -72,11 +72,12 @@ export function describirContexto(c = {}) {
   l.push(c.primero ? 'Es el primer mensaje de la charla: presentate como dice arriba.' : 'La charla ya empezó: no saludes ni te presentes de nuevo.');
   if (c.ahora) l.push(`Ahora es ${c.ahora} (hora de Argentina).`);
   if (c.antes?.length) l.push(`Lo que se habló otro día, solo para que lo sepas. NO lo contestes ni lo menciones, salvo que el mensaje de ahora siga con ese tema o reclame una respuesta:\n${c.antes.map(x => `- ${x.de === 'persona' ? 'Persona' : 'BASE'}: ${x.texto}`).join('\n')}`);
-  if (c.pieza) {
+  if (c.pieza?.antes) l.push(`Más temprano en esta charla contestó una historia o posteo de BASE: ${c.pieza.muestra} Tenelo en cuenta solo si habla de eso.`);
+  else if (c.pieza) {
     l.push(`La persona ${c.canal === 'comentario' ? 'comentó' : 'contesta'} ${c.pieza.tipo === 'historia' ? 'esta historia' : c.pieza.tipo === 'reel' ? 'este video' : 'este posteo'} de BASE${c.pieza.cuando ? ` (${c.pieza.cuando})` : ''}: ${c.pieza.muestra}`);
     const ids = (c.pieza.productos || []).filter(i => PRODUCTO[i] || COMBO[i]);
     if (ids.length) l.push(`Productos que se ven: ${ids.map(i => `${nombreDe(i)} [${i}], ${pesos((PRODUCTO[i] || COMBO[i]).transferencia)}`).join(' · ')}. Si habla de «esto», «ese», «todos» o «los ${ids.length}», son estos: contestá sobre ellos.`);
-  } else if (c.piezaDesconocida) l.push('La persona contesta una historia de BASE, pero no sabés cuál. Si hace falta, preguntale qué producto era.');
+  } else if (c.piezaDesconocida) l.push('La persona contesta una historia de BASE, pero no sabés cuál. NO supongas que habla de lo que venían charlando: preguntale qué producto era.' + (c.historiasVivas?.length ? `\nLas que están subidas ahora:\n${c.historiasVivas.map(x => '- ' + x).join('\n')}` : ''));
   if (c.publicaciones?.length) l.push(`Lo último que publicó BASE, por si lo nombra (si no, no lo menciones):\n${c.publicaciones.map(x => '- ' + x).join('\n')}`);
   return l.join('\n');
 }

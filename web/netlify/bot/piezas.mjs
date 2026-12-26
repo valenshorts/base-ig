@@ -40,3 +40,10 @@ export async function ultimasPublicaciones() {
   const l = await piezasRecientes(3), de = (t, n) => l.filter(p => p.tipo === t).slice(0, n);
   return [...de('reel', 3), ...de('post', 2), ...de('historia', 3)].map(p => `${p.tipo === 'reel' ? 'video' : p.tipo} del ${p.cuando}: ${p.muestra.slice(0, 190)}`);
 }
+/** Contesta una historia y no se sabe cuál: con la foto (si se pudo bajar) y las historias que siguen vivas, la IA la reconoce. */
+export async function historiaSinNumero(conFoto) {
+  const vivas = (await piezasRecientes(2).catch(() => [])).filter(p => p.tipo === 'historia').slice(0, 8).map(p => `${p.cuando}: ${p.muestra.slice(0, 200)}`);
+  return conFoto
+    ? { pieza: { tipo: 'historia', muestra: `la imagen que acompaña al mensaje. Mirá qué producto se ve y contestá sobre ESE, aunque antes hayan hablado de otro.${vivas.length ? ` Seguro es una de estas:\n${vivas.map(x => '- ' + x).join('\n')}` : ''}`, productos: [] } }
+    : { historiasVivas: vivas };
+}
