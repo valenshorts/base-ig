@@ -449,7 +449,7 @@ def _(t):
     """Caballa (grasa) o merluza (magra), USDA."""
     w = t.f[1]['s']; m = mat('#141416', .5, coat=.15)
     for z in (2.55, .35): caja(5.9, .16, 2.0, m, (0, z, 0), G((0, .25, 0)), bisel=.03)
-    a = pescado((-.25, 0, 3.10), 'caballa', 4.7); b = pescado((-.25, 0, .90), 'merluza', 4.7); t.ancla('c', (0, -.75, 2.47)); t.ancla('m', (0, -.75, .27)); t.desde(a, .02, .40, (-8, 0, 0)); t.desde(b, .30, .40, (8, 0, 0)); t.ev += [(.04, 'zas', .8), (.32, 'zas', .8)]; [t.anima(q, lambda x, f=f: ((0, .05 * math.sin(5 * x + f), 0), (0, 0, .035 * math.sin(7 * x + f)), (1, 1, 1))) for q, f in ((a, 0), (b, 2))]
+    a = pescado((-.25, 0, 3.30), 'caballa', 4.7); b = pescado((-.25, 0, 1.10), 'merluza', 4.7); t.ancla('c', (1.0, -.75, 2.47)); t.ancla('m', (1.0, -.75, .27)); t.desde(a, .02, .40, (-8, 0, 0)); t.desde(b, .30, .40, (8, 0, 0)); t.ev += [(.04, 'zas', .8), (.32, 'zas', .8)]; [t.anima(q, lambda x, f=f: ((0, .03 * math.sin(5 * x + f), 0), (0, 0, .02 * math.sin(7 * x + f)), (1, 1, 1))) for q, f in ((a, 0), (b, 2))]
     t.mueve(b, w - .05, .45, (9, -1, 1.5), (0, 0, -.8), curva=ent3); t.salta(a, w, .35, .06); C = [capsula_gel((0, 0, 0), giro=i, esc=.95) for i in range(12)]; t.lluvia(C, [w + .10 + i * .055 for i in range(12)], lambda i: (1.9 * math.sin(i * 2.2), -1.3 + .5 * math.cos(i * 1.7), 9.8), forma='HULL', giro=8, vel=8, corral=(-2.6, 2.6, -3.2, -.3), sfx='plastico', fuerza=.4, pica=.35)
     t.ev.append((w, 'bien', .8)); t.claro(HUESO); t.cam((0, -17, 4.4), (0, 0, 2.62), (0, -16.4, 4.1), (0, 0, 2.60), 53)
 
@@ -552,10 +552,10 @@ def _(t):
 # ==================== FIBRA POR DÍA
 @toma('fibra-dia', 1)
 def _(t):
-    """25 g por día (EFSA, 2010). Una espiga = 1 g."""
-    a, b = .20, t.f[1]['s'] - .12; en = [a + (b - a) * (i / 24) ** .95 for i in range(25)]; O = sorted(((i, j) for j in range(5) for i in range(5)), key=lambda q: (q[1] % 2, (q[0] * 3 + q[1] * 2) % 5, q[1]))
-    for k, (i, j) in enumerate(O): x = (i - 2) * 1.02 + (.25 if j % 2 else -.25); q = espiga((x, 1.7 - j * .95, 0), giro=k, esc=.70, incl=.07 * math.sin(k * 2.1)); t.pop(q, en[k], .34, sfx='grano', fuerza=.35); t.vive(q, .0, 1.6, fase=k, giro=.025); t.salta(q, t.f[1]['s'] + .012 * k, .30, .03 * (-1) ** k)
-    N = t.cuenta([f'{k} g' for k in range(1, 26)], [e + .05 for e in en], pos=(0, 3.4, 4.12), tam=2.1, ancho=3.4, color=LIMA); t.salta(N[-1], t.f[1]['s'], .35); t.ev.append((t.f[1]['s'] + .02, 'bien', .8)); t.oscuro(1.3, foco=(0, 0, 2), contra='#fff0c8'); t.cam((0, -17, 6.2), (0, 0, 3.30), (0, -16.4, 5.7), (0, 0, 3.28), 53)
+    """25 g por día (EFSA, 2010). Una espiga = 1 g. El número aparece recién con la respuesta: así la tapa no muestra una cuenta por la mitad."""
+    a, b = .20, t.f[1]['s'] - .12; en = [-1] * 6 + [a + (b - a) * (i / 18) ** .95 for i in range(19)]; O = sorted(((i, j) for j in range(5) for i in range(5)), key=lambda q: (q[1] % 2, (q[0] * 3 + q[1] * 2) % 5, q[1]))
+    for k, (i, j) in enumerate(O): x = (i - 2) * 1.02 + (.25 if j % 2 else -.25); q = espiga((x, 1.7 - j * .95, 0), giro=k, esc=.70, incl=.07 * math.sin(k * 2.1)); t.pop(q, en[k], .34, sfx='grano' if en[k] >= 0 else None, fuerza=.35); t.vive(q, .0, 1.6, fase=k, giro=.025); t.salta(q, t.f[1]['s'] + .012 * k, .30, .03 * (-1) ** k)
+    N = t.cuenta(['25 g'], [t.f[1]['s']], pos=(0, 3.4, 4.12), tam=2.1, ancho=3.4, color=LIMA); t.salta(N[-1], t.f[1]['s'], .35); t.ev.append((t.f[1]['s'] + .02, 'bien', .8)); t.oscuro(1.3, foco=(0, 0, 2), contra='#fff0c8'); t.cam((0, -17, 6.2), (0, 0, 3.30), (0, -16.4, 5.7), (0, 0, 3.28), 53)
 
 
 @toma('fibra-dia', 2)

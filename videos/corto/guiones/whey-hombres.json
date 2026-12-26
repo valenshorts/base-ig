@@ -60,11 +60,11 @@
     {
      "tit": [
       [
-       "Contribuye a aumentar",
+       "La proteína contribuye",
        94
       ],
       [
-       "y mantener",
+       "a aumentar y mantener",
        94
       ],
       [
@@ -75,7 +75,7 @@
      "en": 0.05,
      "sinc": [
       "f0",
-      "p0.3",
+      "p0.1",
       "p0.5"
      ]
     }
