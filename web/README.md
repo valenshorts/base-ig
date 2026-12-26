@@ -12,7 +12,8 @@
   las fotos adentro de la página pesaba 5 MB y tardaba 6). Para sumar o cambiar una: `python3 tools/foto.py foto.png "clave"`.
 
 ## Asesor con IA (contesta Instagram y el chat de prueba `/asesor`)
-- `netlify/bot/instrucciones.md`: **cómo habla y qué puede decir.** Se edita como cualquier texto. Los precios nunca se
+- `netlify/bot/instrucciones.md`: **cómo habla y qué puede decir.** Se edita como cualquier texto. Desde el 26/12 el bot lo lee de `main`
+  cada 5 minutos: **cambiarlo no publica la tienda ni gasta créditos.** Los precios nunca se
   escriben a mano: `{{68}}` es el precio del producto 68 y `{{combo-star}}` el del combo.
 - `netlify/bot/cerebro.mjs`: contesta con Claude (AI Gateway de Netlify, sin claves; unos 0,1 créditos por respuesta) y
   revisa cada respuesta antes de mandarla: no sale ningún precio, link ni descuento que no esté en el catálogo.

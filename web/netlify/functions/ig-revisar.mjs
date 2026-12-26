@@ -1,5 +1,5 @@
 // Cada 3 minutos (de 8 a 2, hora argentina) mira si quedó algún mensaje sin contestar.
-import { conexion, conversaciones } from '../bot/instagram.mjs';
+import { conexion, conversaciones, chequear } from '../bot/instagram.mjs';
 import { ajustes, atender, limpiar, recordar } from '../bot/atender.mjs';
 import { avisarCada } from '../bot/avisos.mjs';
 import { revisarComentarios } from '../bot/comentarios.mjs';
@@ -30,6 +30,7 @@ export default async () => {
   await revisarComentarios(c, aj).catch(e => console.error('comentarios:', e.message));
   await recordar(c).catch(e => console.error('recordar:', e.message));
   if (hecho.contesto || hecho.error) console.log('revisión:', JSON.stringify(hecho));
+  if (new Date().getUTCMinutes() < 3) await chequear(c).catch(e => console.error('chequeo:', e.message)); // cuántos chats deja leer Meta
   if (new Date().getUTCHours() === 11 && new Date().getUTCMinutes() < 3) await limpiar().catch(() => {});
 };
 export const config = { schedule: '*/3 0-4,11-23 * * *' };

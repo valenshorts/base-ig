@@ -6,6 +6,11 @@ export const SITIO = 'basesuplementos.netlify.app';
 export const WHATSAPP = 'wa.me/5491121789431';
 export const PRODUCTO = Object.fromEntries(datos.productos.map(p => [p.id, p]));
 export const COMBO = Object.fromEntries(datos.combos.map(c => [c.id, c]));
+/** Para comparar parejo entre marcas y tamaños: cuánto salen 5 g de creatina o 25 g de proteína. */
+export function rinde(p) {
+  const g = p?.gramos && p.porciones ? { CREATINA: 5, 'PROTEÍNAS': 25 }[p.categoria] : 0;
+  return g ? { g, que: g === 5 ? 'creatina' : 'proteína', precio: Math.round(p.transferencia / (p.porciones * p.gramos) * g) } : null;
+}
 export const pesos = n => '$' + Math.round(n).toLocaleString('es-AR').replace(/[\s,]/g, '.');
 export const nombreDe = (id) => {
   if (COMBO[id]) return COMBO[id].nombre;

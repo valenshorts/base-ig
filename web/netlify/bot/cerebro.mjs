@@ -1,8 +1,8 @@
 // El asesor de BASE: recibe la charla, contesta con Claude y controla la respuesta antes de que salga.
 // Lo usan el chat de la web (functions/asesor.mjs) y los mensajes de Instagram (functions/ig-atender.mjs).
 import datos from './datos.json' with { type: 'json' };
-import { INSTRUCCIONES, HERRAMIENTAS } from './saber.mjs';
-import { calcularPedido, PRODUCTO, COMBO, ENVIOS, SITIO, WHATSAPP, pesos, nombreDe } from './pedido.mjs';
+import { instrucciones as vivas, HERRAMIENTAS } from './saber.mjs';
+import { calcularPedido, rinde, PRODUCTO, COMBO, ENVIOS, SITIO, WHATSAPP, pesos, nombreDe } from './pedido.mjs';
 import { claude, MODELO } from './ia.mjs';
 import { respaldo } from './respaldo.mjs';
 
@@ -10,7 +10,7 @@ const SIN_VUELTA = new Set(['mostrar_productos', 'pasar_a_valentin']); // herram
 const MONTO = /\$\s?\d[\d.,]*/g;
 const num = s => Number(String(s).replace(/[^\d]/g, ''));
 const FIJOS = new Set([
-  ...datos.productos.flatMap(p => [p.transferencia, p.lista, ...(p.porciones ? [Math.round(p.transferencia / p.porciones)] : [])]),
+  ...datos.productos.flatMap(p => [p.transferencia, p.lista, ...(p.porciones ? [Math.round(p.transferencia / p.porciones)] : []), ...(rinde(p) ? [rinde(p).precio] : [])]),
   ...datos.combos.flatMap(c => [c.transferencia, c.lista, c.separado, c.separado - c.transferencia]),
   ...Object.values(ENVIOS).map(e => e.costo),
 ]);
@@ -71,6 +71,7 @@ export function describirContexto(c = {}) {
   }[c.canal] || 'Te escriben por mensaje privado de Instagram.');
   l.push(c.primero ? 'Es el primer mensaje de la charla: presentate como dice arriba.' : 'La charla ya empezó: no saludes ni te presentes de nuevo.');
   if (c.ahora) l.push(`Ahora es ${c.ahora} (hora de Argentina).`);
+  if (c.antes?.length) l.push(`Lo que se habló otro día, solo para que lo sepas. NO lo contestes ni lo menciones, salvo que el mensaje de ahora siga con ese tema o reclame una respuesta:\n${c.antes.map(x => `- ${x.de === 'persona' ? 'Persona' : 'BASE'}: ${x.texto}`).join('\n')}`);
   if (c.pieza) {
     l.push(`La persona ${c.canal === 'comentario' ? 'comentó' : 'contesta'} ${c.pieza.tipo === 'historia' ? 'esta historia' : c.pieza.tipo === 'reel' ? 'este video' : 'este posteo'} de BASE${c.pieza.cuando ? ` (${c.pieza.cuando})` : ''}: ${c.pieza.muestra}`);
     const ids = (c.pieza.productos || []).filter(i => PRODUCTO[i] || COMBO[i]);
@@ -80,13 +81,14 @@ export function describirContexto(c = {}) {
   return l.join('\n');
 }
 
-export async function responder({ mensajes, contexto = {}, llm = claude, modelo = MODELO, esfuerzo, instrucciones = INSTRUCCIONES }) {
+export async function responder({ mensajes, contexto = {}, llm = claude, modelo = MODELO, esfuerzo, instrucciones }) {
   const ultimo = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
   const persona = mensajes.filter(m => m.de === 'persona').map(m => m.texto).join('\n');
-  const montos = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => montosDe(m.texto)));
-  const links = new Set(mensajes.filter(m => m.de !== 'persona').flatMap(m => String(m.texto).match(new RegExp(SITIO.replaceAll('.', '\\.') + '/p/[\\w-]+', 'g')) || []));
+  const dijoBase = [...(contexto.antes || []), ...mensajes].filter(m => m.de !== 'persona');
+  const montos = new Set(dijoBase.flatMap(m => montosDe(m.texto)));
+  const links = new Set(dijoBase.flatMap(m => String(m.texto).match(new RegExp(SITIO.replaceAll('.', '\\.') + '/p/[\\w-]+', 'g')) || []));
   const system = [
-    { type: 'text', text: instrucciones, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: instrucciones || await vivas(), cache_control: { type: 'ephemeral' } },
     { type: 'text', text: describirContexto(contexto) },
   ];
   const charla = armarCharla(mensajes);

@@ -32,7 +32,7 @@ before(async () => {
     });
   });
   await new Promise(ok => srv.listen(0, ok)); U = `http://127.0.0.1:${srv.address().port}`;
-  Object.assign(process.env, { IG_API: U + '/ig', BOT_AJUSTES: U + '/ajustes', BOT_PIEZAS: U + '/piezas' });
+  Object.assign(process.env, { IG_API: U + '/ig', BOT_INSTRUCCIONES: U + '/no-existe', BOT_AJUSTES: U + '/ajustes', BOT_PIEZAS: U + '/piezas' });
 });
 after(() => srv.close());
 beforeEach(() => {
@@ -249,4 +249,18 @@ test('el saludo automático de Meta no cuenta como respuesta; una respuesta por 
   assert.equal(await correr(), 'contesto');
   estado.msgs = [msj('m2', ANA, 'creatina', 60), msj('a2', YO, 'Creatinas, por transferencia o efectivo:\n• Gold', 58)]; assert.equal(await correr(), 'al-dia');
   estado.ajustes.probar_con = ['ana']; assert.equal(await correr(), 'contesto', 'al que prueba le contesta el asesor igual');
+});
+test('lo de otro día va aparte: contesta solo lo de ahora', async () => {
+  C.desde = AHORA - 40 * 3600e3;
+  estado.msgs = [msj('m0', ANA, 'tengo un gimnasio, a cuanto me dejas 20?', 22 * 3600), msj('m1', ANA, 'hola cuanto sale la star', 60)]; let vio;
+  assert.equal(await correr(async q => { vio = q; return { content: [{ type: 'text', text: 'Sale $23.800. ¿Te la dejo armada?' }] }; }), 'contesto'); C.desde = AHORA - 6 * 3600e3;
+  assert.doesNotMatch(JSON.stringify(vio.messages[0]), /gimnasio/); assert.match(vio.system[1].text, /otro día[^]*gimnasio/);
+});
+test('las instrucciones se leen de main; si vienen rotas, usa las que ya tenía', async () => {
+  const { instrucciones, INSTRUCCIONES } = await import('../netlify/bot/saber.mjs'); const real = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => new Response('roto'); assert.equal(await instrucciones(Date.now() + 1e9), INSTRUCCIONES);
+    globalThis.fetch = async () => new Response('NUEVAS {{68}} # Seguridad # Salud {{catalogo}}'); assert.match(await instrucciones(Date.now() + 2e9), /^NUEVAS \$23\.800/);
+    globalThis.fetch = async () => new Response('{{99999}} # Seguridad # Salud {{catalogo}}'); assert.match(await instrucciones(Date.now() + 3e9), /^NUEVAS/);
+  } finally { globalThis.fetch = real; }
 });

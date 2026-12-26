@@ -127,10 +127,13 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   if (van >= aj.tope_por_chat_por_dia) return 'tope-del-chat';
   const ref = [...msgs].reverse().find(m => de(m) === persona && m.story?.reply_to && ahora - Date.parse(m.created_time) < 24 * HORA);
   const pieza = ref ? await buscarPieza(ref.story.reply_to.id).catch(() => null) : null;
-  const mensajes = await traducir(msgs, yo);
+  // Lo de otro día va aparte: si no, contestaba de nuevo preguntas viejas junto con la de ahora
+  const corte = inicioDeHoy(msgs);
+  const mensajes = await traducir(msgs.slice(corte), yo);
+  const antes = msgs.slice(0, corte).filter(m => m.message).slice(-6).map(m => ({ de: nuestro(m, yo) ? 'base' : 'persona', texto: m.message.slice(0, 200).replace(/\s+/g, ' ') }));
   const ultimos = mensajes.filter(m => m.de === 'persona').at(-1)?.texto || '';
   const primero = !msgs.some(m => nuestro(m, yo) && ahora - Date.parse(m.created_time) < 72 * HORA);
-  const contexto = { canal: 'instagram', primero, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg(), publicaciones: await ultimasPublicaciones().catch(() => []) };
+  const contexto = { canal: 'instagram', primero, antes, pieza, piezaDesconocida: !!ref && !pieza, ahora: horaArg(), publicaciones: await ultimasPublicaciones().catch(() => []) };
   if (ref && !pieza && ref.story.reply_to.link) { const f = await bajarImagen(ref.story.reply_to.link).catch(() => null); if (f) { const m = mensajes.filter(x => x.de === 'persona').at(-1); m.imagen ||= f; contexto.piezaDesconocida = false; contexto.pieza = { tipo: 'historia', muestra: 'la imagen que acompaña al mensaje. Fijate qué productos se ven y buscalos en el catálogo.', productos: [] }; } }
 
   const gasto = await deHoy().catch(() => ({}));
@@ -174,6 +177,12 @@ export async function atender(c, conv, aj, { ahora = Date.now(), dormir = ms => 
   if (r.respaldo) await avisarCada(12, 'ia', { titulo: 'La IA del bot no respondió', cuerpo: 'Contesté con los precios fijos. Si se repite, decíselo a Claude.', url: '/avisos', marca: 'ia' }).catch(() => {});
   await anotar({ ig: 1, [r.respaldo ? 'ig_respaldo' : 'ig_ia']: 1, creditos: r.creditos || 0, pedidos: r.pedido ? 1 : 0, pases: r.pasar ? 1 : 0, a_historias: ref ? 1 : 0, temas: temaDe(ultimos), ...(r.pasar ? { motivos: r.pasar.motivo } : {}) }).catch(() => {});
   return r.respaldo ? 'contesto-sin-ia' : 'contesto';
+}
+
+/** Dónde arranca la charla de ahora: después del último silencio de más de 6 horas. */
+export function inicioDeHoy(msgs, silencio = 6 * HORA) {
+  for (let i = msgs.length - 1; i > 0; i--) if (Date.parse(msgs[i].created_time) - Date.parse(msgs[i - 1].created_time) > silencio) return i;
+  return 0;
 }
 
 // Para reconocer un mensaje propio sin guardar lo que dice

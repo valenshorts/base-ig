@@ -2,13 +2,15 @@
 // como cualquier texto). Precios y sabores salen de datos.json, que se arma en cada deploy desde la tienda.
 import datos from './datos.json' with { type: 'json' };
 import texto from './instrucciones.json' with { type: 'json' };
-import { pesos, ENVIOS, SITIO, WHATSAPP, PRODUCTO, COMBO } from './pedido.mjs';
+import { pesos, rinde, ENVIOS, SITIO, WHATSAPP, PRODUCTO, COMBO } from './pedido.mjs';
 
 const ORDEN = ['CREATINA', 'PROTEÍNAS', 'PRE ENTRENOS', 'AMINOÁCIDOS', 'VITAMINAS', 'COLÁGENOS', 'GANADORES DE PESO', 'QUEMADORES', 'ISOTÓNICAS', 'BARRAS PROTEICAS', 'OTROS'];
 const linea = p => {
   const c = [`${p.id} | ${p.marca} ${p.nombre}, ${p.presentacion} | ${pesos(p.transferencia)} | lista ${pesos(p.lista)}`];
   if (p.sabores.length) c.push(`sabores: ${p.sabores.join(', ')}`);
-  if (p.porciones) c.push(`${p.porciones} porciones${p.gramos ? ` de ${p.gramos} g de ${p.categoria === 'CREATINA' ? 'creatina' : 'proteína'}` : ''} (${pesos(p.transferencia / p.porciones)} cada una)`);
+  const r = rinde(p);
+  if (p.porciones) c.push(`${p.porciones} porciones${p.gramos ? ` de ${p.gramos} g de ${r?.que || 'proteína'}` : ` (${pesos(p.transferencia / p.porciones)} cada una)`}`);
+  if (r) c.push(`cada ${r.g} g de ${r.que} salen ${pesos(r.precio)}`);
   return c.join(' | ');
 };
 export const catalogoTexto = () => [
@@ -25,11 +27,28 @@ const FIJOS = { wa: WHATSAPP, web: SITIO, 'envio-amba': pesos(ENVIOS.amba.costo)
 export const rellenar = t => t.replace(/\{\{([\w-]+)\}\}/g, (_, k) => {
   if (k === 'catalogo') return catalogoTexto();
   if (FIJOS[k]) return FIJOS[k];
+  if (/^l\d+$/.test(k) && PRODUCTO[k.slice(1)]) return pesos(PRODUCTO[k.slice(1)].lista); // {{l68}} = precio de lista
   const x = COMBO[k] || PRODUCTO[k];
   if (!x) throw new Error(`instrucciones.md usa {{${k}}} y no existe`);
   return pesos(x.transferencia);
 });
 export const INSTRUCCIONES = rellenar(texto.instrucciones);
+
+// Cómo habla el asesor se lee de main al momento: cambiar instrucciones.md no publica la tienda ni gasta créditos de Netlify.
+// Si GitHub no contesta o el texto está roto, usa el último que anduvo o el que vino con la tienda.
+const VIVAS = 'https://raw.githubusercontent.com/valenshorts/base-ig/main/web/netlify/bot/instrucciones.md';
+let guardadas = { t: 0, texto: INSTRUCCIONES };
+export async function instrucciones(ahora = Date.now()) {
+  if (ahora - guardadas.t < 5 * 60e3) return guardadas.texto;
+  guardadas.t = ahora;
+  try {
+    const r = await fetch(process.env.BOT_INSTRUCCIONES || VIVAS, { signal: AbortSignal.timeout(3000) });
+    const t = r.ok ? await r.text() : '';
+    if (!t.includes('{{catalogo}}') || !t.includes('# Seguridad') || !t.includes('# Salud')) throw new Error('HTTP ' + r.status + ' o texto incompleto');
+    guardadas.texto = rellenar(t);
+  } catch (e) { console.error('instrucciones:', String(e?.message || e)); }
+  return guardadas.texto;
+}
 
 export const HERRAMIENTAS = [
   {
