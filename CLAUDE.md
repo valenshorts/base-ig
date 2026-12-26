@@ -46,8 +46,9 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
 ## PENDIENTE para el próximo chat (26/12)
-1. **EN PAUSA (26/12): la verificación del negocio no se puede hacer por ahora. No volver a pedírsela ni insistir; retomar solo si Valentín lo pide.** Alternativa que se le propuso (esperar su OK):
-   sumar el link basesuplementos.netlify.app/asesor al saludo y a las respuestas automáticas de Meta. Tope de esa página: 150 respuestas por día y 60 créditos por mes.
+1. **EN PAUSA (26/12): la verificación del negocio no se puede hacer por ahora. No volver a pedírsela ni insistir; retomar solo si Valentín lo pide.** **HECHO el 26/12 con su OK («vamos con la opción 1»):**
+   el saludo, 3 de las 4 preguntas frecuentes (en Instagram) y 6 de las 7 palabras clave llevan el link basesuplementos.netlify.app/asesor (Mayorista no). Tope de esa página: 150 respuestas por día y 60 créditos por mes; después, textos fijos.
+   Para editar esos textos en Meta: escribir sobre el renglón que cambia (completarlo de una sí se registra) y mirar el contador antes de «Guardar cambios».
    **26/12, 16:06: Valentín quiere que conteste DENTRO de Instagram y con un plan gratis.** Averiguado: ningún plan gratis de ManyChat ni SendPulse deja conectar un bot propio
    (en ManyChat hace falta Pro, US$39 por mes; en SendPulse el elemento «API Request» pide plan pago, desde US$12 por mes, con prueba de 7 días). InstantDM: los webhooks también son pagos.
    Sus planes gratis solo dan respuestas fijas, que BASE ya tiene con Meta: no crear cuentas ahí para eso. Si elige pagar SendPulse, conectar su «API Request» a `/api/asesor`. Nada creado ni contratado.

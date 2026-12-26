@@ -20,6 +20,7 @@ import catalogo as c
 
 WEB = 'basesuplementos.netlify.app/ig'
 WA = 'wa.me/5491121789431'
+ASESOR = 'basesuplementos.netlify.app/asesor'  # la IA propia: contesta al toque (OK de Valentín, 26/12)
 
 
 def p(pid):
@@ -37,6 +38,7 @@ def desde(cat):
 
 
 def textos():
+    ia = f'🤖 ¿Otra consulta? Mi asistente con IA te contesta al toque: {ASESOR}'
     pedir = f'Para pedir, WhatsApp (solo mensajes): {WA}'
     saludo = f"""¡Buenas! 👋 Esta respuesta es automática, en un rato te escribo yo. Te adelanto algunos precios, por transferencia o efectivo:
 
@@ -47,6 +49,8 @@ def textos():
 Todo el catálogo: {WEB}
 {pedir}
 📦 Enviamos a todo el país.
+
+🤖 Si no querés esperar, mi asistente con IA te contesta al toque: {ASESOR}
 
 ¿Qué producto estás buscando?"""
 
@@ -59,7 +63,7 @@ Todo el catálogo: {WEB}
 • Combos de whey + creatina: desde {combo('Combo ENA')}
 
 Todo, con fotos: {WEB}
-Si era por otra cosa, en un rato te escribo yo.
+{ia}
 
 ¿Cuál te interesa?"""
 
@@ -74,7 +78,7 @@ Si era por otra cosa, en un rato te escribo yo.
 • De 1 kg: Gold {p('gold_crea1kg')}, Star {p('star_crea1kg')}
 
 {pedir}
-Si era por otra cosa, en un rato te escribo yo.
+{ia}
 
 ¿Cuál te interesa?"""
 
@@ -89,7 +93,7 @@ Si era por otra cosa, en un rato te escribo yo.
 
 Si sumás creatina, conviene el combo: desde {combo('Combo ENA')}.
 {pedir}
-Si era por otra cosa, en un rato te escribo yo.
+{ia}
 
 ¿Cuál te interesa?"""
 
@@ -102,6 +106,7 @@ Si era por otra cosa, en un rato te escribo yo.
 
 También te puedo armar uno con otros productos.
 {pedir}
+{ia}
 
 ¿Qué te gustaría que lleve?"""
 
@@ -109,6 +114,8 @@ También te puedo armar uno con otros productos.
 
 💸 Por WhatsApp (solo mensajes), {WA}: transferencia o efectivo con 10% OFF. El costo del envío te lo paso con el pedido.
 💳 En la web, {WEB}: Mercado Pago a precio de lista. Envío a CABA y GBA $9.900, resto del país $14.900.
+
+{ia}
 
 ¿De qué zona sos?"""
 
@@ -121,7 +128,7 @@ Mandá MAYORISTA al WhatsApp (solo mensajes), {WA}, y te paso la lista y las con
     return {
         'saludo': saludo,
         'preguntas': [  # se ven como botones al abrir el chat por primera vez
-            ('¿Qué precios tienen?', precios.replace('Si era por otra cosa, en un rato te escribo yo.\n', '')),
+            ('¿Qué precios tienen?', precios),
             ('¿Qué combos hay?', combos),
             ('¿Cómo pago y cuánto sale el envío?', envio),
             ('¿Venden por mayor?', mayorista),
