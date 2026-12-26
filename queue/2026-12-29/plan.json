@@ -5,19 +5,18 @@
    "id": "historia1",
    "tipo": "historia",
    "hora": "11:00",
-   "imagen": "historia1.jpg"
+   "video": "historia1.mp4",
+   "serie": "captura:amigo"
   },
   {
    "id": "post1",
    "tipo": "post",
    "hora": "13:00",
    "imagenes": [
-    "post1_1.jpg",
-    "post1_2.jpg",
-    "post1_3.jpg",
-    "post1_4.jpg"
+    "post1_1.jpg"
    ],
-   "texto": "post1.txt"
+   "texto": "post1.txt",
+   "serie": "historieta:shaker"
   },
   {
    "id": "historia2",
@@ -47,13 +46,15 @@
    "tipo": "reel",
    "hora": "20:30",
    "video": "reel.mp4",
-   "texto": "reel.txt"
+   "texto": "reel.txt",
+   "portada": "reel_tapa.jpg"
   },
   {
    "id": "historia4",
    "tipo": "historia",
    "hora": "21:30",
-   "imagen": "historia4.jpg"
+   "imagen": "historia4.jpg",
+   "serie": "duelo:poquito"
   }
  ]
 }
