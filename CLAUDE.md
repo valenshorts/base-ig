@@ -71,8 +71,11 @@ valen los 4?» de una historia, mira cuál era), arma el link del pedido y le pa
   **CONECTADO el 25/12 a las 14:43** (`GET /api/ig/conectar` dice `conectado: true`). Valentín pegó la clave y Claude aceptó los permisos desde el navegador de la nube.
   Si hay que repetirlo: `/api/ig/entrar?solo`, y si la ventana de Meta sale oscura, agregarle `&display=popup` a la dirección. En la compu de Valentín Meta
   mostró «Feature Unavailable»; en la nube, con el Facebook «Base Suplementos», anda.
-  **Falta comprobar los chats de clientes:** apenas conectado, Meta dejó leer 0 chats y 0 comentarios. Si sigue así, hay que pedir la revisión de la app (acceso avanzado)
-  y verificar el negocio. Hasta entonces, `instagram` queda en `prueba` y siguen las respuestas automáticas de Meta.
+  **En prueba con @valentinwohl: anda por Instagram desde el 26/12** (es «Evaluador de Instagram» de la app, invitado y aceptado). Recibe dos respuestas porque también contestan
+  las automáticas de Meta; a los clientes les llega solo la de Meta. **Los chats de clientes no los ve:** Meta exige acceso avanzado (revisión de la app + verificar el negocio).
+  Cuántos chats deja leer se actualiza cada hora en `GET /api/ig/conectar` (`chequeo`).
+- **Cómo habla:** `web/netlify/bot/instrucciones.md`. Se lee de `main` cada 5 minutos: cambiarlo NO publica la tienda ni gasta créditos. Después de tocarlo, probar la charla
+  en `/asesor?prueba`. Un cambio en los `.mjs` sí publica (15 créditos).
 - La clave secreta de la app no se copia ni se escribe en ningún lado.
 
 **Publicar la tienda (`web/`) cuesta unos 15 créditos de Netlify de los 300 por mes, y si se acaban la tienda se pausa.** Juntar los cambios de `web/` en una
