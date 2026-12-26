@@ -10,13 +10,12 @@
   },
   {
    "id": "post1",
-   "tipo": "post",
+   "tipo": "reel",
    "hora": "13:00",
-   "imagenes": [
-    "post1_1.jpg"
-   ],
+   "video": "post1.mp4",
+   "portada": "post1_1.jpg",
    "texto": "post1.txt",
-   "serie": "historieta:shaker"
+   "corto": "proteina-porcion 460d45c2e8eccd09"
   },
   {
    "id": "historia2",
