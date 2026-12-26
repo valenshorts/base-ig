@@ -45,6 +45,15 @@ github.com/Leonxlnx/earshot, greensock/gsap-skills y heygen-com/hyperframes).
 «Si son cosas obvias que van a mejorar las cosas, vos no me tenés que preguntar, las tenés que hacer siempre solo.» Las mejoras claras de diseño, sonido, ritmo o
 código se hacen y después se cuentan. Se sigue preguntando antes de: gastar plata o créditos, mandar mensajes a alguien, cambiar precios o condiciones y tocar cuentas o claves.
 
+## PENDIENTE para el próximo chat (26/12)
+1. **Pedido de revisión a Meta** (Valentín, 26/12: «quiero que el bot atienda a los clientes, obvio»). App «BASE publicador» (1443130477981895), panel en el navegador de la nube con el
+   Facebook «Base Suplementos». Pedir acceso avanzado a `instagram_manage_messages`, `instagram_manage_comments` e `instagram_basic`, más verificar el negocio. Preparar textos y video de demostración
+   y **mostrárselo antes de mandarlo**. Datos, papeles y claves los carga él. Nunca abrir Configuración → Información básica sin avisar: ahí se puede ver la clave secreta.
+2. Cuando `chequeo.chats` de `/api/ig/conectar` pase de 1: probar, pedirle el OK, poner `instagram: activo` en `auto/asesor.json` y apagar ese mismo día las 9 automatizaciones de Meta.
+3. Corregir lo que Valentín marque de sus pruebas del bot (`web/netlify/bot/instrucciones.md`, gratis).
+4. **Mirar los 23 videos de las 13:00 del 4 al 26/1** (están hechos y con la voz paga, pero nadie los revisó). Rehacer una voz gasta ElevenLabs: preguntarle antes.
+5. Avisarle que «cómo comprar y envíos» sale los jueves 19:30, y recordarle el TikTok de BASE.
+
 ## Bot de respuestas de Instagram (24/12)
 Hay DOS cosas distintas. Hoy contesta la 1; la 2 está conectada desde el 25/12, en modo prueba.
 
