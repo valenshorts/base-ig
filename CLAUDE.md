@@ -1,5 +1,7 @@
 # BASE · Instagram automático (notas para Claude)
 
+> **Traspaso de Claude Duet (26/12/2026): leer `docs/TRASPASO_DUET.md` antes de seguir. Cuando sus pendientes estén cerrados, borrar esta línea y el archivo.**
+
 ## Estado y traspaso (24/12/2026, revisión con Opus 5.6). Leer esto primero
 - **El contenido sale solo, sin Claude:** `generar` arma los próximos 3 días, `voz` le pone la voz de Valentín al reel y
   `publicar` sube cada pieza a su hora (la dispara cron-job.org). El 21/12 salieron las 7 piezas en horario.
