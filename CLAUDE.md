@@ -28,6 +28,7 @@
   La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
 - **TikTok de BASE: creado el 26/12, tiktok.com/@base.suplementos** (sesión en el Chrome del perfil de BASE; con foto y descripción). Todavía sin videos.
   La cuenta quedó con región Panamá, donde se registró. TikTok solo deja pasarla a Argentina después de usarla ahí al menos 60 días (Ajustes → Región de la cuenta).
+  Valentín vuelve a Argentina cerca del 2/1/2027. Propuesta (a confirmar con él): no subir nada a esta y crear una nueva allá; antes, cambiarle el usuario a esta para liberar @base.suplementos.
 - Las dos rutinas viejas de Claude (16:31 y 21:13) las apagó Valentín el 22/12. Las reemplaza `generar`.
 - Ventas, clientes y CRM: planilla «📊 BASE Suplementos - Gestión» (Google Sheets). Precios: `kit/README.md`.
 
