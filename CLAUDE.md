@@ -17,6 +17,8 @@
   Los 34 temas educativos, los productos, combos, comparaciones, mayoristas y confianza tienen escena propia. Un tema nuevo necesita la suya (si no, sale la plantilla vieja).
   Historias de 11:00 y 21:30: hasta el 31/12 van los duelos y capturas de la serie; desde el 01/01 se alternan con la pregunta del día y el cierre en 3D (eran 11 piezas y se repetían cada 5 días).
   Reglas que cambió en el manual: fondos enteros en lima y en hueso, sin emojis en las placas, margen de 72 px. Las plantillas viejas (`auto/piezas.py`) quedan solo de respaldo.
+- **Facebook (Valentín, 26/12: «todas las cosas que se suben a Instagram, a Facebook también»).** `scripts/facebook.py` corre en `publicar` después de Instagram y sube lo mismo a la página de BASE
+  (posteos, videos con su tapa e historias); el estado queda en `estado_fb.json`. Necesita el secreto `FB_TOKEN` (permiso `pages_manage_posts`); mientras falte, no hace nada. Si «link en la bio» aparece en el texto, en Facebook sale la dirección de la web.
 - `docs/tarea_diaria.md` es SOLO respaldo manual. El sorteo de creatinas (14 al 28/11) ya terminó: ignorar esa sección.
 - **Banco de temas:** `auto/banco.py` tiene 34. Con 31 o más no se repite ninguno antes de un mes: si se sacan temas, no bajar de ahí. Un tema nuevo necesita también su video (`videos/corto`).
 - **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
