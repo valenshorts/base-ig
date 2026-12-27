@@ -4,5 +4,12 @@
   "hora": "2026-12-27T11:01-03:00",
   "muestra": "un juego con los personajes de la serie: «El domingo es para: 1 Descansar, 2 Entrenar». Pide que contesten 1 o 2.",
   "productos": []
+ },
+ "post1": {
+  "id": "17910667611355376",
+  "hora": "2026-12-27T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «Tu semana tiene ciento sesenta y ocho horas. ¿Cuántas hay que moverse? Dos y media. Media hora, cinco días. Caminar rápido ya cuenta. Mandáselo al que no tiene tiempo.» La fuente: OMS, guías de actividad física (2020).",
+  "productos": [],
+  "tipo": "reel"
  }
 }
