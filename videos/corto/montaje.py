@@ -91,9 +91,10 @@ def nota(tx, x, y, de, a, fondo, s=34, w=900, peso=F8, entra='sube', al=1.25):
 
 def rotulo(tx, det, x, y, de, a, fondo, s=64, color=None, ancla=None, entra='pop', caja=None):
     """Dato pegado a un objeto: número grande y aclaración abajo."""
-    c = color or colores(fondo)[0]; im, an, m, ba = letras(tx, F9, s, c); n = [q for q in (det or '').split('|') if q]; f = fu(F8, int(s * .46) if s > 60 else 28); wt = int(max([an] + [f.getlength(q) for q in n])) + 24; h = int(s * .95 + len(n) * f.size * 1.18 + 8)
+    c = color or colores(fondo)[0]; im, an, m, ba = letras(tx, F9, s, c); n = [q for q in (det or '').split('|') if q]; f = fu(F8, int(s * .46) if s > 60 else 28); wt = int(max([an] + [f.getlength(q) for q in n])) + 24; g = int(s * .11) if n and re.search('[gjpqy,]', tx) else 0; h = int(s * .95 + g + len(n) * f.size * 1.18 + 8)   # g: que la cola de la «g» no pise la aclaración
     o = Image.new('RGBA', (wt, h), c + (0,)); o.paste(im, (int((wt - an) / 2 - m), int(s * .80) - ba), im); d = ImageDraw.Draw(o)
-    for i, q in enumerate(n): d.text((wt / 2, s * .95 + f.size * (.86 + i * 1.18)), q, font=f, fill=c + (255,), anchor='ms')
+    for i, q in enumerate(n): d.text((wt / 2, s * .95 + g + f.size * (.86 + i * 1.18)), q, font=f, fill=c + (255,), anchor='ms')
+    y += g / 2
     if caja: k = Image.new('RGBA', (wt + 28, h + 22), caja + (255,)); k.paste(o, (14, 14), o); o = k
     return Capa(o, x, y, de, a, entra, ancla)
 

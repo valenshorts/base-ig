@@ -343,8 +343,8 @@ def _(t):
     """De 23:30 a 6:30: 7 horas (AASM y SRS, 2015)."""
     w = t.f[1]['s']; e_ = 1.12; C = cama((-.15, .5, 0), esc=e_); P = personaje('magnesio', (-.15, 1.35, .30), cara='duerme', sin_brazos=True, esc=1.08); re = lambda x: ((0, .05 * math.sin(2 * math.pi * x / 2.1), 0), (0, 0, 0), (1, 1 + .022 * math.sin(2 * math.pi * x / 2.1), 1)); t.anima(P, re)
     H = ['23:30', '00:30', '01:30', '02:30', '03:30', '04:30', '05:30', '06:30']; a = .55; b = w - .05; en = [0] + [a + (b - a) * i / 6 for i in range(7)]; r = reloj_vivo(t, (-1.62, -2.7, 0), H, en, giro=.18, esc=1.22); [t.ev.append((round(x, 3), 'tic', i / 7)) for i, x in enumerate(en[1:])]; [t.salta(r, x, .07) for x in en[1:]]
-    N = letras('7', 3.9, (1.75, -2.6, 0), prof=1.0).parent; t.cae(N, w, 11, giro=.2, bot=.25, fuerza=1.2, sfx='golpe'); t.salta(C, w + .02, .08); t.salta(P, w + .02, .12)
-    for k in range(5): q = G((1.0 + .1 * k, .9, 3.55)); texto3d('Z', .42 + .06 * (k % 3), mat('#ffffff', .4, emi=.4), (0, 0, 0), q, prof=.10, bisel=.012); s0 = .15 + k * .75; t.anima(q, lambda x, s0=s0: ((.55 * lim((x - s0) / 1.3) + .12 * math.sin(5 * (x - s0)), 1.15 * lim((x - s0) / 1.3), 0), (0, 0, -.25 * math.sin(4 * (x - s0))), (max(1e-4, min(1, (x - s0) / .2) * lim((s0 + 1.3 - x) / .3)) if 0 < x - s0 < 1.3 else 1e-4,) * 3))
+    N = letras('7', 3.9, (1.30, -2.6, 0), prof=1.0).parent; t.cae(N, w, 11, giro=.2, bot=.25, fuerza=1.2, sfx='golpe'); t.salta(C, w + .02, .08); t.salta(P, w + .02, .12)
+    for k in range(5): q = G((1.0 + .1 * k, .9, 3.55)); texto3d('Z', .42 + .06 * (k % 3), mat('#ffffff', .4, emi=.4), (0, 0, 0), q, prof=.10, bisel=.012); s0 = .15 + k * .75; t.anima(q, lambda x, s0=s0: ((.55 * lim((x - s0) / 1.3) + .12 * math.sin(5 * (x - s0)), 0.75 * lim((x - s0) / 1.3), 0), (0, 0, -.25 * math.sin(4 * (x - s0))), (max(1e-4, min(1, (x - s0) / .2) * lim((s0 + 1.3 - x) / .3)) if 0 < x - s0 < 1.3 else 1e-4,) * 3))
     t.oscuro(1.15, c='#1d1e27', espejo=.5, glow=.4, foco=(0, 0, 1.8)); t.cam((0, -17, 5.6), (0, 0, 2.55), (0, -15.8, 5.1), (0, 0, 2.45), 53)
 
 
@@ -397,7 +397,7 @@ def _(t):
 def _(t):
     """No es una hormona ni un anabólico (Antonio y col., JISSN 2021)."""
     w = t.f[1]['s']; pared_rueda(x=-2.55, alto=(1, 2, 3, 4)); p = (0, .1, 0); A1 = Actor(t, 'creatina', p, cara='susto', gesto='quieto', esc=1.30); B1 = Actor(t, 'creatina', p, cara='risa', gesto='brazos', esc=1.30); t.ver(A1.g, 0, w); t.ver(B1.g, w); A1.mira(.6, .15, -.10, 0); A1.mira(1.0, .2, .20, 0); A1.mira(1.5, .2, -.10, .02); t.salta(B1.g, w - .02, .62, .06)
-    c = cartel((0, -1.70, .02), pinta(1400, 520, '#0B0B0C', [('ACUSADA', .36, .38, LIMA), ('SER UN ANABÓLICO', .76, .18, '#fff', 'Montserrat-900.ttf')]), 2.95, 1.10); t.cae(c, .16, 11, giro=.25, bot=.15, sfx='madera', fuerza=1); t.mueve(c, w, .45, (.30, .05, 1.3), (-1.42, .30, 0), curva=ent3); ha = halo(p, 0, 1.30, y=3.10); q = mat('#F5A800', .35, emi=1.1); [o.data.materials.__setitem__(0, q) for o in ha.children]; t.pop(ha, w + .22, sfx='bien', fuerza=.9); t.vive(ha, .05, .9)
+    c = cartel((0, -1.70, .02), pinta(1400, 520, '#0B0B0C', [('ACUSADA', .36, .38, LIMA), ('DE SER UN ANABÓLICO', .76, .165, '#fff', 'Montserrat-900.ttf')]), 2.95, 1.10); t.cae(c, .16, 11, giro=.25, bot=.15, sfx='madera', fuerza=1); t.mueve(c, w, .45, (.30, .05, 1.3), (-1.42, .30, 0), curva=ent3); ha = halo(p, 0, 1.30, y=3.10); q = mat('#F5A800', .35, emi=1.1); [o.data.materials.__setitem__(0, q) for o in ha.children]; t.pop(ha, w + .22, sfx='bien', fuerza=.9); t.vive(ha, .05, .9)
     t.ev += [(.02, 'pop', .5), (w + .43, 'madera', .8)]; t.claro(HUESO); t.cam((0, -17, 4.2), (0, 0, 3.05), (0, -16.0, 3.9), (0, 0, 3.02), 53)
 
 
@@ -449,7 +449,7 @@ def _(t):
     """Caballa (grasa) o merluza (magra), USDA."""
     w = t.f[1]['s']; m = mat('#141416', .5, coat=.15)
     for z in (2.55, .35): caja(5.9, .16, 2.0, m, (0, z, 0), G((0, .25, 0)), bisel=.03)
-    a = pescado((-.25, 0, 3.10), 'caballa', 4.7); b = pescado((-.25, 0, .90), 'merluza', 4.7); t.ancla('c', (0, -.75, 2.47)); t.ancla('m', (0, -.75, .27)); t.desde(a, .02, .40, (-8, 0, 0)); t.desde(b, .30, .40, (8, 0, 0)); t.ev += [(.04, 'zas', .8), (.32, 'zas', .8)]; [t.anima(q, lambda x, f=f: ((0, .05 * math.sin(5 * x + f), 0), (0, 0, .035 * math.sin(7 * x + f)), (1, 1, 1))) for q, f in ((a, 0), (b, 2))]
+    a = pescado((-.25, 0, 3.30), 'caballa', 4.7); b = pescado((-.25, 0, 1.10), 'merluza', 4.7); t.ancla('c', (1.0, -.75, 2.47)); t.ancla('m', (1.0, -.75, .27)); t.desde(a, .02, .40, (-8, 0, 0)); t.desde(b, .30, .40, (8, 0, 0)); t.ev += [(.04, 'zas', .8), (.32, 'zas', .8)]; [t.anima(q, lambda x, f=f: ((0, .03 * math.sin(5 * x + f), 0), (0, 0, .02 * math.sin(7 * x + f)), (1, 1, 1))) for q, f in ((a, 0), (b, 2))]
     t.mueve(b, w - .05, .45, (9, -1, 1.5), (0, 0, -.8), curva=ent3); t.salta(a, w, .35, .06); C = [capsula_gel((0, 0, 0), giro=i, esc=.95) for i in range(12)]; t.lluvia(C, [w + .10 + i * .055 for i in range(12)], lambda i: (1.9 * math.sin(i * 2.2), -1.3 + .5 * math.cos(i * 1.7), 9.8), forma='HULL', giro=8, vel=8, corral=(-2.6, 2.6, -3.2, -.3), sfx='plastico', fuerza=.4, pica=.35)
     t.ev.append((w, 'bien', .8)); t.claro(HUESO); t.cam((0, -17, 4.4), (0, 0, 2.62), (0, -16.4, 4.1), (0, 0, 2.60), 53)
 
@@ -552,10 +552,10 @@ def _(t):
 # ==================== FIBRA POR DÍA
 @toma('fibra-dia', 1)
 def _(t):
-    """25 g por día (EFSA, 2010). Una espiga = 1 g."""
-    a, b = .20, t.f[1]['s'] - .12; en = [a + (b - a) * (i / 24) ** .95 for i in range(25)]; O = sorted(((i, j) for j in range(5) for i in range(5)), key=lambda q: (q[1] % 2, (q[0] * 3 + q[1] * 2) % 5, q[1]))
-    for k, (i, j) in enumerate(O): x = (i - 2) * 1.02 + (.25 if j % 2 else -.25); q = espiga((x, 1.7 - j * .95, 0), giro=k, esc=.70, incl=.07 * math.sin(k * 2.1)); t.pop(q, en[k], .34, sfx='grano', fuerza=.35); t.vive(q, .0, 1.6, fase=k, giro=.025); t.salta(q, t.f[1]['s'] + .012 * k, .30, .03 * (-1) ** k)
-    N = t.cuenta([f'{k} g' for k in range(1, 26)], [e + .05 for e in en], pos=(0, 3.4, 4.12), tam=2.1, ancho=3.4, color=LIMA); t.salta(N[-1], t.f[1]['s'], .35); t.ev.append((t.f[1]['s'] + .02, 'bien', .8)); t.oscuro(1.3, foco=(0, 0, 2), contra='#fff0c8'); t.cam((0, -17, 6.2), (0, 0, 3.30), (0, -16.4, 5.7), (0, 0, 3.28), 53)
+    """25 g por día (EFSA, 2010). Una espiga = 1 g. El número aparece recién con la respuesta: así la tapa no muestra una cuenta por la mitad."""
+    a, b = .20, t.f[1]['s'] - .12; en = [-1] * 6 + [a + (b - a) * (i / 18) ** .95 for i in range(19)]; O = sorted(((i, j) for j in range(5) for i in range(5)), key=lambda q: (q[1] % 2, (q[0] * 3 + q[1] * 2) % 5, q[1]))
+    for k, (i, j) in enumerate(O): x = (i - 2) * 1.02 + (.25 if j % 2 else -.25); q = espiga((x, 1.7 - j * .95, 0), giro=k, esc=.70, incl=.07 * math.sin(k * 2.1)); t.pop(q, en[k], .34, sfx='grano' if en[k] >= 0 else None, fuerza=.35); t.vive(q, .0, 1.6, fase=k, giro=.025); t.salta(q, t.f[1]['s'] + .012 * k, .30, .03 * (-1) ** k)
+    N = t.cuenta(['25 g'], [t.f[1]['s']], pos=(0, 3.4, 4.12), tam=2.1, ancho=3.4, color=LIMA); t.salta(N[-1], t.f[1]['s'], .35); t.ev.append((t.f[1]['s'] + .02, 'bien', .8)); t.oscuro(1.3, foco=(0, 0, 2), contra='#fff0c8'); t.cam((0, -17, 6.2), (0, 0, 3.30), (0, -16.4, 5.7), (0, 0, 3.28), 53)
 
 
 @toma('fibra-dia', 2)

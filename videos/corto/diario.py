@@ -98,7 +98,7 @@ def texto(i):
     sys.path.insert(0, f'{R}/auto'); import piezas as P; from banco import TEMAS
     import hacer
     g = hacer.guion(i); t = next(x for x in TEMAS if x['id'] == g.get('tema', i)); q = P.caption_educa(t).split('\n\n'); q[0] = hacer.hablado(g['tomas'][0]['frases'][0]['voz']) + ('\n\n' + g['respuesta'] if g.get('respuesta') else '')
-    q[1] = re.sub(r'^La [A-D]: (.)', lambda m: m[1].upper(), q[1]); return '\n\n'.join(q).replace('📌 Guardalo y mandáselo', '📲 Mandáselo').strip() + '\n'
+    q[1] = re.sub(r'^La (?:respuesta es la )?[A-D][:.] (.)', lambda m: m[1].upper(), q[1]); return '\n\n'.join(q).replace('📌 Guardalo y mandáselo', '📲 Mandáselo').strip() + '\n'
 
 
 def juntar():
