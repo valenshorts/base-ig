@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta proteína hay en las *lentejas*?",
+    "emoji": "🍲"
+   },
+   "voz": "¿Cuánta proteína tienen las lentejas?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Lentejas cocidas: ¿cuánta proteína?",
+    "opciones": [
+     [
+      "🍲",
+      "2 g"
+     ],
+     [
+      "🍲",
+      "9 g"
+     ],
+     [
+      "🍲",
+      "25 g"
+     ],
+     [
+      "🍲",
+      "40 g"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2
+   },
+   "voz": "Nueve gramos."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Cada 100 g, cocidas",
+    "valor": 9,
+    "unidad": "g de proteína",
+    "emoji": "🍲"
+   },
+   "voz": "Nueve gramos cada cien, ya cocidas."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "En crudo son *25* *g*",
+    "fuente": "USDA FoodData Central",
+    "emoji": "💧",
+    "extra": "Cocidas absorben agua",
+    "extra_emoji": "🍲"
+   },
+   "voz": "Los veinticinco del paquete son en crudo."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_truemade_vainilla",
+    "nombre": "ENA Truemade",
+    "chip": "$90.900"
+   },
+   "voz": "Otra forma de sumar."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_truemade_vainilla",
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g"
+    ]
+   },
+   "voz": "Mandáselo al que hace guiso los domingos. Pedí la tuya, link en la bio."
+  }
+ ]
+}
