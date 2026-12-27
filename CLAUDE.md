@@ -24,7 +24,8 @@
 - **Al sumar un tema:** dato con fuente oficial verificada, nada de 📅 ni 📆 (se ven como «July 17»), y mirar el post Y el reel
   (`python videos/hacer_reel.py guion.json --preview carpeta`): `revisar.py` mide los posts pero no ve textos pisados en el reel.
   La base del número (`num[2]`) entra en 2 líneas cortas; la unidad ya se achica sola para entrar en una.
-- **PENDIENTE (Valentín, 22/12): hacerse un TikTok de BASE Suplementos** y subir ahí la serie 3D. Recordárselo hasta que esté.
+- **TikTok de BASE: creado el 26/12, tiktok.com/@base.suplementos** (sesión en el Chrome del perfil de BASE; con foto y descripción). Todavía sin videos.
+  La cuenta quedó con región Panamá, donde se registró. TikTok solo deja pasarla a Argentina después de usarla ahí al menos 60 días (Ajustes → Región de la cuenta).
 - Las dos rutinas viejas de Claude (16:31 y 21:13) las apagó Valentín el 22/12. Las reemplaza `generar`.
 - Ventas, clientes y CRM: planilla «📊 BASE Suplementos - Gestión» (Google Sheets). Precios: `kit/README.md`.
 
@@ -69,7 +70,7 @@ código se hacen y después se cuentan. Se sigue preguntando antes de: gastar pl
 4. **Los 23 videos de las 13:00 del 4 al 26/1 están REVISADOS (26/12), cuadro por cuadro y sin sonido.** Correcciones pasadas a main el 26/12 con el OK de Valentín («sí, está bien, dale»).
    Se rehicieron escenas de sueño, anabólico, fibra y pescado, rótulos de atún y whey, tapas de fibra, scoops y carne, y los textos de grasa y magnesio. Ninguna voz cambió. Las 23 voces se pasaron a texto y dicen lo del guion; el tono no lo escuchó nadie.
    Regla nueva: la tapa no puede mostrar una cuenta por la mitad (la de fibra decía «18 g» y la respuesta es 25).
-5. Avisarle que «cómo comprar y envíos» sale los jueves 19:30, y recordarle el TikTok de BASE.
+5. Avisarle que «cómo comprar y envíos» sale los jueves 19:30.
 
 ## Bot de respuestas de Instagram (24/12)
 Hay DOS cosas distintas. Hoy contesta la 1; la 2 está conectada desde el 25/12, en modo prueba.
