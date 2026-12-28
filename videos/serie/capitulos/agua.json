@@ -1,0 +1,94 @@
+{
+ "id": "agua",
+ "titulo": "Medio vaso",
+ "escenario": "playa",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "frases": [
+  {
+   "voz": "[tired] Hace treinta y ocho *grados*.",
+   "cara": "harto",
+   "cam": "medio"
+  },
+  {
+   "voz": "[suspicious] ¿Cuánta *agua* tomaste?",
+   "cara": "serio",
+   "cam": "cerca",
+   "mira": "abajo",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] El *hielo* del vaso no cuenta.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Entre *dos* litros y dos y medio por *día*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "EFSA (2010), adultos, clima templado",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[calm] Contando lo que trae la *comida*.",
+   "cara": "feliz",
+   "cam": "medio",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[firmly] Y con este calor, *más*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Yo vengo en *polvo*. Vos no.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "ev": "agua",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que se olvida de tomar agua.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SE OLVIDA DE"
+  ],
+  "palabra": "TOMAR AGUA",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "38 grados y vos con medio vaso desde la mañana. 🥵\n\n💧 Referencia para adultos en clima templado: 2 litros por día las mujeres y 2,5 los varones, contando bebidas y comida. Con calor o entrenando, hace falta más.\n\nFuente: EFSA (2010), agua total.\n\n📲 Mandáselo al que se olvida de tomar agua.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuántos vasos llevás hoy? 👇\n\n#agua #verano #humorgym #gymargentina #basesuplementos"
+}

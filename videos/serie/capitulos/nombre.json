@@ -1,0 +1,90 @@
+{
+ "id": "nombre",
+ "titulo": "¿Cómo me llamo?",
+ "escenario": "alacena",
+ "personaje": {
+  "tipo": "frasco",
+  "nombre": "MAGNESIO",
+  "sub": "60 CÁPSULAS",
+  "color": "#6d45a8",
+  "cara": "harto"
+ },
+ "frases": [
+  {
+   "voz": "[annoyed] Me dijiste *manganeso*.",
+   "cara": "enojo",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[deadpan] Me llamo *magnesio*.",
+   "cara": "harto",
+   "cam": "medio",
+   "gesto": "senala",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[tired] Ayer me dijiste *magnesia*.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Eso es lo de las *manos*.",
+   "cara": "desprecio",
+   "cam": "lado",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[suspicious] Y el lunes, «el *violeta*».",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[sighs] Está en la *etiqueta*. Grande.",
+   "cara": "triste",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[defeated] Bueno. Decime *Manu*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "ev": "trombon",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[playful] Mandáselo al que dice cualquier nombre.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "DICE CUALQUIER"
+  ],
+  "palabra": "NOMBRE",
+  "productos": [
+   [
+    "star_citratomg",
+    "STAR CITRATO",
+    "$10.900"
+   ],
+   [
+    "ena_citratomg",
+    "ENA CITRATO",
+    "$12.900"
+   ],
+   [
+    "magnesio_glicinato_gold",
+    "GOLD GLICINATO",
+    "$15.900"
+   ]
+  ]
+ },
+ "texto": "Manganeso no. Magnesia tampoco. Magnesio. 🙃\n\n📚 El manganeso es otro mineral. La magnesia es el polvo blanco que se ponen en las manos para que no resbale la barra. Y el magnesio contribuye al funcionamiento normal de los músculos.\n\nFuente: EFSA, declaraciones autorizadas del magnesio.\n\n📲 Mandáselo al que dice cualquier nombre.\n\n💸 Por transferencia o efectivo: Magnesio citrato Star $10.900 · Citrato ENA $12.900 · Glicinato Gold $15.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cómo le decías vos? 👇\n\n#magnesio #gym #humorgym #gymargentina #basesuplementos"
+}

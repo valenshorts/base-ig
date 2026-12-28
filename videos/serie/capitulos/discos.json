@@ -1,0 +1,102 @@
+{
+ "id": "discos",
+ "titulo": "Los discos",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] Terminaste la *serie*.",
+   "cara": "harto",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[suspicious] Y te estás *yendo*.",
+   "cara": "desprecio",
+   "cam": "medio",
+   "mira": "der",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[alarmed] ¡Dejaste los *discos* puestos!",
+   "cara": "susto",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] *Veinte* de cada lado.",
+   "cara": "harto",
+   "cam": "lado",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[whispers] Atrás viene una *señora*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "mira": "izq",
+   "nivel": -18,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Te está *mirando*.",
+   "cara": "susto",
+   "cam": "cerca",
+   "mira": "izq",
+   "nivel": -18,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[calm] Yo a vos no te *conozco*.",
+   "cara": "orgullo",
+   "cam": "medio",
+   "gesto": "cintura",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que nunca descarga la barra.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "NUNCA DESCARGA"
+  ],
+  "palabra": "LA BARRA",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Veinte de cada lado y chau, hasta mañana. 🏋️\n\n🤝 Descargar la barra lleva un minuto y te salva de la mirada de la señora que viene atrás.\n\n📲 Mandáselo al que nunca descarga la barra.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué es peor: no guardar los discos o no secar el banco? 👇\n\n#gym #discos #humorgym #gymargentina #basesuplementos"
+}
