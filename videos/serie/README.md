@@ -3,7 +3,7 @@ Personajes (creatina, whey, shaker, magnesio, pre-entreno, pan dulce, moho, mate
 **Por qué:** los reels de quiz hacían 17-109 vistas. Comparar vistas y compartidos de la serie contra eso.
 
 **Sale solo:** `calendario.json` (fecha → capítulo) + workflow `serie` (voces → un video por máquina, todos a la vez → cola). Si un día no tiene capítulo, sale el reel automático.
-**Hay capítulos hasta el 14/01/2027.** Para que no se corte hay que escribir más: sumar `capitulos/<id>.json` y su fecha en `calendario.json`. Tandas de 14.
+**Hay capítulos hasta el 28/01/2027.** Para que no se corte hay que escribir más: sumar `capitulos/<id>.json` y su fecha en `calendario.json`. Tandas de 14.
 **Red de seguridad:** si se terminan, la serie se repite sola (el capítulo que hace más tiempo que salió, cada 17 días) y el reel animado viejo no vuelve. No gasta voz. Los que hablan de una fecha van en `ATADOS` (`diario.py`) y no se repiten.
 
 ## Escribir un capítulo (copiar uno que ya esté)
