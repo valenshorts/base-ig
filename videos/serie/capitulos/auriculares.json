@@ -1,0 +1,94 @@
+{
+ "id": "auriculares",
+ "titulo": "Sin auriculares",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "frases": [
+  {
+   "voz": "[panicked] Te olvidaste los *auriculares*.",
+   "cara": "susto",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[whispers] Ahora escuchás *todo*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "nivel": -18,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[annoyed] Al que *grita*.",
+   "cara": "enojo",
+   "cam": "cerca",
+   "mira": "der",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[mocking] Al que cuenta «*ocho*, ocho, ocho».",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "mira": "izq",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[tired] La misma *canción*. Otra vez.",
+   "cara": "harto",
+   "cam": "medio",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[scared] Y tus *pensamientos*.",
+   "cara": "susto",
+   "cam": "lejos",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[firmly] Vamos a *casa*.",
+   "cara": "serio",
+   "cam": "cerca",
+   "gesto": "stop",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que no entrena sin música.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "NO ENTRENA"
+  ],
+  "palabra": "SIN MÚSICA",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "Te olvidaste los auriculares y descubriste cómo suena el gimnasio. 🎧\n\n🔋 Consejo: un par con cable, viejo, a vivir en el fondo del bolso.\n\n📲 Mandáselo al que no entrena sin música.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Volvés a buscarlos o entrenás igual? 👇\n\n#musica #gym #humorgym #gymargentina #basesuplementos"
+}

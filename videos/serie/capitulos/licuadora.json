@@ -1,0 +1,101 @@
+{
+ "id": "licuadora",
+ "titulo": "Seis de la mañana",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8"
+ },
+ "frases": [
+  {
+   "voz": "[whispers] Son las *seis* de la mañana.",
+   "cara": "serio",
+   "cam": "cerca",
+   "nivel": -18
+  },
+  {
+   "voz": "[alarmed] ¡No prendas la *licuadora*!",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "stop",
+   "ev": "tiembla",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Se despertó tu *vieja*.",
+   "cara": "harto",
+   "cam": "cerca",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[deadpan] Se despertó el *perro*.",
+   "cara": "harto",
+   "cam": "lado",
+   "pausa": 0.35
+  },
+  {
+   "voz": "[scared] Se despertó el del *tercero*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "mira": "arriba",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[annoyed] ¡Existe el *shaker*, hermano!",
+   "cara": "enojo",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Ahora explicale *vos*.",
+   "cara": "desprecio",
+   "cam": "medio",
+   "nivel": -17.5,
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que licúa a las seis.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "LICÚA A LAS"
+  ],
+  "palabra": "SEIS",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "06:00. Licuadora. Vieja, perro y vecino del tercero, todos despiertos. 🔊\n\n🤫 Shaker: primero el líquido, después el polvo, 20 segundos y nadie se entera.\n\n📲 Mandáselo al que licúa a las seis.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿A quién despertaste vos? 👇\n\n#licuadora #whey #humorgym #gymargentina #basesuplementos"
+}

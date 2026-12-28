@@ -1,0 +1,97 @@
+{
+ "id": "profe",
+ "titulo": "Tres de diez",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PRE",
+  "sub": "ENTRENO",
+  "color": "#c1272d",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#ffffff",
+  "parpado": "#8d1a20",
+  "ceja": "#17171a",
+  "contenido": "#ff8a3d",
+  "cara": "susto"
+ },
+ "frases": [
+  {
+   "voz": "[deadpan] El profe te dijo *tres* de *diez*.",
+   "cara": "serio",
+   "cam": "medio"
+  },
+  {
+   "voz": "[mocking] Hiciste *una* de cuatro.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[mocking] Y le dijiste «*listo*, profe».",
+   "cara": "picaro",
+   "cam": "cerca",
+   "mira": "der",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[whispers] Él *sabe*.",
+   "cara": "susto",
+   "cam": "bajo",
+   "mira": "izq",
+   "nivel": -18,
+   "pausa": 0.5
+  },
+  {
+   "voz": "[whispers] Él siempre *sabe*.",
+   "cara": "susto",
+   "cam": "cerca",
+   "mira": "izq",
+   "nivel": -18,
+   "pausa": 0.4
+  },
+  {
+   "voz": "[alarmed] ¡Ahí *viene*!",
+   "cara": "susto",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[loudly] ¡*Nueve*! ¡Y *diez*!",
+   "cara": "orgullo",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[playful] Mandáselo al que le miente al profe.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "LE MIENTE"
+  ],
+  "palabra": "AL PROFE",
+  "productos": [
+   [
+    "tnt_dynamite_star",
+    "TNT DYNAMITE 240 G",
+    "$24.900"
+   ],
+   [
+    "ena_creaelec_bluelemon",
+    "CREATINA + ELECTROLITOS",
+    "$28.900"
+   ]
+  ]
+ },
+ "texto": "«Listo, profe». Una de cuatro. 🤥\n\n👀 El profe lo ve en la planilla, en la cara y en que no transpiraste.\n\n📲 Mandáselo al que le miente al profe.\n\n💸 Por transferencia o efectivo: TNT Dynamite 240 g $24.900 · ENA Creatina + electrolitos 300 g $28.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Alguna vez contaste de más? 👇\n\n#profe #rutina #humorgym #gymargentina #basesuplementos"
+}

@@ -1,0 +1,120 @@
+{
+ "id": "nueva",
+ "titulo": "La nueva",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1"
+ },
+ "companero": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1",
+  "cara": "feliz",
+  "tono": 1.14,
+  "escala": 0.8
+ },
+ "frases": [
+  {
+   "voz": "[suspicious] ¿Y *ese* quién es?",
+   "cara": "desprecio",
+   "cam": "dos",
+   "mira": "der"
+  },
+  {
+   "voz": "[cheerful] ¡*Hola*! Soy el pote nuevo.",
+   "cara": "feliz",
+   "cam": "comp",
+   "quien": 2,
+   "gesto": "saluda",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[alarmed] ¡Yo estoy por la *mitad*!",
+   "cara": "susto",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "ev": "golpe",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[proud] Es que había *combo*.",
+   "cara": "orgullo",
+   "cam": "comp",
+   "quien": 2,
+   "pausa": 0.45
+  },
+  {
+   "voz": "[betrayed] Yo también fui *combo*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[suspicious] ¿Hay que hacer *algo* acá?",
+   "cara": "serio",
+   "cam": "comp",
+   "quien": 2,
+   "mira": "izq",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[deadpan] *Esperar*. Mucho.",
+   "cara": "harto",
+   "cam": "dos",
+   "mira": "der",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que abre uno sin terminar el otro.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "ABRE UNO SIN"
+  ],
+  "palabra": "TERMINAR EL OTRO",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Uno por la mitad y ya abriste el otro. 👀\n\n🏷️ Primero se termina el abierto. Fijate la fecha en el pote, cerralo bien y guardalo en un lugar seco.\n\n📲 Mandáselo al que abre uno sin terminar el otro.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuántos potes abiertos tenés ahora mismo? 👇\n\n#creatina #combo #humorgym #gymargentina #basesuplementos"
+}

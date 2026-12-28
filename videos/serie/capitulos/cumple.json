@@ -1,0 +1,102 @@
+{
+ "id": "cumple",
+ "titulo": "Un año abierto",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "CREATINA",
+  "sub": "MONOHIDRATO · 300 G",
+  "color": "#1b1b1e",
+  "tapa": "#C6F432",
+  "tapa2": "#8FB31E",
+  "fondo": "#C6F432",
+  "tinta": "#17171a",
+  "parpado": "#33333a",
+  "ceja": "#C6F432",
+  "boca": "#f4f4f1",
+  "contenido": "#f4f4f1",
+  "gorro": "fiesta"
+ },
+ "vela": true,
+ "frases": [
+  {
+   "voz": "[hopeful] Hoy es mi *cumpleaños*.",
+   "cara": "feliz",
+   "cam": "medio",
+   "ev": "vela"
+  },
+  {
+   "voz": "[deadpan] Hace un *año* que me abriste.",
+   "cara": "harto",
+   "cam": "medio",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[sad] No vino *nadie*.",
+   "cara": "triste",
+   "cam": "lejos",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[suspicious] Mirame la *fecha*.",
+   "cara": "serio",
+   "cam": "medio",
+   "mira": "abajo",
+   "gesto": "senala",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[hopeful] ¿Puedo pedir un *deseo*?",
+   "cara": "feliz",
+   "cam": "medio",
+   "mira": "arriba",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[pleading] Que me *termines*.",
+   "cara": "triste",
+   "cam": "medio",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[cheerful] ¡Dale, soplá *vos*!",
+   "cara": "feliz",
+   "cam": "medio",
+   "gesto": "brazos",
+   "ev": "confeti",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que nunca termina un pote.",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "NUNCA TERMINA"
+  ],
+  "palabra": "UN POTE",
+  "productos": [
+   [
+    "creatina_gold_300g",
+    "GOLD 300 G",
+    "$22.900"
+   ],
+   [
+    "creatina_star_300g",
+    "STAR 300 G",
+    "$23.800"
+   ],
+   [
+    "ena_crea_neutra",
+    "ENA 300 G",
+    "$26.900"
+   ]
+  ]
+ },
+ "texto": "Un año abierto. Con velita y todo. 🎂\n\n🏷️ Antes de retomarlo, mirá la fecha de vencimiento del pote y que el polvo esté seco. Vencido o con humedad, no va más.\n\n📲 Mandáselo al que nunca termina un pote.\n\n💸 Por transferencia o efectivo: Creatina Gold 300 g $22.900 · Star 300 g $23.800 · ENA 300 g $26.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Hace cuánto que está abierto el tuyo? 👇\n\n#creatina #cumpleaños #humorgym #gymargentina #basesuplementos"
+}

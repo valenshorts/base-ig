@@ -1,0 +1,98 @@
+{
+ "id": "panqueque",
+ "titulo": "Dos ingredientes",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8"
+ },
+ "frases": [
+  {
+   "voz": "[suspicious] Viste una *receta*.",
+   "cara": "serio",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[mocking] «*Dos* ingredientes», decía.",
+   "cara": "picaro",
+   "cam": "medio",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[deadpan] Ya ensuciaste *nueve* platos.",
+   "cara": "harto",
+   "cam": "lado",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[alarmed] ¡Se está *quemando*!",
+   "cara": "susto",
+   "cam": "cerca",
+   "gesto": "brazos",
+   "ev": "tiembla",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[betrayed] Eso no es un *panqueque*.",
+   "cara": "triste",
+   "cam": "cerca",
+   "mira": "abajo",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[deadpan] Es un *accidente*.",
+   "cara": "serio",
+   "cam": "bajo",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[whispers] Y te lo comiste *igual*.",
+   "cara": "desprecio",
+   "cam": "cerca",
+   "nivel": -17.5,
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que cocina fit y quema todo.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "COCINA FIT Y"
+  ],
+  "palabra": "QUEMA TODO",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "Dos ingredientes, nueve platos sucios y un accidente en la sartén. 🥞\n\n🔥 El truco: fuego bajo y paciencia. La mezcla con proteína se seca y se quema más rápido que la común.\n\n📲 Mandáselo al que cocina fit y quema todo.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Cuál fue tu peor receta fit? 👇\n\n#recetafit #panqueques #humorgym #gymargentina #basesuplementos"
+}

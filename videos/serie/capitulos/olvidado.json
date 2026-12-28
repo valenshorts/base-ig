@@ -1,0 +1,89 @@
+{
+ "id": "olvidado",
+ "titulo": "Objetos perdidos",
+ "escenario": "gimnasio",
+ "personaje": {
+  "tipo": "shaker",
+  "nombre": "SHAKER",
+  "cara": "asco"
+ },
+ "frases": [
+  {
+   "voz": "[scared] Me *dejaste* en el gimnasio.",
+   "cara": "susto",
+   "cam": "medio"
+  },
+  {
+   "voz": "[deadpan] Estoy en *objetos perdidos*.",
+   "cara": "harto",
+   "cam": "medio",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[disgusted] Con una *media*. Sola.",
+   "cara": "asco",
+   "cam": "lado",
+   "mira": "abajo",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[disgusted] Y una toalla que fue *blanca*.",
+   "cara": "asco",
+   "cam": "medio",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[hopeful] Viene *alguien*. ¿Sos vos?",
+   "cara": "feliz",
+   "cam": "medio",
+   "mira": "der",
+   "gesto": "saluda",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[betrayed] Vino por la *media*.",
+   "cara": "triste",
+   "cam": "medio",
+   "ev": "trombon",
+   "pausa": 0.55
+  },
+  {
+   "voz": "[defeated] Soy *azul*. Por si preguntás.",
+   "cara": "triste",
+   "cam": "lejos",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[playful] Mandáselo al que se olvida todo en el gimnasio.",
+   "cara": "picaro",
+   "cam": "medio",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "SE OLVIDA TODO"
+  ],
+  "palabra": "EN EL GIMNASIO",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "Vinieron a buscar la media. A él, no. 🧦\n\n🖊️ Poné tu nombre en la tapa del shaker con marcador indeleble. Dos segundos y vuelve a casa.\n\n📲 Mandáselo al que se olvida todo en el gimnasio.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Qué fue lo último que perdiste en el gimnasio? 👇\n\n#shaker #objetosperdidos #humorgym #gymargentina #basesuplementos"
+}

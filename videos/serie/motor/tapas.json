@@ -21,5 +21,19 @@
  "senota": {"t": 11.0, "texto": ["DOS DÍAS…", "¿YA SE NOTA?"]},
  "fotos": {"t": 9.0, "texto": ["¿OTRA FOTO", "EN EL GYM?"]},
  "pelado": {"t": 0.5, "texto": ["¿YO TE DEJO", "PELADO?"]},
- "luz": {"t": 1.0, "texto": ["SE CORTÓ", "LA LUZ"]}
+ "luz": {"t": 1.0, "texto": ["SE CORTÓ", "LA LUZ"]},
+ "discos": {"texto": ["¿Y LOS", "DISCOS?"], "t": 1.0},
+ "conleche": {"texto": ["¿AGUA", "O LECHE?"], "t": 1.0},
+ "nombre": {"texto": ["NO SOY", "MANGANESO"], "t": 1.0},
+ "cuota": {"texto": ["¿PAGASTE", "EL AÑO?"], "t": 1.0},
+ "panqueque": {"texto": ["¿DOS", "INGREDIENTES?"], "t": 1.0},
+ "mudanza": {"texto": ["¿QUÉ HAY", "EN LA CAJA?"], "t": 1.0},
+ "agua": {"texto": ["¿TOMASTE", "AGUA?"], "t": 1.0},
+ "nueva": {"texto": ["¿Y ESE", "QUIÉN ES?"], "t": 1.0},
+ "auriculares": {"texto": ["SIN", "AURICULARES"], "t": 1.0},
+ "doble": {"texto": ["¿HOY EL", "DOBLE?"], "t": 1.0},
+ "licuadora": {"texto": ["SON LAS", "SEIS"], "t": 1.0},
+ "olvidado": {"texto": ["¿TE OLVIDASTE", "DE MÍ?"], "t": 1.0},
+ "cumple": {"texto": ["HOY CUMPLO", "UN AÑO"], "t": 1.0},
+ "profe": {"texto": ["¿LISTO,", "PROFE?"], "t": 1.0}
 }

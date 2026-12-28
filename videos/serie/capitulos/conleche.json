@@ -1,0 +1,100 @@
+{
+ "id": "conleche",
+ "titulo": "¿Agua o leche?",
+ "escenario": "cocina",
+ "personaje": {
+  "tipo": "pote",
+  "nombre": "PROTEÍNA",
+  "sub": "WHEY · 2 LB",
+  "color": "#f4f4f1",
+  "tapa": "#17171a",
+  "tapa2": "#2b2b30",
+  "fondo": "#17171a",
+  "tinta": "#C6F432",
+  "parpado": "#a9a9a2",
+  "ceja": "#17171a",
+  "boca": "#17171a",
+  "contenido": "#f0dfb8"
+ },
+ "frases": [
+  {
+   "voz": "[suspicious] ¿Con *agua* o con *leche*?",
+   "cara": "serio",
+   "cam": "cerca"
+  },
+  {
+   "voz": "[deadpan] Hace *diez* minutos que me mirás.",
+   "cara": "harto",
+   "cam": "medio",
+   "gesto": "encoge",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[serious] Un vaso de leche suma unos *seis* gramos más.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "senala",
+   "fuente": "USDA: leche entera, vaso de 200 ml",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[calm] Con agua soy más *liviano*.",
+   "cara": "feliz",
+   "cam": "cerca",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[annoyed] ¿Con *gaseosa*?",
+   "cara": "enojo",
+   "cam": "cerca",
+   "ev": "golpe",
+   "pausa": 0.5
+  },
+  {
+   "voz": "[betrayed] ¿*Quién* te crió?",
+   "cara": "susto",
+   "cam": "bajo",
+   "gesto": "brazos",
+   "pausa": 0.4
+  },
+  {
+   "voz": "[firmly] Agua o leche. *Elegí*.",
+   "cara": "serio",
+   "cam": "medio",
+   "gesto": "stop",
+   "pausa": 0.45
+  },
+  {
+   "voz": "[playful] Mandáselo al que lo toma con cualquier cosa.",
+   "cara": "picaro",
+   "cam": "cerca",
+   "gesto": "senala",
+   "pausa": 0.55
+  }
+ ],
+ "cierre": {
+  "lineas": [
+   "MANDÁSELO AL QUE",
+   "LO TOMA CON"
+  ],
+  "palabra": "CUALQUIER COSA",
+  "productos": [
+   [
+    "whey_star_2lb_vainilla",
+    "STAR WHEY 2 LB",
+    "$81.900"
+   ],
+   [
+    "ena_prot_vain",
+    "ENA WHEY 907 G",
+    "$66.900"
+   ],
+   [
+    "on_gold_standard",
+    "ON GOLD 310 G",
+    "$60.900"
+   ]
+  ]
+ },
+ "texto": "¿Con agua o con leche? Las dos van. 🥛\n\nUn vaso de 200 ml de leche entera suma unos 6 g de proteína, y también calorías. Con agua queda más liviano. Elegí según cómo te guste y qué más comas en el día.\n\nFuente: USDA FoodData Central.\n\n📲 Mandáselo al que lo toma con cualquier cosa.\n\n💸 Por transferencia o efectivo: Star Whey 2 lb $81.900 · ENA Whey 907 g $66.900 · ON Gold Standard 310 g $60.900\n🛒 Catálogo completo en la web, link en la bio\n💬 Consultas por WhatsApp al 11 2178-9431 (solo mensajes, no llamadas)\n\nSUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.\n\n¿Equipo agua o equipo leche? 👇\n\n#proteina #whey #humorgym #gymargentina #basesuplementos"
+}
