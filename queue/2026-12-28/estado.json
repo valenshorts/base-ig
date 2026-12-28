@@ -11,5 +11,13 @@
   "muestra": "un video corto en 3D con un dato. Dice: «¿Cuánta sal podés comer por día? Menos de una cucharadita. Y tres de cada cuatro gramos ya vienen en la comida. Mandáselo al que le pone sal a todo.» La fuente: OMS, recomendación de sodio.",
   "productos": [],
   "tipo": "reel"
+ },
+ "historia2": {
+  "id": "18135299407877549",
+  "hora": "2026-12-28T15:01-03:00",
+  "muestra": "producto del día: Creatina Star pote 300 g, $28.900 por transferencia o efectivo.",
+  "productos": [
+   "2"
+  ]
  }
 }
