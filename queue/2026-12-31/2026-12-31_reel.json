@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿El *alcohol* tiene calorías?",
+    "emoji": "🍺"
+   },
+   "voz": "¿Cuántas calorías tiene un gramo de alcohol?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuántas calorías tiene 1 g de alcohol?",
+    "opciones": [
+     [
+      "🍺",
+      "0 kcal"
+     ],
+     [
+      "🍺",
+      "4 kcal"
+     ],
+     [
+      "🍺",
+      "7 kcal"
+     ],
+     [
+      "🍺",
+      "9 kcal"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Siete calorías."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Alcohol",
+    "valor": 7,
+    "unidad": "kcal por gramo",
+    "emoji": "🍺"
+   },
+   "voz": "Siete calorías por gramo."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Casi como la *grasa*",
+    "fuente": "FAO, factores de Atwater",
+    "emoji": "⚖️",
+    "extra": "Grasa: 9 kcal",
+    "extra_emoji": "🫒"
+   },
+   "voz": "Casi como la grasa, que tiene nueve."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.355,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_star_300g",
+     "ena_prot_vain",
+     "creatina_gold_300g",
+     "mp_whey_brownie"
+    ]
+   },
+   "voz": "Mandáselo al que no cuenta la birra. Link en la bio."
+  }
+ ]
+}
