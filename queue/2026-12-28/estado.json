@@ -4,5 +4,12 @@
   "hora": "2026-12-28T11:01-03:00",
   "muestra": "un juego con los personajes de la serie: «Es lunes. ¿Volvés?: 1 Hoy mismo, 2 En enero». Pide que contesten 1 o 2.",
   "productos": []
+ },
+ "post1": {
+  "id": "18132802729901540",
+  "hora": "2026-12-28T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «¿Cuánta sal podés comer por día? Menos de una cucharadita. Y tres de cada cuatro gramos ya vienen en la comida. Mandáselo al que le pone sal a todo.» La fuente: OMS, recomendación de sodio.",
+  "productos": [],
+  "tipo": "reel"
  }
 }
