@@ -1,0 +1,72 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánta *agua* por día?",
+    "emoji": "💧"
+   },
+   "voz": "¿Cuánta agua por día necesitás?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Hombres: ¿cuánta agua total por día?",
+    "opciones": [
+     [
+      "💧",
+      "1 L"
+     ],
+     [
+      "💧",
+      "2,5 L"
+     ],
+     [
+      "💧",
+      "5 L"
+     ],
+     [
+      "💧",
+      "8 L"
+     ]
+    ],
+    "correcta": 1,
+    "revelar": 3.2
+   },
+   "voz": "Dos litros y medio."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Contando la de la *comida*",
+    "fuente": "EFSA, valores de referencia para el agua (2010)",
+    "emoji": "🍉",
+    "extra": "Mujeres: 2 L",
+    "extra_emoji": "💧"
+   },
+   "voz": "Contando también el agua de las comidas."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "ena_prot_vain",
+     "creatina_gold_300g",
+     "mp_whey_brownie",
+     "ena_crea_neutra"
+    ]
+   },
+   "voz": "Mandáselo al que se olvida de tomar agua. Link en la bio."
+  }
+ ]
+}
