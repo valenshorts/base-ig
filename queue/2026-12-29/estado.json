@@ -4,5 +4,14 @@
   "hora": "2026-12-29T11:01-03:00",
   "muestra": "un juego que pasa rápido para frenar con el dedo: «Tu amigo del gimnasio es». Puede tocar: El fantasma; El sin toalla; El acelerado; El del espejo; El perdido. Pide «mandásela».",
   "productos": []
+ },
+ "post1": {
+  "id": "18023850626979149",
+  "hora": "2026-12-29T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «Si entrenás, ¿cuánta proteína va por comida? Entre veinte y cuarenta gramos. Mejor repartida en el día que toda a la noche. Mandáselo al que cena un pollo entero.» La fuente: ISSN, posición sobre proteína (2017).",
+  "productos": [
+   "62"
+  ],
+  "tipo": "reel"
  }
 }
