@@ -144,6 +144,12 @@ def verificar():
     ig = os.environ.get('IG_USER_ID', '')
     j = api('GET', ig, fields='username,name')
     print(f"Conexión OK con Instagram: @{j.get('username')} ({j.get('name')}) · id {ig}")
+    # Las dos lecturas que prueban que el permiso de publicar sigue vivo (no publican nada).
+    for ruta, campos in ((f'{ig}/content_publishing_limit', 'quota_usage'), (f'{ig}/media', 'id,timestamp')):
+        try:
+            print(f"  {ruta.split('/')[-1]}: {str(api('GET', ruta, fields=campos)).replace(ig, '***')[:220]}")
+        except Exception as e:
+            print(f"  {ruta.split('/')[-1]}: ERROR {str(e)[:220]}")
 
 
 def leer(d, nom):
