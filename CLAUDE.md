@@ -29,6 +29,8 @@ Mirar cuántos capítulos quedan en `videos/serie/calendario.json` (al 24/12 hab
 - Este repo es público: nunca guardar mensajes ni datos de clientes, ni claves.
 
 ## Para gastar poco
+- **Modelos (Valentín, 29/12):** lo simple va a los que gastan menos. Buscar o leer muchos archivos: agente `Explore` (Haiku). Pasos mecánicos ya decididos: agente `mecanico` (Sonnet).
+  Guiones, diseño, código difícil y decisiones: Opus. Para algo de uno o dos comandos no abrir un agente: arrancarlo cuesta más que hacerlo.
 - Un chat por tarea. Al terminar, anotar lo que quedó abierto en `docs/pendientes.md`, no acá.
 - Este archivo se carga entero en cada chat: mantenerlo corto. Los detalles van en `docs/`.
 - Lo mecánico y repetido va en un script o en GitHub, no a mano. No mirar cuadros si la revisión automática dio OK.
