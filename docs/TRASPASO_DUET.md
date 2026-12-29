@@ -6,7 +6,7 @@ Estado completo y reglas: `CLAUDE.md`.
 
 ## Por dónde seguir
 1. **Fotos de perfil y banners nuevos: HECHO (26/12).** Eligió la foto de letras «BASE» y la puso él; el banner 2 quedó de portada en Facebook. https://claude.ai/artifact/Rm19fzBE9cGj1mZo3i33rH
-2. **Facebook:** quiere que salga lo mismo que en Instagram. El código está en `scripts/facebook.py`; no publica hasta que exista el secreto `FB_TOKEN` (permiso `pages_manage_posts`). El 28/12 todavía no estaba cargado: lo tiene que generar y pegar él.
+2. **Facebook: HECHO (29/12).** Sale solo lo mismo que en Instagram.
 3. **TikTok:** cuenta creada, tiktok.com/@base.suplementos, todavía sin videos. Quiere subir ahí también lo de Instagram, desde la compu y con su tapa.
 4. **Destacado de Platense: HECHO (26/12)**, con un calamar original; los destacados los subió él.
 5. **Bot de Instagram:** quiere que conteste dentro de Instagram y con un plan gratis. Lo averiguado está en `CLAUDE.md`, PENDIENTE 1.
