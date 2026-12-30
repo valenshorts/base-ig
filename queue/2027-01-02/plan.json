@@ -10,13 +10,12 @@
   },
   {
    "id": "post1",
-   "tipo": "post",
+   "tipo": "reel",
    "hora": "13:00",
-   "imagenes": [
-    "post1_1.jpg"
-   ],
+   "video": "post1.mp4",
+   "portada": "post1_1.jpg",
    "texto": "post1.txt",
-   "serie": "historieta:poquito"
+   "corto": "fuerza-semana 28ed2ccbda4e0621"
   },
   {
    "id": "historia2",
