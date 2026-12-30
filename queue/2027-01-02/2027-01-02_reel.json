@@ -1,0 +1,93 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.419,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuántos días de *fuerza*?",
+    "emoji": "🏋️"
+   },
+   "voz": "¿Cuántos días de fuerza recomiendan?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "¿Cuántos días de fuerza por semana?",
+    "opciones": [
+     [
+      "🏋️",
+      "0 días"
+     ],
+     [
+      "🏋️",
+      "1 día"
+     ],
+     [
+      "🏋️",
+      "2 o más"
+     ],
+     [
+      "🏋️",
+      "7 días"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Dos o más por semana."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Por semana, adultos",
+    "valor": 2,
+    "unidad": "días o más",
+    "emoji": "🏋️"
+   },
+   "voz": "Dos días o más, para adultos."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "Los *grandes* *grupos* musculares",
+    "fuente": "OMS, guías de actividad física (2020)",
+    "emoji": "🦵",
+    "extra": "Además del cardio",
+    "extra_emoji": "🏃"
+   },
+   "voz": "Trabajando los grandes grupos musculares."
+  },
+  {
+   "plantilla": "producto",
+   "dur": 2.419,
+   "datos": {
+    "foto": "ena_crea_neutra",
+    "nombre": "Creatina ENA",
+    "chip": "$26.900"
+   },
+   "voz": "Por ejemplo, con esta."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 5.323,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "creatina_gold_300g",
+     "mp_whey_brownie",
+     "ena_crea_neutra",
+     "platinum1kg_vainilla"
+    ]
+   },
+   "voz": "Mandáselo al que solo hace cardio. Pedí la tuya, link en la bio."
+  }
+ ]
+}
