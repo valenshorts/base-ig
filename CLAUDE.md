@@ -10,6 +10,7 @@ Tienda de suplementos de Valentín (@basesuplementos.ar). El contenido de Instag
 | Retomar algo que quedó abierto | `docs/pendientes.md` |
 | Respuestas automáticas, asesor con IA, conexión con Meta | `docs/bot.md` y `web/README.md` |
 | Serie 3D de las 20:30 | `videos/serie/README.md` |
+| Render 3D con placa gratis (Colab), sin probar todavía en BASE | https://github.com/valenshorts/shorts-ia/blob/main/gpu/README.md |
 | Video de las 13:00 | `videos/corto/README.md` |
 | Posteo de las 19:30 e historias | `kit/estudio/README.md` |
 | Decisiones que dejó Duet (hasta que se cierren) | `docs/TRASPASO_DUET.md` |
