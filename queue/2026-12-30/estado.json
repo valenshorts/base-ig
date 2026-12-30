@@ -4,5 +4,14 @@
   "hora": "2026-12-30T11:01-03:00",
   "muestra": "un juego con los personajes de la serie: «La creatina la tomás con: 1 Agua, 2 Lo que haya». Pide que contesten 1 o 2.",
   "productos": []
+ },
+ "post1": {
+  "id": "18139252183667997",
+  "hora": "2026-12-30T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «¿Las lentejas tienen veinticinco gramos de proteína? Sí, pero crudas. Cocidas son nueve. Es que se llenan de agua. Mandáselo al que hace guiso los domingos.» La fuente: USDA FoodData Central.",
+  "productos": [
+   "64"
+  ],
+  "tipo": "reel"
  }
 }
