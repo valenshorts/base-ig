@@ -31,5 +31,15 @@
   "hora": "2026-12-31T19:31-03:00",
   "muestra": "un saludo por las fiestas, sin productos.",
   "productos": []
+ },
+ "reel": {
+  "id": "18459529513131022",
+  "hora": "2026-12-31T20:31-03:00",
+  "muestra": "un capítulo de la serie de humor «Fin de año», con creatina de protagonista. Al final se ven con precio: Creatina Gold 300 g, Creatina Star 300 g, Creatina ENA 300 g. Texto: «Este año arranco.» Dijo lo mismo el año pasado. 🥂 Este año probá algo más chico: dos días fijos por semana. Y después vemos.",
+  "productos": [
+   "34",
+   "68",
+   "83"
+  ]
  }
 }
