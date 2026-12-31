@@ -1,0 +1,83 @@
+{
+ "voz": false,
+ "musica": true,
+ "voz_propia": true,
+ "escenas": [
+  {
+   "plantilla": "gancho",
+   "dur": 2.903,
+   "datos": {
+    "eb": "Quiz",
+    "texto": "¿Cuánto suma el *aceite*?",
+    "emoji": "🫒"
+   },
+   "voz": "¿Cuántas calorías tiene una cucharada de aceite?"
+  },
+  {
+   "plantilla": "quiz",
+   "dur": 5.806,
+   "datos": {
+    "pregunta": "Una cucharada de aceite: ¿cuántas kcal?",
+    "opciones": [
+     [
+      "🫒",
+      "20 kcal"
+     ],
+     [
+      "🫒",
+      "60 kcal"
+     ],
+     [
+      "🫒",
+      "120 kcal"
+     ],
+     [
+      "🫒",
+      "300 kcal"
+     ]
+    ],
+    "correcta": 2,
+    "revelar": 3.2
+   },
+   "voz": "Unas ciento veinte."
+  },
+  {
+   "plantilla": "numero",
+   "dur": 2.903,
+   "datos": {
+    "texto": "Cucharada sopera",
+    "valor": 120,
+    "unidad": "kcal, aprox.",
+    "emoji": "🫒"
+   },
+   "voz": "Ciento veinte calorías por cucharada."
+  },
+  {
+   "plantilla": "dato",
+   "dur": 3.871,
+   "datos": {
+    "eb": "El dato",
+    "texto": "A ojo es fácil servirse el *doble*",
+    "fuente": "USDA FoodData Central",
+    "emoji": "🥄",
+    "extra": "Medilo con cuchara",
+    "extra_emoji": "✅"
+   },
+   "voz": "Y a ojo es fácil servirse el doble."
+  },
+  {
+   "plantilla": "cierre",
+   "dur": 4.839,
+   "datos": {
+    "texto": "Mandáselo a *alguien*",
+    "fotos": [
+     "mp_whey_brownie",
+     "ena_crea_neutra",
+     "platinum1kg_vainilla",
+     "on_creatine"
+    ]
+   },
+   "voz": "Mandáselo al que le pone aceite sin mirar. Link en la bio."
+  }
+ ]
+}
