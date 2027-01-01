@@ -11,5 +11,13 @@
   "muestra": "un video corto en 3D con un dato. Dice: «¿Cuántos vasos de agua necesitás por día? Diez los hombres, ocho las mujeres. Pero ojo: dos o tres los comés. Mandáselo al que nunca toma agua.» La fuente: EFSA, valores de referencia para el agua (2010).",
   "productos": [],
   "tipo": "reel"
+ },
+ "historia2": {
+  "id": "18119851556464398",
+  "hora": "2027-01-01T15:01-03:00",
+  "muestra": "producto del día: MyProtein Impact Whey 1 kg, $78.900 por transferencia o efectivo.",
+  "productos": [
+   "58"
+  ]
  }
 }
