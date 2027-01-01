@@ -4,5 +4,12 @@
   "hora": "2027-01-01T11:01-03:00",
   "muestra": "la pregunta del día: «¿Cuánta agua por día recomienda la EFSA?». La respuesta: La B: la EFSA indica 2,5 L de agua total por día para hombres adultos y 2 L para mujeres. Ojo: es el total, y entre el 20 y el 30 % llega con la comida.",
   "productos": []
+ },
+ "post1": {
+  "id": "18235574749333780",
+  "hora": "2027-01-01T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «¿Cuántos vasos de agua necesitás por día? Diez los hombres, ocho las mujeres. Pero ojo: dos o tres los comés. Mandáselo al que nunca toma agua.» La fuente: EFSA, valores de referencia para el agua (2010).",
+  "productos": [],
+  "tipo": "reel"
  }
 }
