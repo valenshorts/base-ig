@@ -4,5 +4,14 @@
   "hora": "2027-01-02T11:01-03:00",
   "muestra": "un juego con los personajes de la serie: «El scoop aparece: 1 De una, 2 Cavando». Pide que contesten 1 o 2.",
   "productos": []
+ },
+ "post1": {
+  "id": "18137696707843955",
+  "hora": "2027-01-02T13:01-03:00",
+  "muestra": "un video corto en 3D con un dato. Dice: «¿Cuántos días de fuerza por semana? Dos, como mínimo. Con pesas, bandas o tu propio peso. Mandáselo al que solo hace cardio.» La fuente: OMS, guías de actividad física (2020).",
+  "productos": [
+   "83"
+  ],
+  "tipo": "reel"
  }
 }
